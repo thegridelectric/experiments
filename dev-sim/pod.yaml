@@ -72,11 +72,12 @@
 # so kube down drops it;
 # ./eventstore stays.
 #
-# The web app is http://localhost:5173/gridworks-web-frontend/ . Vite
-# proxies /api to the API on the pod's localhost:8000, and proxies the
-# realtime socket to the gateway on the pod's localhost:8100, so the
-# browser only talks to 5173 and the page works under any host that
-# reached it. The frontend's weather panel learns
+# The web app is http://<the host that reached it>:5173/gridworks-web-frontend/ .
+# The container builds the production bundle and `vite preview` serves it,
+# proxying /api to the API on the pod's localhost:8000 and the realtime
+# socket to the gateway on the pod's localhost:8100. The page's own
+# origin is the API and the socket, so a browser on another host does
+# not call its own localhost. The frontend's weather panel learns
 # each house's bundle at start: the web container reads the layout's
 # LeafTransactiveNode alias and the operational params'
 # WeatherBundleName from ./house and ./house-buffer into
@@ -914,8 +915,8 @@ spec:
       command: ["python", "/journal_boot.py"]
 
     # The API reads the journal as gw_visualizer. The gateway fans the
-    # broker out to the realtime page. Vite on the frontend proxies /api
-    # here, so this port stays inside the pod.
+    # broker out to the realtime page. The frontend's preview proxies
+    # /api here, so this port stays inside the pod.
     - name: web-api
       image: localhost/beech-sim_web:latest
       env: &web-env
@@ -1050,7 +1051,34 @@ spec:
           }
           probe();
           '
-          exec npx vite --host 0.0.0.0 --port 5173 --strictPort
+          node -e '
+          const fs = require("fs");
+          fs.writeFileSync("/app/vite.preview.config.mjs", [
+            "export default {",
+            "  base: \"/gridworks-web-frontend/\",",
+            "  preview: {",
+            "    host: \"0.0.0.0\",",
+            "    port: 5173,",
+            "    strictPort: true,",
+            "    allowedHosts: true,",
+            "    proxy: {",
+            "      \"/gridworks-web-frontend/api\": {",
+            "        target: \"http://127.0.0.1:8000\",",
+            "        rewrite: (path) => path.replace(/^\\/gridworks-web-frontend/, \"\"),",
+            "      },",
+            "      \"/gridworks-web-frontend/realtime\": {",
+            "        target: \"http://127.0.0.1:8100\",",
+            "        ws: true,",
+            "        rewrite: (path) => path.replace(/^\\/gridworks-web-frontend/, \"\"),",
+            "      },",
+            "    },",
+            "  },",
+            "}",
+            "",
+          ].join("\n"));
+          '
+          npx vite build
+          exec npx vite preview --config /app/vite.preview.config.mjs
   volumes:
     - name: house
       hostPath:

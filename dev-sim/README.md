@@ -28,7 +28,8 @@ move a pin, change its line and run `./run.sh`; a change to the
 Three ports are published on the host: the web app on 5173
 (`http://localhost:5173/gridworks-web-frontend/`, login `beech` /
 `beech`), the realtime gateway on 8100, and the journal database on
-5434. Everything else is on the pod's localhost.
+5434. The page calls the host that served it. Everything else is on
+the pod's localhost.
 
 `stop.sh` drops the journal database with the pod. `./eventstore`,
 `./events`, `./events-buffer` and the bruce volume stay.
@@ -66,7 +67,9 @@ tlayouts and the scada at their commits in `sources.txt`.
   ear writing `./eventstore` (`ear listen --no-s3`), TimescaleDB
   published on host port 5434, the keeper, and the web app on host
   port 5173 (`http://localhost:5173/gridworks-web-frontend/`, login
-  `beech` / `beech`) with its realtime gateway on host port 8100. The
+  `beech` / `beech`). The container serves the production build, and
+  the page calls the host that served it; the API and the realtime
+  gateway stay on the pod. The
   FLO runs under
   memory and CPU limits.
 - `price.Dockerfile`, `price.Dockerfile.dockerignore`: the price
