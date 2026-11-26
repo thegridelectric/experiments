@@ -4,8 +4,8 @@
 #
 #     ./gen_layout.sh
 #
-# Writes ./house (AllTanks, d1.isone.me.versant.keene.beech.at) and
-# ./house-buffer (BufferOnly, d1.isone.me.versant.keene.beech.buf) from
+# Writes ./house (AllTanks, d1.isone.me.versant.keene.beech1) and
+# ./house-buffer (BufferOnly, d1.isone.me.versant.keene.beech2) from
 # tlayouts at the commit sources.txt names, with the generator run in the
 # environment of the scada at its commit there.
 set -euo pipefail
@@ -17,7 +17,7 @@ SCADA_REPO="$HERE/.sources/gridworks-scada"
 
 mkdir -p "$HERE/house" "$HERE/house-buffer"
 (cd "$SCADA_REPO" && uv run --locked python "$HERE/beech_sim_gen.py" "$TREE" \
-    "$HERE/house" d1.isone.me.versant.keene.beech.at AllTanks)
+    "$HERE/house" d1.isone.me.versant.keene.beech1 AllTanks)
 (cd "$SCADA_REPO" && uv run --locked python "$HERE/beech_sim_gen.py" "$TREE" \
-    "$HERE/house-buffer" d1.isone.me.versant.keene.beech.buf BufferOnly)
+    "$HERE/house-buffer" d1.isone.me.versant.keene.beech2 BufferOnly)
 cp "$HERE/house/plant-overrides.json" "$HERE/house-buffer/plant-overrides.json"

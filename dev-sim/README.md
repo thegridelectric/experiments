@@ -36,8 +36,8 @@ the pod's localhost.
 
 ## The houses
 
-`house/` is `d1.isone.me.versant.keene.beech.at` at `AllTanks` and
-`house-buffer/` is `d1.isone.me.versant.keene.beech.buf` at
+`house/` is `d1.isone.me.versant.keene.beech1` at `AllTanks` and
+`house-buffer/` is `d1.isone.me.versant.keene.beech2` at
 `BufferOnly`, the same plant, so the two can be compared. Both LTNs bid
 into the one market maker, `d1.isone.me.versant.keene`, so the two
 houses share a market.
@@ -58,8 +58,8 @@ tlayouts and the scada at their commits in `sources.txt`.
 - `stop.sh`: stops the pod. The journal database goes with it.
   `./eventstore`, `./events`, `./events-buffer` and the bruce volume stay.
 - `pod.yaml`: the stack as one Pod, for
-  `podman kube play`: two scada+ta pairs (AllTanks beech-at and
-  BufferOnly beech-buf) and an LTN for each, the FLO they ask, the price
+  `podman kube play`: two scada+ta pairs (AllTanks beech1 and
+  BufferOnly beech2) and an LTN for each, the FLO they ask, the price
   service the LTNs read (`gwpf rabbit` and `gwpf api`, one image), the
   market maker they clear against (`gwmm rabbit`), the weather service
   they read (`gwwf rabbit` and `gwwf api`, its own Postgres on
@@ -127,6 +127,6 @@ tlayouts and the scada at their commits in `sources.txt`.
   asset attested so the scada accepts dispatch. Written by the generator.
 - `house/plant-overrides.json`: the plant's `--fmu-overrides`. Written by
   hand. Holds the outdoor temperature and `PZoneValve` (175 W).
-- `house-buffer/`: the BufferOnly pair, `d1.isone.me.versant.keene.beech.buf`,
+- `house-buffer/`: the BufferOnly pair, `d1.isone.me.versant.keene.beech2`,
   the same plant overrides. Written by the generator.
 - `mosquitto-1884.conf`: the BufferOnly scada's local broker, port 1884.

@@ -15,7 +15,7 @@ names tlayouts imports live:
 
     python beech_sim_gen.py <tlayouts tree> <out dir> [<house alias> [<storage>]]
 
-`<house alias>` defaults to `d1.isone.me.versant.keene.beech.at`.
+`<house alias>` defaults to `d1.isone.me.versant.keene.beech1`.
 `<storage>` is `AllTanks` or `BufferOnly` and defaults to `AllTanks`.
 Ids are kept across runs: the previous layout in <out dir> is the
 generator's reference. Aliases follow the house argument.
@@ -30,7 +30,7 @@ from pathlib import Path
 TLAYOUTS = Path(sys.argv[1]).resolve()
 OUT_DIR = Path(sys.argv[2]).resolve()
 HOUSE = (
-    sys.argv[3] if len(sys.argv) > 3 else "d1.isone.me.versant.keene.beech.at"
+    sys.argv[3] if len(sys.argv) > 3 else "d1.isone.me.versant.keene.beech1"
 )
 STORAGE = sys.argv[4] if len(sys.argv) > 4 else "AllTanks"
 if STORAGE not in ("AllTanks", "BufferOnly"):
@@ -49,9 +49,9 @@ from tlayouts.sema.types.web_server_component_gt import WebServerComponentGt  # 
 
 MAKER = "d1.isone.me.versant.keene"
 ZONES = ["down", "up"]
-BEECH_AT = "d1.isone.me.versant.keene.beech.at"
+BEECH_ALL = "d1.isone.me.versant.keene.beech1"
 LABEL = "BufferOnly" if STORAGE == "BufferOnly" else "AllTanks"
-SHORT = "beech-buf" if STORAGE == "BufferOnly" else "beech-at"
+HOUSE_NAME = "Beech Buffer" if STORAGE == "BufferOnly" else "Beech All Tanks"
 _ALIAS = {
     "LeafTransactiveNode": lambda house: house,
     "TerminalAsset": lambda house: f"{house}.ta",
@@ -70,7 +70,7 @@ FLO_G_NODE = OUT_DIR.parent / "flo" / "g.node.gt.json"
 
 BEECH_GNODES = [
     {
-        "Alias": BEECH_AT,
+        "Alias": BEECH_ALL,
         "BaseClass": "LeafTransactiveNode",
         "DisplayName": "Simulated Beech LeafTransactiveNode",
         "GNodeClass": "LeafTransactiveNode",
@@ -81,7 +81,7 @@ BEECH_GNODES = [
         "Version": "006",
     },
     {
-        "Alias": f"{BEECH_AT}.ta",
+        "Alias": f"{BEECH_ALL}.ta",
         "BaseClass": "TerminalAsset",
         "DisplayName": "Simulated Beech TerminalAsset",
         "GNodeClass": "TerminalAsset",
@@ -92,7 +92,7 @@ BEECH_GNODES = [
         "Version": "006",
     },
     {
-        "Alias": f"{BEECH_AT}.scada",
+        "Alias": f"{BEECH_ALL}.scada",
         "BaseClass": "Logical",
         "DisplayName": "Simulated Beech Scada",
         "GNodeClass": "Scada",
@@ -105,9 +105,9 @@ BEECH_GNODES = [
 
 
 def display_name(cls: str) -> str:
-    if cls == "TerminalAsset":
-        return SHORT
-    return f"{SHORT} {_DISPLAY[cls]}"
+    if cls in ("LeafTransactiveNode", "TerminalAsset"):
+        return HOUSE_NAME
+    return f"{HOUSE_NAME} {_DISPLAY[cls]}"
 
 
 def mint_gnodes(house: str) -> list[dict]:
@@ -163,7 +163,7 @@ def with_house(nodes: list[dict], house: str) -> list[dict]:
 def gnodes() -> list[dict]:
     if LAYOUT.exists():
         return with_house(json.loads(LAYOUT.read_text())["GNodes"], HOUSE)
-    if HOUSE == BEECH_AT:
+    if HOUSE == BEECH_ALL:
         return with_house(BEECH_GNODES, HOUSE)
     return mint_gnodes(HOUSE)
 

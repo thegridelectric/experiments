@@ -14,8 +14,9 @@
 # web API and the frontend wait until the ports they use are open. The
 # scadas and the LTNs also wait until the weather service lists the
 # house's bundle. Two scada+ta pairs run: ./house is AllTanks
-# (d1.isone.me.versant.keene.beech.at) and ./house-buffer is BufferOnly
-# (d1.isone.me.versant.keene.beech.buf). Each scada has its own local Mosquitto.
+# (d1.isone.me.versant.keene.beech1, Beech All Tanks) and ./house-buffer
+# is BufferOnly (d1.isone.me.versant.keene.beech2, Beech Buffer). Each
+# scada has its own local Mosquitto.
 # It does not build images. ./run.sh does,
 # then plays this file with each ./ hostPath made absolute to this folder.
 #
@@ -158,7 +159,7 @@ spec:
       image: localhost/beech-sim_plant:latest
       env:
         - name: GWTA_SERVICE_ALIAS
-          value: d1.isone.me.versant.keene.beech.at.ta
+          value: d1.isone.me.versant.keene.beech1.ta
         - name: GWTA_G_NODE_PATH
           value: /home/gwta/g.node.gt.json
       volumeMounts:
@@ -328,7 +329,7 @@ spec:
       image: localhost/beech-sim_plant:latest
       env:
         - name: GWTA_SERVICE_ALIAS
-          value: d1.isone.me.versant.keene.beech.buf.ta
+          value: d1.isone.me.versant.keene.beech2.ta
         - name: GWTA_G_NODE_PATH
           value: /home/gwta/g.node.gt.json
       volumeMounts:
