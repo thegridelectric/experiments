@@ -8,7 +8,8 @@
 #
 # Writes sim-<utc>-<arch>.zip in this directory. It holds the ISO-NE
 # accounts from ./price.env and ./mm.env, and the images this tree builds.
-# The other box pulls Rabbit, Mosquitto, Postgres and Timescale.
+# The other box pulls Rabbit, the registry, Mosquitto, Postgres and
+# Timescale.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -55,13 +56,13 @@ if [[ ${#missing[@]} -gt 0 ]]; then
     exit 1
 fi
 
-HOUSES=(house house-buffer house-elm house-elm-buffer)
+HOUSES=(beech1 beech2 elm1 elm2)
 MOSQUITTO_CONFS=(mosquitto-1884.conf mosquitto-1886.conf mosquitto-1887.conf)
-needs=(price.env mm.env flo/g.node.gt.json journal_boot.py pod.yaml stop.sh
-    flo_matrix.py "${MOSQUITTO_CONFS[@]}")
+needs=(price.env mm.env plant-overrides.json flo/g.node.gt.json journal_boot.py
+    pod.yaml stop.sh flo_matrix.py "${MOSQUITTO_CONFS[@]}")
 for house in "${HOUSES[@]}"; do
     needs+=("$house/hardware-layout.json" "$house/operational-params.json"
-        "$house/plant-overrides.json" "$house/ta-deed.json")
+        "$house/ta-deed.json")
 done
 for need in "${needs[@]}"; do
     if [[ ! -e "$need" ]]; then
@@ -79,8 +80,8 @@ echo "packed images:"
 printf '  %s\n' "${SIM_IMAGES[@]}"
 echo "pulled on the other box:"
 printf '  %s\n' "${PULL_IMAGES[@]}"
-echo "files: ${HOUSES[*]/%//} flo/ journal_boot.py pod.yaml stop.sh flo_matrix.py" \
-    "${MOSQUITTO_CONFS[*]} price.env mm.env"
+echo "files: ${HOUSES[*]/%//} flo/ plant-overrides.json journal_boot.py pod.yaml" \
+    "stop.sh flo_matrix.py ${MOSQUITTO_CONFS[*]} price.env mm.env"
 if [[ "$have_bruce" -eq 1 ]]; then
     echo "bruce volume: $BRUCE_VOLUME"
 else
@@ -114,7 +115,7 @@ for house in "${HOUSES[@]}"; do
 done
 cp -a flo/. "$ROOT/flo/"
 cp -a journal_boot.py pod.yaml stop.sh flo_matrix.py images.sh \
-    "${MOSQUITTO_CONFS[@]}" price.env mm.env "$ROOT/"
+    "${MOSQUITTO_CONFS[@]}" plant-overrides.json price.env mm.env "$ROOT/"
 cp -a run-packaged.sh "$ROOT/run.sh"
 chmod +x "$ROOT/run.sh" "$ROOT/stop.sh"
 
@@ -133,7 +134,7 @@ chmod +x "$ROOT/run.sh" "$ROOT/stop.sh"
 
 cat > "$ROOT/README.md" <<'EOF'
 A packaged Beech and Elm simulation. Needs Podman, a network to pull Rabbit,
-Mosquitto, Postgres and Timescale, the same CPU architecture as the box
+the registry, Mosquitto, Postgres and Timescale, the same CPU architecture as the box
 that wrote the zip (see `arch=` in MANIFEST), and the host ports 5173,
 5434 and 8100 free.
 
