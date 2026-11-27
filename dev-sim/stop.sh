@@ -8,8 +8,12 @@ set -euxo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$HERE"
 
-if ! podman pod exists beech-sim; then
-    echo "beech-sim is not running"
+if podman pod exists beech-sim; then
+    podman pod rm -f beech-sim
+fi
+
+if ! podman pod exists sim; then
+    echo "sim is not running"
     exit 0
 fi
 

@@ -36,9 +36,10 @@ the pod's localhost.
 
 ## The houses
 
-`house/` is `d1.isone.me.versant.keene.beech1` at `AllTanks` and
-`house-buffer/` is `d1.isone.me.versant.keene.beech2` at
-`BufferOnly`, the same plant, so the two can be compared. Both LTNs bid
+`house/` is `d1.isone.me.versant.keene.beech1`, shown as Beech - All Tanks,
+at `AllTanks`, and `house-buffer/` is `d1.isone.me.versant.keene.beech2`,
+shown as Beech - Buffer Only, at `BufferOnly`. They are the same plant,
+so the two can be compared. Both LTNs bid
 into the one market maker, `d1.isone.me.versant.keene`, so the two
 houses share a market.
 

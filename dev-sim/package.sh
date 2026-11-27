@@ -6,7 +6,7 @@
 #     ./package.sh --build     # build the localhost images first
 #     ./package.sh --dry-run   # list what would go in, write nothing
 #
-# Writes beech-sim-<utc>-<arch>.zip in this directory. It holds the ISO-NE
+# Writes sim-<utc>-<arch>.zip in this directory. It holds the ISO-NE
 # accounts from ./price.env and ./mm.env, and the images this tree builds.
 # The other box pulls Rabbit, Mosquitto, Postgres and Timescale.
 set -euo pipefail
@@ -36,7 +36,7 @@ done
 
 ARCH="$(uname -m)"
 STAMP="$(date -u +%Y%m%d-%H%M%S)"
-NAME="beech-sim-${STAMP}-${ARCH}"
+NAME="sim-${STAMP}-${ARCH}"
 OUT="$HERE/${NAME}.zip"
 
 missing=()
@@ -129,8 +129,8 @@ Mosquitto, Postgres and Timescale, the same CPU architecture as the box
 that wrote the zip (see `arch=` in MANIFEST), and the host ports 5173,
 5434 and 8100 free.
 
-    unzip beech-sim-*.zip
-    cd beech-sim-*
+    unzip sim-*.zip
+    cd sim-*
     ./run.sh
 
 Stop with `./stop.sh`. The web app is

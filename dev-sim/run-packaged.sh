@@ -18,8 +18,8 @@ if [[ -f MANIFEST ]]; then
     fi
 fi
 
-if podman pod exists beech-sim; then
-    echo "beech-sim is already up. Stop it with ./stop.sh" >&2
+if podman pod exists sim; then
+    echo "sim is already up. Stop it with ./stop.sh" >&2
     exit 1
 fi
 
@@ -64,7 +64,7 @@ elif ! podman volume exists "$BRUCE_VOLUME"; then
     echo "    -e CAN_COMPUTE_TRANSITION_MATRICES=true -e BRUCE_BASE_PATH=/bruce \\" >&2
     echo "    -v $BRUCE_VOLUME:/bruce:U -v ./house:/house:ro,z \\" >&2
     echo "    -v ./flo_matrix.py:/flo_matrix.py:ro,z \\" >&2
-    echo "    --entrypoint python localhost/beech-sim_flo:latest \\" >&2
+    echo "    --entrypoint python localhost/sim_flo:latest \\" >&2
     echo "    /flo_matrix.py /house" >&2
     exit 1
 fi

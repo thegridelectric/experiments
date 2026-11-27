@@ -51,16 +51,22 @@ MAKER = "d1.isone.me.versant.keene"
 ZONES = ["down", "up"]
 BEECH_ALL = "d1.isone.me.versant.keene.beech1"
 LABEL = "BufferOnly" if STORAGE == "BufferOnly" else "AllTanks"
-HOUSE_NAME = "Beech Buffer" if STORAGE == "BufferOnly" else "Beech All Tanks"
 _ALIAS = {
     "LeafTransactiveNode": lambda house: house,
     "TerminalAsset": lambda house: f"{house}.ta",
     "Scada": lambda house: f"{house}.scada",
 }
 _DISPLAY = {
-    "LeafTransactiveNode": "LeafTransactiveNode",
-    "TerminalAsset": "TerminalAsset",
-    "Scada": "Scada",
+    "AllTanks": {
+        "LeafTransactiveNode": "Beech1 LTN",
+        "TerminalAsset": "Beech - All Tanks",
+        "Scada": "Beech1 Scada",
+    },
+    "BufferOnly": {
+        "LeafTransactiveNode": "Beech2 LTN",
+        "TerminalAsset": "Beech - Buffer Only",
+        "Scada": "Beech2 Scada",
+    },
 }
 
 LAYOUT = OUT_DIR / "hardware-layout.json"
@@ -105,9 +111,7 @@ BEECH_GNODES = [
 
 
 def display_name(cls: str) -> str:
-    if cls in ("LeafTransactiveNode", "TerminalAsset"):
-        return HOUSE_NAME
-    return f"{HOUSE_NAME} {_DISPLAY[cls]}"
+    return _DISPLAY[STORAGE][cls]
 
 
 def mint_gnodes(house: str) -> list[dict]:

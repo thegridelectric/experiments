@@ -13,23 +13,25 @@
 # the weather actor, its API and its mint, the ear, the keeper, the
 # web API and the frontend wait until the ports they use are open. The
 # scadas and the LTNs also wait until the weather service lists the
-# house's bundle. Two scada+ta pairs run: ./house is AllTanks
-# (d1.isone.me.versant.keene.beech1, Beech All Tanks) and ./house-buffer
-# is BufferOnly (d1.isone.me.versant.keene.beech2, Beech Buffer). Each
-# scada has its own local Mosquitto.
+# house's bundle. Two scada+ta pairs run: ./house is beech1
+# (d1.isone.me.versant.keene.beech1) and ./house-buffer is beech2
+# (d1.isone.me.versant.keene.beech2). The pod is named sim. beech1's
+# containers are beech1-plant, beech1-scada, beech1-ltn and
+# beech1-mosquitto; beech2's are beech2-plant, beech2-scada, beech2-ltn
+# and beech2-mosquitto. Each scada has its own local Mosquitto.
 # It does not build images. ./run.sh does,
 # then plays this file with each ./ hostPath made absolute to this folder.
 #
 # The FLO answers only plant shapes whose bruce transition matrix is in
-# the beech-sim-bruce volume, which survives kube down. Fill it once per
+# the sim-bruce volume, which survives kube down. Fill it once per
 # house shape or bruce tuning, before the pod starts:
 #
-#     podman volume create --ignore beech-sim-bruce
+#     podman volume create --ignore sim-bruce
 #     podman run --rm --memory 8g --cpus 1 \
 #         -e CAN_COMPUTE_TRANSITION_MATRICES=true -e BRUCE_BASE_PATH=/bruce \
-#         -v beech-sim-bruce:/bruce:U -v ./house:/house:ro,z \
+#         -v sim-bruce:/bruce:U -v ./house:/house:ro,z \
 #         -v ./flo_matrix.py:/flo_matrix.py:ro,z \
-#         --entrypoint python localhost/beech-sim_flo:latest \
+#         --entrypoint python localhost/sim_flo:latest \
 #         /flo_matrix.py /house
 #
 # The scada and the LTN run from the one scada image, so the LTN is the
@@ -95,13 +97,13 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: beech-sim
+  name: sim
 spec:
   restartPolicy: Never
   hostname: rabbit
   initContainers:
     - name: events
-      image: localhost/beech-sim_scada:latest
+      image: localhost/sim_scada:latest
       securityContext:
         runAsUser: 0
       command: ["sh", "-c", "chown 1000:1000 /events /events-buffer"]
@@ -111,7 +113,7 @@ spec:
         - name: events-buffer
           mountPath: /events-buffer
     - name: price-data
-      image: localhost/beech-sim_price:latest
+      image: localhost/sim_price:latest
       securityContext:
         runAsUser: 0
       command: ["sh", "-c", "chown 1000:1000 /var/lib/price-forecast"]
@@ -137,14 +139,14 @@ spec:
     # Ubuntu attaches an AppArmor profile to the path /usr/sbin/mosquitto.
     # The shell copies the binary and execs the copy, so the process never
     # enters that profile.
-    - name: mosquitto
+    - name: beech1-mosquitto
       image: docker.io/library/eclipse-mosquitto:2
       args:
         - sh
         - -c
         - cp /usr/sbin/mosquitto /tmp/mosquitto && exec /tmp/mosquitto -c /mosquitto-no-auth.conf
 
-    - name: mosquitto-buffer
+    - name: beech2-mosquitto
       image: docker.io/library/eclipse-mosquitto:2
       volumeMounts:
         - name: mosquitto-1884
@@ -155,8 +157,8 @@ spec:
         - -c
         - cp /usr/sbin/mosquitto /tmp/mosquitto && exec /tmp/mosquitto -c /mosquitto-1884.conf
 
-    - name: plant
-      image: localhost/beech-sim_plant:latest
+    - name: beech1-plant
+      image: localhost/sim_plant:latest
       env:
         - name: GWTA_SERVICE_ALIAS
           value: d1.isone.me.versant.keene.beech1.ta
@@ -197,8 +199,8 @@ spec:
             --weather-url http://127.0.0.1:8531/d1-weather \
             --weather-bundle us.me.millinocket.moose
 
-    - name: scada
-      image: localhost/beech-sim_scada:latest
+    - name: beech1-scada
+      image: localhost/sim_scada:latest
       env:
         - name: SCADA_GRIDWORKS_MQTT__PORT
           value: "1885"
@@ -265,8 +267,8 @@ spec:
     # price forecast is the price service on the pod's localhost, the
     # route price-api serves. Its weather is the weather service on the
     # pod's localhost, the bundle the house's operational params name.
-    - name: ltn
-      image: localhost/beech-sim_scada:latest
+    - name: beech1-ltn
+      image: localhost/sim_scada:latest
       env:
         - name: LTN_SCADA_MQTT__PORT
           value: "1885"
@@ -325,8 +327,8 @@ spec:
             "$HOME/.config/gridworks/ltn/"
           exec python gw_spaceheat/gws ltn run --message-summary
 
-    - name: plant-buffer
-      image: localhost/beech-sim_plant:latest
+    - name: beech2-plant
+      image: localhost/sim_plant:latest
       env:
         - name: GWTA_SERVICE_ALIAS
           value: d1.isone.me.versant.keene.beech2.ta
@@ -367,8 +369,8 @@ spec:
             --weather-url http://127.0.0.1:8531/d1-weather \
             --weather-bundle us.me.millinocket.moose
 
-    - name: scada-buffer
-      image: localhost/beech-sim_scada:latest
+    - name: beech2-scada
+      image: localhost/sim_scada:latest
       env:
         - name: SCADA_GRIDWORKS_MQTT__PORT
           value: "1885"
@@ -429,8 +431,8 @@ spec:
             /house/ta-deed.json "$HOME/.config/gridworks/scada/"
           exec python gw_spaceheat/gws run --message-summary --seconds-per-report 60
 
-    - name: ltn-buffer
-      image: localhost/beech-sim_scada:latest
+    - name: beech2-ltn
+      image: localhost/sim_scada:latest
       env:
         - name: LTN_SCADA_MQTT__PORT
           value: "1885"
@@ -496,7 +498,7 @@ spec:
     # over the memory limit is killed and the pool replaces its worker. One
     # thread per worker, or numpy sizes its pools to the host's cores.
     - name: flo
-      image: localhost/beech-sim_flo:latest
+      image: localhost/sim_flo:latest
       env:
         - name: GWFLO_RABBIT__URL
           value: amqp://smqPublic:smqPublic@localhost:5672/d1__1
@@ -561,7 +563,7 @@ spec:
     # The price service's actor. It writes the kept forecast once ISO-NE
     # answers; price-api serves that file and does not call ISO-NE.
     - name: price
-      image: localhost/beech-sim_price:latest
+      image: localhost/sim_price:latest
       env: &price-env
         - name: GWPF_SERVICE_ALIAS
           value: d1.price
@@ -621,7 +623,7 @@ spec:
           PY
 
     - name: price-api
-      image: localhost/beech-sim_price:latest
+      image: localhost/sim_price:latest
       env: *price-env
       volumeMounts:
         - name: price-data
@@ -648,7 +650,7 @@ spec:
     # broker's rjb bridge, which is the topic the LTN subscribes to from
     # the house's operational params. Bids arrive and are dropped.
     - name: mm
-      image: localhost/beech-sim_mm:latest
+      image: localhost/sim_mm:latest
       env:
         - name: GWMM_SERVICE_ALIAS
           value: d1.isone.me.versant.keene
@@ -716,7 +718,7 @@ spec:
     # and publishes. The dev records are minted by weather-mint once
     # this process is answering.
     - name: weather
-      image: localhost/beech-sim_weather:latest
+      image: localhost/sim_weather:latest
       env: &weather-env
         - name: GWWF_SERVICE_ALIAS
           value: d1.weather
@@ -763,7 +765,7 @@ spec:
     # from /d1-weather. Migrating here is a no-op once weather has
     # reached head, and it covers this process winning the race.
     - name: weather-api
-      image: localhost/beech-sim_weather:latest
+      image: localhost/sim_weather:latest
       env: *weather-env
       command: ["sh", "-c"]
       args:
@@ -793,7 +795,7 @@ spec:
     # Mints dev-records/ onto the empty database, in filename order,
     # then exits. The house's bundle is us.me.millinocket.moose.
     - name: weather-mint
-      image: localhost/beech-sim_weather:latest
+      image: localhost/sim_weather:latest
       env: *weather-env
       command: ["sh", "-c"]
       args:
@@ -849,7 +851,7 @@ spec:
     # Direct file store: --no-s3 skips the object store and writes each
     # message under XDG_DATA_HOME, which is the host mount.
     - name: ear
-      image: localhost/beech-sim_ear:latest
+      image: localhost/sim_ear:latest
       securityContext:
         runAsUser: 0
       env:
@@ -893,7 +895,7 @@ spec:
           PY
 
     - name: journal
-      image: localhost/beech-sim_journal:latest
+      image: localhost/sim_journal:latest
       env:
         - name: GJK_SERVICE_ALIAS
           value: d1.journal
@@ -919,7 +921,7 @@ spec:
     # broker out to the realtime page. The frontend's preview proxies
     # /api here, so this port stays inside the pod.
     - name: web-api
-      image: localhost/beech-sim_web:latest
+      image: localhost/sim_web:latest
       env: &web-env
         - name: BACKEND_JOURNAL_DB_PASSWORD
           value: unused
@@ -976,7 +978,7 @@ spec:
           PY
 
     - name: web-gateway
-      image: localhost/beech-sim_web:latest
+      image: localhost/sim_web:latest
       env: *web-env
       ports:
         - containerPort: 8100
@@ -1009,7 +1011,7 @@ spec:
           PY
 
     - name: web
-      image: localhost/beech-sim_frontend:latest
+      image: localhost/sim_frontend:latest
       ports:
         - containerPort: 5173
           hostPort: 5173
@@ -1107,7 +1109,7 @@ spec:
         type: Directory
     - name: bruce
       persistentVolumeClaim:
-        claimName: beech-sim-bruce
+        claimName: sim-bruce
     - name: price-data
       emptyDir: {}
     - name: price-env
