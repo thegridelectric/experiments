@@ -5,7 +5,7 @@
 # builds the production bundle (so the page uses the host that served
 # it) and serves it with `vite preview`.
 #
-#     podman build -t localhost/beech-sim_frontend:latest -f frontend.Dockerfile \
+#     podman build -t localhost/sim_frontend:latest -f frontend.Dockerfile \
 #         --ignorefile frontend.Dockerfile.dockerignore \
 #         .sources/gridworks-web-frontend
 

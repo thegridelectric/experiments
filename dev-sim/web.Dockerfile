@@ -4,7 +4,7 @@
 # build context. Two commands of one image: `python -m api` on port
 # 8000, `python -m gateway` on port 8100.
 #
-#     podman build -t localhost/beech-sim_web:latest -f web.Dockerfile \
+#     podman build -t localhost/sim_web:latest -f web.Dockerfile \
 #         --ignorefile web.Dockerfile.dockerignore \
 #         .sources/gridworks-web-backend
 

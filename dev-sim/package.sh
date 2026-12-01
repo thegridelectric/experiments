@@ -55,10 +55,15 @@ if [[ ${#missing[@]} -gt 0 ]]; then
     exit 1
 fi
 
-for need in price.env mm.env house/hardware-layout.json \
-    house/operational-params.json house/plant-overrides.json \
-    house/ta-deed.json flo/g.node.gt.json journal_boot.py pod.yaml \
-    stop.sh flo_matrix.py; do
+HOUSES=(house house-buffer house-elm house-elm-buffer)
+MOSQUITTO_CONFS=(mosquitto-1884.conf mosquitto-1886.conf mosquitto-1887.conf)
+needs=(price.env mm.env flo/g.node.gt.json journal_boot.py pod.yaml stop.sh
+    flo_matrix.py "${MOSQUITTO_CONFS[@]}")
+for house in "${HOUSES[@]}"; do
+    needs+=("$house/hardware-layout.json" "$house/operational-params.json"
+        "$house/plant-overrides.json" "$house/ta-deed.json")
+done
+for need in "${needs[@]}"; do
     if [[ ! -e "$need" ]]; then
         echo "missing $need" >&2
         exit 1
@@ -74,7 +79,8 @@ echo "packed images:"
 printf '  %s\n' "${SIM_IMAGES[@]}"
 echo "pulled on the other box:"
 printf '  %s\n' "${PULL_IMAGES[@]}"
-echo "files: house/ flo/ journal_boot.py pod.yaml stop.sh flo_matrix.py price.env mm.env"
+echo "files: ${HOUSES[*]/%//} flo/ journal_boot.py pod.yaml stop.sh flo_matrix.py" \
+    "${MOSQUITTO_CONFS[*]} price.env mm.env"
 if [[ "$have_bruce" -eq 1 ]]; then
     echo "bruce volume: $BRUCE_VOLUME"
 else
@@ -89,7 +95,7 @@ fi
 STAGING="$(mktemp -d)"
 trap 'rm -rf "$STAGING"' EXIT
 ROOT="$STAGING/$NAME"
-mkdir -p "$ROOT/house" "$ROOT/house-buffer" "$ROOT/flo"
+mkdir -p "$ROOT/flo"
 
 echo "saving built images"
 # Without --multi-image-archive every name after the first is stored as
@@ -102,11 +108,13 @@ if [[ "$have_bruce" -eq 1 ]]; then
     podman volume export "$BRUCE_VOLUME" -o "$ROOT/bruce.tar"
 fi
 
-cp -a house/. "$ROOT/house/"
-cp -a house-buffer/. "$ROOT/house-buffer/"
+for house in "${HOUSES[@]}"; do
+    mkdir -p "$ROOT/$house"
+    cp -a "$house/." "$ROOT/$house/"
+done
 cp -a flo/. "$ROOT/flo/"
 cp -a journal_boot.py pod.yaml stop.sh flo_matrix.py images.sh \
-    mosquitto-1884.conf price.env mm.env "$ROOT/"
+    "${MOSQUITTO_CONFS[@]}" price.env mm.env "$ROOT/"
 cp -a run-packaged.sh "$ROOT/run.sh"
 chmod +x "$ROOT/run.sh" "$ROOT/stop.sh"
 
@@ -124,7 +132,7 @@ chmod +x "$ROOT/run.sh" "$ROOT/stop.sh"
 } > "$ROOT/MANIFEST"
 
 cat > "$ROOT/README.md" <<'EOF'
-A packaged Beech simulation. Needs Podman, a network to pull Rabbit,
+A packaged Beech and Elm simulation. Needs Podman, a network to pull Rabbit,
 Mosquitto, Postgres and Timescale, the same CPU architecture as the box
 that wrote the zip (see `arch=` in MANIFEST), and the host ports 5173,
 5434 and 8100 free.

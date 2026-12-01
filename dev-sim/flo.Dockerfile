@@ -3,7 +3,7 @@
 # two checkouts side by side and bruce editable with its .git, so every
 # recommendation records bruce's commit. Build from this folder:
 #
-#     podman build -t localhost/beech-sim_flo:latest -f flo.Dockerfile \
+#     podman build -t localhost/sim_flo:latest -f flo.Dockerfile \
 #         --ignorefile flo.Dockerfile.dockerignore \
 #         --build-context bruce=.sources/optimal-flexibility .sources/gridworks-flo
 FROM python:3.12-slim-bookworm AS build

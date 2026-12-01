@@ -33,9 +33,13 @@ while read -r repo commit; do
         && [[ -z "$(git -C "$dest" status --porcelain)" ]]; then
         continue
     fi
-    # A clone copies the sibling's branches. A commit only a remote-tracking
-    # ref reaches there (origin/main ahead of main) comes with this fetch.
-    git -C "$dest" fetch --quiet "$sibling" '+refs/remotes/*:refs/remotes/sibling/*'
+    # A clone copies the sibling's branches as they stood. A commit made
+    # on a branch there since, pushed or not, comes with the first
+    # refspec; one only a remote-tracking ref reaches there (origin/main
+    # ahead of main) comes with the second.
+    git -C "$dest" fetch --quiet "$sibling" \
+        '+refs/heads/*:refs/remotes/sibling-heads/*' \
+        '+refs/remotes/*:refs/remotes/sibling/*'
     git -C "$dest" checkout --quiet --detach "$commit"
     echo "$repo at ${commit:0:8}"
 done < "$HERE/sources.txt"

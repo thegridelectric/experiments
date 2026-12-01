@@ -15,7 +15,12 @@ from pathlib import Path
 
 from sqlalchemy import create_engine, text
 
-HOUSE_DIRS = (Path("/house"), Path("/house-buffer"))
+HOUSE_DIRS = (
+    Path("/house"),
+    Path("/house-buffer"),
+    Path("/house-elm"),
+    Path("/house-elm-buffer"),
+)
 
 ADMIN_URL = os.environ["JOURNAL_ADMIN_URL"]
 ROLES = (

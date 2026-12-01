@@ -1,8 +1,8 @@
-# A simulated Beech, as one Pod: the four processes of compose.yaml, the
-# house's LTN, the FLO it asks, the price service the LTN reads, the
-# market maker it clears against, the weather service the house reads,
-# the journal (the ear, the keeper, and TimescaleDB), and the web app
-# that reads the journal.
+# Simulated Beech and Elm houses, as one Pod: the four processes of
+# compose.yaml for each house, its LTN, the FLO it asks, the price
+# service the LTN reads, the market maker it clears against, the weather
+# service the house reads, the journal (the ear, the keeper, and
+# TimescaleDB), and the web app that reads the journal.
 # Containers in a Pod share one network namespace, which is what
 # compose.yaml builds with network_mode: service:rabbit. Three ports
 # are published to the host: the journal database, 5434 to the
@@ -13,18 +13,25 @@
 # the weather actor, its API and its mint, the ear, the keeper, the
 # web API and the frontend wait until the ports they use are open. The
 # scadas and the LTNs also wait until the weather service lists the
-# house's bundle. Two scada+ta pairs run: ./house is beech1
-# (d1.isone.me.versant.keene.beech1) and ./house-buffer is beech2
-# (d1.isone.me.versant.keene.beech2). The pod is named sim. beech1's
-# containers are beech1-plant, beech1-scada, beech1-ltn and
-# beech1-mosquitto; beech2's are beech2-plant, beech2-scada, beech2-ltn
-# and beech2-mosquitto. Each scada has its own local Mosquitto.
+# house's bundle. Four scada+ta pairs run, each from its own folder
+# under the alias d1.isone.me.versant.keene.<house>:
+#
+#     ./house             beech1  AllTanks    local Mosquitto 1883
+#     ./house-buffer      beech2  BufferOnly  local Mosquitto 1884
+#     ./house-elm         elm1    AllTanks    local Mosquitto 1886
+#     ./house-elm-buffer  elm2    BufferOnly  local Mosquitto 1887
+#
+# The Beech plants run BeechPlant.fmu and the Elm plants ElmPlant.fmu.
+# The pod is named sim. A house's containers are <house>-plant,
+# <house>-scada, <house>-ltn and <house>-mosquitto. Each scada has its
+# own local Mosquitto; 1885 is rabbit's MQTT face.
 # It does not build images. ./run.sh does,
 # then plays this file with each ./ hostPath made absolute to this folder.
 #
 # The FLO answers only plant shapes whose bruce transition matrix is in
 # the sim-bruce volume, which survives kube down. Fill it once per
-# house shape or bruce tuning, before the pod starts:
+# house shape or bruce tuning, before the pod starts, for ./house and
+# again for ./house-elm (a buffer-only twin is its pair's plant):
 #
 #     podman volume create --ignore sim-bruce
 #     podman run --rm --memory 8g --cpus 1 \
@@ -36,8 +43,8 @@
 #
 # The scada and the LTN run from the one scada image, so the LTN is the
 # one the scada's checkout deploys and the two agree on the words between
-# them. Each copies its layout pair from ./house or ./house-buffer into
-# its config home.
+# them. Each copies its layout pair from its house folder into its config
+# home.
 #
 # The price service is two containers from one image. price watches
 # ISO-NE and writes the kept forecast; price-api serves it on the pod's
@@ -71,7 +78,7 @@
 # (the web API), gw_alerts, gw_analyst. journal_boot.py creates them,
 # the gridworks tables from the gw_data models in the keeper image, a
 # TerminalAsset row for each house folder, and the dashboard login
-# beech / beech (an admin, so both houses). The database has no volume,
+# beech / beech (an admin, so every house). The database has no volume,
 # so kube down drops it;
 # ./eventstore stays.
 #
@@ -83,14 +90,15 @@
 # not call its own localhost. The frontend's weather panel learns
 # each house's bundle at start: the web container reads the layout's
 # LeafTransactiveNode alias and the operational params'
-# WeatherBundleName from ./house and ./house-buffer into
+# WeatherBundleName from each house folder into
 # VITE_HOUSE_WEATHER_BUNDLES.
 #
-# The scada's event files land in ./events and stay there across kube
-# down. The mount is /events, not a directory under the scada home:
-# a mount there makes Podman create the parent as root, and the scada
-# user can no longer create its log directory beside it. An init
-# container chowns /events to the scada user. Rootless Podman maps the
+# A scada's event files land in its house's events folder (./events,
+# ./events-buffer, ./events-elm, ./events-elm-buffer) and stay there
+# across kube down. The mount is /events, not a directory under the
+# scada home: a mount there makes Podman create the parent as root, and
+# the scada user can no longer create its log directory beside it. An
+# init container chowns each to the scada user. Rootless Podman maps the
 # host user to container root, so a directory owned by the host user is
 # not writable by scada. keep-id would line those uids up, and it also
 # forces every container in the pod to run as that uid, including rabbit.
@@ -106,12 +114,19 @@ spec:
       image: localhost/sim_scada:latest
       securityContext:
         runAsUser: 0
-      command: ["sh", "-c", "chown 1000:1000 /events /events-buffer"]
+      command:
+        - sh
+        - -c
+        - chown 1000:1000 /events /events-buffer /events-elm /events-elm-buffer
       volumeMounts:
         - name: events
           mountPath: /events
         - name: events-buffer
           mountPath: /events-buffer
+        - name: events-elm
+          mountPath: /events-elm
+        - name: events-elm-buffer
+          mountPath: /events-elm-buffer
     - name: price-data
       image: localhost/sim_price:latest
       securityContext:
@@ -156,6 +171,28 @@ spec:
         - sh
         - -c
         - cp /usr/sbin/mosquitto /tmp/mosquitto && exec /tmp/mosquitto -c /mosquitto-1884.conf
+
+    - name: elm1-mosquitto
+      image: docker.io/library/eclipse-mosquitto:2
+      volumeMounts:
+        - name: mosquitto-1886
+          mountPath: /mosquitto-1886.conf
+          readOnly: true
+      args:
+        - sh
+        - -c
+        - cp /usr/sbin/mosquitto /tmp/mosquitto && exec /tmp/mosquitto -c /mosquitto-1886.conf
+
+    - name: elm2-mosquitto
+      image: docker.io/library/eclipse-mosquitto:2
+      volumeMounts:
+        - name: mosquitto-1887
+          mountPath: /mosquitto-1887.conf
+          readOnly: true
+      args:
+        - sh
+        - -c
+        - cp /usr/sbin/mosquitto /tmp/mosquitto && exec /tmp/mosquitto -c /mosquitto-1887.conf
 
     - name: beech1-plant
       image: localhost/sim_plant:latest
@@ -448,6 +485,334 @@ spec:
           value: http://127.0.0.1:8532/hw1-isone-me-versant-keene-ps/gw0-price-forecast
       volumeMounts:
         - name: house-buffer
+          mountPath: /house
+          readOnly: true
+      command: ["sh", "-c"]
+      args:
+        - |
+          python - <<'PY'
+          import json
+          import socket
+          import time
+          import urllib.request
+          need = {1885, 8532}
+          deadline = time.monotonic() + 300
+          while need:
+              for port in list(need):
+                  try:
+                      socket.create_connection(("127.0.0.1", port), 1).close()
+                  except OSError:
+                      continue
+                  need.discard(port)
+              if need and time.monotonic() > deadline:
+                  raise SystemExit(
+                      "still closed: " + ",".join(map(str, sorted(need)))
+                  )
+              if need:
+                  time.sleep(1)
+          url = "http://127.0.0.1:8531/d1-weather/bundles"
+          while True:
+              try:
+                  with urllib.request.urlopen(url, timeout=2) as response:
+                      listed = json.load(response)
+                  if any(item.get("Name") == "us.me.millinocket.moose" for item in listed):
+                      break
+              except (OSError, ValueError):
+                  pass
+              if time.monotonic() > deadline:
+                  raise SystemExit("weather bundle us.me.millinocket.moose is not listed")
+              time.sleep(1)
+          PY
+          mkdir -p "$HOME/.config/gridworks/ltn"
+          cp /house/hardware-layout.json /house/operational-params.json \
+            "$HOME/.config/gridworks/ltn/"
+          exec python gw_spaceheat/gws ltn run --message-summary
+
+    - name: elm1-plant
+      image: localhost/sim_plant:latest
+      env:
+        - name: GWTA_SERVICE_ALIAS
+          value: d1.isone.me.versant.keene.elm1.ta
+        - name: GWTA_G_NODE_PATH
+          value: /home/gwta/g.node.gt.json
+      volumeMounts:
+        - name: house-elm
+          mountPath: /house
+          readOnly: true
+      lifecycle:
+        stopSignal: SIGINT
+      command: ["sh", "-c"]
+      args:
+        - |
+          python - <<'PY'
+          import socket
+          import time
+          need = {5672}
+          deadline = time.monotonic() + 180
+          while need:
+              for port in list(need):
+                  try:
+                      socket.create_connection(("127.0.0.1", port), 1).close()
+                  except OSError:
+                      continue
+                  need.discard(port)
+              if need and time.monotonic() > deadline:
+                  raise SystemExit(
+                      "still closed: " + ",".join(map(str, sorted(need)))
+                  )
+              if need:
+                  time.sleep(1)
+          PY
+          exec ta-plant \
+            --layout /house/hardware-layout.json \
+            --fmu /opt/gwta/ElmPlant.fmu \
+            --fmu-overrides /house/plant-overrides.json \
+            --weather-url http://127.0.0.1:8531/d1-weather \
+            --weather-bundle us.me.millinocket.moose
+
+    - name: elm1-scada
+      image: localhost/sim_scada:latest
+      env:
+        - name: SCADA_GRIDWORKS_MQTT__PORT
+          value: "1885"
+        - name: SCADA_LOCAL_MQTT__PORT
+          value: "1886"
+        - name: SCADA_WEATHER_SOURCE
+          value: Gwwf
+        - name: SCADA_WEATHER_API_URL
+          value: http://127.0.0.1:8531/d1-weather
+        - name: SCADA_PATHS__EVENT_DIR
+          value: /events
+      volumeMounts:
+        - name: house-elm
+          mountPath: /house
+          readOnly: true
+        - name: events-elm
+          mountPath: /events
+      lifecycle:
+        stopSignal: SIGINT
+      command: ["sh", "-c"]
+      args:
+        - |
+          python - << 'PY'
+          import json
+          import socket
+          import time
+          import urllib.request
+          need = {5672, 1886, 1885}
+          deadline = time.monotonic() + 300
+          while need:
+              for port in list(need):
+                  try:
+                      socket.create_connection(("127.0.0.1", port), 1).close()
+                  except OSError:
+                      continue
+                  need.discard(port)
+              if need and time.monotonic() > deadline:
+                  raise SystemExit(
+                      "still closed: " + ",".join(map(str, sorted(need)))
+                  )
+              if need:
+                  time.sleep(1)
+          url = "http://127.0.0.1:8531/d1-weather/bundles"
+          while True:
+              try:
+                  with urllib.request.urlopen(url, timeout=2) as response:
+                      listed = json.load(response)
+                  if any(item.get("Name") == "us.me.millinocket.moose" for item in listed):
+                      break
+              except (OSError, ValueError):
+                  pass
+              if time.monotonic() > deadline:
+                  raise SystemExit("weather bundle us.me.millinocket.moose is not listed")
+              time.sleep(1)
+          PY
+          mkdir -p "$HOME/.config/gridworks/scada"
+          cp /house/hardware-layout.json /house/operational-params.json \
+            /house/ta-deed.json "$HOME/.config/gridworks/scada/"
+          exec python gw_spaceheat/gws run --message-summary --seconds-per-report 60
+
+    - name: elm1-ltn
+      image: localhost/sim_scada:latest
+      env:
+        - name: LTN_SCADA_MQTT__PORT
+          value: "1885"
+        - name: LTN_SCADA_MQTT__TLS__USE_TLS
+          value: "false"
+        - name: LTN_WEATHER_SOURCE
+          value: Gwwf
+        - name: LTN_WEATHER_API_URL
+          value: http://127.0.0.1:8531/d1-weather
+        - name: LTN_DASHBOARD__PRINT_GUI
+          value: "false"
+        - name: LTN_PRICE_FORECAST_URL
+          value: http://127.0.0.1:8532/hw1-isone-me-versant-keene-ps/gw0-price-forecast
+      volumeMounts:
+        - name: house-elm
+          mountPath: /house
+          readOnly: true
+      command: ["sh", "-c"]
+      args:
+        - |
+          python - <<'PY'
+          import json
+          import socket
+          import time
+          import urllib.request
+          need = {1885, 8532}
+          deadline = time.monotonic() + 300
+          while need:
+              for port in list(need):
+                  try:
+                      socket.create_connection(("127.0.0.1", port), 1).close()
+                  except OSError:
+                      continue
+                  need.discard(port)
+              if need and time.monotonic() > deadline:
+                  raise SystemExit(
+                      "still closed: " + ",".join(map(str, sorted(need)))
+                  )
+              if need:
+                  time.sleep(1)
+          url = "http://127.0.0.1:8531/d1-weather/bundles"
+          while True:
+              try:
+                  with urllib.request.urlopen(url, timeout=2) as response:
+                      listed = json.load(response)
+                  if any(item.get("Name") == "us.me.millinocket.moose" for item in listed):
+                      break
+              except (OSError, ValueError):
+                  pass
+              if time.monotonic() > deadline:
+                  raise SystemExit("weather bundle us.me.millinocket.moose is not listed")
+              time.sleep(1)
+          PY
+          mkdir -p "$HOME/.config/gridworks/ltn"
+          cp /house/hardware-layout.json /house/operational-params.json \
+            "$HOME/.config/gridworks/ltn/"
+          exec python gw_spaceheat/gws ltn run --message-summary
+
+    - name: elm2-plant
+      image: localhost/sim_plant:latest
+      env:
+        - name: GWTA_SERVICE_ALIAS
+          value: d1.isone.me.versant.keene.elm2.ta
+        - name: GWTA_G_NODE_PATH
+          value: /home/gwta/g.node.gt.json
+      volumeMounts:
+        - name: house-elm-buffer
+          mountPath: /house
+          readOnly: true
+      lifecycle:
+        stopSignal: SIGINT
+      command: ["sh", "-c"]
+      args:
+        - |
+          python - <<'PY'
+          import socket
+          import time
+          need = {5672}
+          deadline = time.monotonic() + 180
+          while need:
+              for port in list(need):
+                  try:
+                      socket.create_connection(("127.0.0.1", port), 1).close()
+                  except OSError:
+                      continue
+                  need.discard(port)
+              if need and time.monotonic() > deadline:
+                  raise SystemExit(
+                      "still closed: " + ",".join(map(str, sorted(need)))
+                  )
+              if need:
+                  time.sleep(1)
+          PY
+          exec ta-plant \
+            --layout /house/hardware-layout.json \
+            --fmu /opt/gwta/ElmPlant.fmu \
+            --fmu-overrides /house/plant-overrides.json \
+            --weather-url http://127.0.0.1:8531/d1-weather \
+            --weather-bundle us.me.millinocket.moose
+
+    - name: elm2-scada
+      image: localhost/sim_scada:latest
+      env:
+        - name: SCADA_GRIDWORKS_MQTT__PORT
+          value: "1885"
+        - name: SCADA_LOCAL_MQTT__PORT
+          value: "1887"
+        - name: SCADA_WEATHER_SOURCE
+          value: Gwwf
+        - name: SCADA_WEATHER_API_URL
+          value: http://127.0.0.1:8531/d1-weather
+        - name: SCADA_PATHS__EVENT_DIR
+          value: /events
+      volumeMounts:
+        - name: house-elm-buffer
+          mountPath: /house
+          readOnly: true
+        - name: events-elm-buffer
+          mountPath: /events
+      lifecycle:
+        stopSignal: SIGINT
+      command: ["sh", "-c"]
+      args:
+        - |
+          python - << 'PY'
+          import json
+          import socket
+          import time
+          import urllib.request
+          need = {5672, 1887, 1885}
+          deadline = time.monotonic() + 300
+          while need:
+              for port in list(need):
+                  try:
+                      socket.create_connection(("127.0.0.1", port), 1).close()
+                  except OSError:
+                      continue
+                  need.discard(port)
+              if need and time.monotonic() > deadline:
+                  raise SystemExit(
+                      "still closed: " + ",".join(map(str, sorted(need)))
+                  )
+              if need:
+                  time.sleep(1)
+          url = "http://127.0.0.1:8531/d1-weather/bundles"
+          while True:
+              try:
+                  with urllib.request.urlopen(url, timeout=2) as response:
+                      listed = json.load(response)
+                  if any(item.get("Name") == "us.me.millinocket.moose" for item in listed):
+                      break
+              except (OSError, ValueError):
+                  pass
+              if time.monotonic() > deadline:
+                  raise SystemExit("weather bundle us.me.millinocket.moose is not listed")
+              time.sleep(1)
+          PY
+          mkdir -p "$HOME/.config/gridworks/scada"
+          cp /house/hardware-layout.json /house/operational-params.json \
+            /house/ta-deed.json "$HOME/.config/gridworks/scada/"
+          exec python gw_spaceheat/gws run --message-summary --seconds-per-report 60
+
+    - name: elm2-ltn
+      image: localhost/sim_scada:latest
+      env:
+        - name: LTN_SCADA_MQTT__PORT
+          value: "1885"
+        - name: LTN_SCADA_MQTT__TLS__USE_TLS
+          value: "false"
+        - name: LTN_WEATHER_SOURCE
+          value: Gwwf
+        - name: LTN_WEATHER_API_URL
+          value: http://127.0.0.1:8531/d1-weather
+        - name: LTN_DASHBOARD__PRINT_GUI
+          value: "false"
+        - name: LTN_PRICE_FORECAST_URL
+          value: http://127.0.0.1:8532/hw1-isone-me-versant-keene-ps/gw0-price-forecast
+      volumeMounts:
+        - name: house-elm-buffer
           mountPath: /house
           readOnly: true
       command: ["sh", "-c"]
@@ -915,6 +1280,12 @@ spec:
         - name: house-buffer
           mountPath: /house-buffer
           readOnly: true
+        - name: house-elm
+          mountPath: /house-elm
+          readOnly: true
+        - name: house-elm-buffer
+          mountPath: /house-elm-buffer
+          readOnly: true
       command: ["python", "/journal_boot.py"]
 
     # The API reads the journal as gw_visualizer. The gateway fans the
@@ -1023,13 +1394,20 @@ spec:
         - name: house-buffer
           mountPath: /house-buffer
           readOnly: true
+        - name: house-elm
+          mountPath: /house-elm
+          readOnly: true
+        - name: house-elm-buffer
+          mountPath: /house-elm-buffer
+          readOnly: true
       command: ["sh", "-c"]
       args:
         - |
           VITE_HOUSE_WEATHER_BUNDLES="$(node -e '
           const fs = require("fs");
           const bundles = {};
-          for (const dir of ["/house", "/house-buffer"]) {
+          const dirs = ["/house", "/house-buffer", "/house-elm", "/house-elm-buffer"];
+          for (const dir of dirs) {
             const layout = JSON.parse(fs.readFileSync(dir + "/hardware-layout.json", "utf8"));
             const params = JSON.parse(fs.readFileSync(dir + "/operational-params.json", "utf8"));
             const house = layout.GNodes.find(
@@ -1099,9 +1477,33 @@ spec:
       hostPath:
         path: ./events-buffer
         type: DirectoryOrCreate
+    - name: house-elm
+      hostPath:
+        path: ./house-elm
+        type: Directory
+    - name: house-elm-buffer
+      hostPath:
+        path: ./house-elm-buffer
+        type: Directory
+    - name: events-elm
+      hostPath:
+        path: ./events-elm
+        type: DirectoryOrCreate
+    - name: events-elm-buffer
+      hostPath:
+        path: ./events-elm-buffer
+        type: DirectoryOrCreate
     - name: mosquitto-1884
       hostPath:
         path: ./mosquitto-1884.conf
+        type: File
+    - name: mosquitto-1886
+      hostPath:
+        path: ./mosquitto-1886.conf
+        type: File
+    - name: mosquitto-1887
+      hostPath:
+        path: ./mosquitto-1887.conf
         type: File
     - name: flo
       hostPath:

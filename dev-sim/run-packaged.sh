@@ -23,9 +23,13 @@ if podman pod exists sim; then
     exit 1
 fi
 
-for need in pod.yaml house/hardware-layout.json house/operational-params.json \
-    house/plant-overrides.json house/ta-deed.json flo/g.node.gt.json \
-    journal_boot.py price.env mm.env; do
+needs=(pod.yaml flo/g.node.gt.json journal_boot.py price.env mm.env
+    mosquitto-1884.conf mosquitto-1886.conf mosquitto-1887.conf)
+for house in house house-buffer house-elm house-elm-buffer; do
+    needs+=("$house/hardware-layout.json" "$house/operational-params.json"
+        "$house/plant-overrides.json" "$house/ta-deed.json")
+done
+for need in "${needs[@]}"; do
     if [[ ! -e "$need" ]]; then
         echo "missing $need" >&2
         exit 1
@@ -58,7 +62,7 @@ if [[ -f bruce.tar ]]; then
     fi
 elif ! podman volume exists "$BRUCE_VOLUME"; then
     echo "no bruce.tar and no $BRUCE_VOLUME volume." >&2
-    echo "Fill it before the pod starts:" >&2
+    echo "Fill it before the pod starts, for ./house and again for ./house-elm:" >&2
     echo "  podman volume create --ignore $BRUCE_VOLUME" >&2
     echo "  podman run --rm --memory 8g --cpus 1 \\" >&2
     echo "    -e CAN_COMPUTE_TRANSITION_MATRICES=true -e BRUCE_BASE_PATH=/bruce \\" >&2

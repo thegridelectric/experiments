@@ -4,7 +4,7 @@
 # which is the build context. The dev GNode record is the identity the
 # pod runs:
 #
-#     podman build -t localhost/beech-sim_price:latest -f price.Dockerfile \
+#     podman build -t localhost/sim_price:latest -f price.Dockerfile \
 #         --ignorefile price.Dockerfile.dockerignore \
 #         .sources/gridworks-price-forecast
 #

@@ -3,7 +3,7 @@
 # The weather service from a gridworks-weather-forecast checkout, which
 # is the build context:
 #
-#     podman build -t localhost/beech-sim_weather:latest \
+#     podman build -t localhost/sim_weather:latest \
 #         -f weather.Dockerfile \
 #         --ignorefile weather.Dockerfile.dockerignore \
 #         .sources/gridworks-weather-forecast

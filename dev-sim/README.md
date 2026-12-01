@@ -1,9 +1,10 @@
 # dev-sim
 
-What this is: the dev simulation as one Pod for `podman kube play`. Two
-simulated Beech houses (a scada, a plant and an LTN each) run with the
-FLO, the price service, the market maker, the weather service, the
-journal and the web app, all in universe `d1`, run `d1__1`. It is a
+What this is: the dev simulation as one Pod for `podman kube play`. Four
+simulated houses, two Beech and two Elm (a scada, a plant and an LTN
+each), run with the FLO, the price service, the market maker, the
+weather service, the journal and the web app, all in universe `d1`, run
+`d1__1`. It is a
 standing stack and has no date. The record of its first runs is
 `../2026-11-11-beech-sim-compose/`.
 
@@ -15,7 +16,7 @@ standing stack and has no date. The record of its first runs is
 `run.sh` builds the images and plays `pod.yaml`. It needs Podman, the
 ISO-NE account in `./price.env` and `./mm.env` (gitignored; `pod.yaml`'s
 header gives the names), and the bruce volume filled once per house
-shape (the command is in `pod.yaml`'s header).
+shape (`./fill-bruce.sh`; the command is in `pod.yaml`'s header).
 
 `sources.txt` names the commit of every repo the pod is built from.
 `fetch-sources.sh` clones each sibling checkout into `./.sources/` at
@@ -31,20 +32,29 @@ Three ports are published on the host: the web app on 5173
 5434. The page calls the host that served it. Everything else is on
 the pod's localhost.
 
-`stop.sh` drops the journal database with the pod. `./eventstore`,
-`./events`, `./events-buffer` and the bruce volume stay.
+`stop.sh` drops the journal database with the pod. `./eventstore`, the
+four events folders and the bruce volume stay.
 
 ## The houses
 
-`house/` is `d1.isone.me.versant.keene.beech1`, shown as Beech - All Tanks,
-at `AllTanks`, and `house-buffer/` is `d1.isone.me.versant.keene.beech2`,
-shown as Beech - Buffer Only, at `BufferOnly`. They are the same plant,
-so the two can be compared. Both LTNs bid
-into the one market maker, `d1.isone.me.versant.keene`, so the two
-houses share a market.
+Each house is `d1.isone.me.versant.keene.<house>`:
 
-`gen_layout.sh` makes them with tlayouts' House0 generator, with
-tlayouts and the scada at their commits in `sources.txt`.
+| Folder | House | Shown as | Storage mode | Plant | Local broker | Events |
+|---|---|---|---|---|---|---|
+| `house/` | beech1 | Beech - All Tanks | `AllTanks` | `BeechPlant.fmu` | 1883 | `events/` |
+| `house-buffer/` | beech2 | Beech - Buffer Only | `BufferOnly` | `BeechPlant.fmu` | 1884 | `events-buffer/` |
+| `house-elm/` | elm1 | Elm - All Tanks | `AllTanks` | `ElmPlant.fmu` | 1886 | `events-elm/` |
+| `house-elm-buffer/` | elm2 | Elm - Buffer Only | `BufferOnly` | `ElmPlant.fmu` | 1887 | `events-elm-buffer/` |
+
+A pair is one plant in the two storage modes, so the two can be
+compared: their operational params differ in `SeasonalStorageMode` and
+the scada's alias, and nothing else. Beech has a Siegenthaler loop
+(`gw.house0.layout`) and Elm has none (`gw.house0.no.sieg`). All four
+LTNs bid into the one market maker, `d1.isone.me.versant.keene`, and
+read the one weather bundle, so the houses share a market and a day.
+
+`gen_layout.sh` builds them with tlayouts' `sim_gen.py`, with tlayouts
+and the scada at their commits in `sources.txt`.
 
 ## Files
 
@@ -57,10 +67,10 @@ tlayouts and the scada at their commits in `sources.txt`.
   images, pulls Rabbit, Mosquitto, Postgres and Timescale, and plays
   the pod. It holds `price.env` and `mm.env`.
 - `stop.sh`: stops the pod. The journal database goes with it.
-  `./eventstore`, `./events`, `./events-buffer` and the bruce volume stay.
+  `./eventstore`, the four events folders and the bruce volume stay.
 - `pod.yaml`: the stack as one Pod, for
-  `podman kube play`: two scada+ta pairs (AllTanks beech1 and
-  BufferOnly beech2) and an LTN for each, the FLO they ask, the price
+  `podman kube play`: four scada+ta pairs (AllTanks beech1 and elm1,
+  BufferOnly beech2 and elm2) and an LTN for each, the FLO they ask, the price
   service the LTNs read (`gwpf rabbit` and `gwpf api`, one image), the
   market maker they clear against (`gwmm rabbit`), the weather service
   they read (`gwwf rabbit` and `gwwf api`, its own Postgres on
@@ -99,16 +109,18 @@ tlayouts and the scada at their commits in `sources.txt`.
   frontend's image, built with a `gridworks-web-frontend` checkout as
   its context. Vite proxies `/api` to the API in the pod. At start the
   container reads each house's GNode alias and `WeatherBundleName` from
-  `./house` and `./house-buffer` into `VITE_HOUSE_WEATHER_BUNDLES`, so
-  the weather panel draws the bundle that house's operational params
-  name.
+  the four house folders into `VITE_HOUSE_WEATHER_BUNDLES`, so the
+  weather panel draws the bundle that house's operational params name.
 - `flo.Dockerfile`, `flo.Dockerfile.dockerignore`: the FLO's image, built
   with a `gridworks-flo` checkout as its context and the sibling
   `optimal-flexibility` as the `bruce` context.
-- `flo_matrix.py`: fills the bruce volume with the house's transition
+- `flo_matrix.py`: fills the bruce volume with a house's transition
   matrices, one per seasonal storage mode, run once in the FLO's image.
   Beech's took 535 s (AllTanks) and 1105 s (BufferOnly) on one core,
   peaking at 452 MB.
+- `fill-bruce.sh`: runs `flo_matrix.py` for `./house` and `./house-elm`.
+  Elm's store and bruce tuning are Beech's, so its matrices are Beech's
+  and its run loads them.
 - `flo/g.node.gt.json`: the FLO's identity, `d1.flo` under the dev
   universe's GNodeId. Written by the generator.
 - `sources.txt`, `fetch-sources.sh`: the commit of each repo the pod is
@@ -117,9 +129,9 @@ tlayouts and the scada at their commits in `sources.txt`.
   built with a `gridworks-scada` checkout as its context.
 - `build-scada-arm64.sh`: the same image for linux/arm64. Needs the
   qemu-aarch64 binfmt; never run to completion here.
-- `gen_layout.sh`, `beech_sim_gen.py`: the houses' generator. The shell
-  script extracts tlayouts at the pinned commit and runs the Python in the
-  scada's environment, once per house.
+- `gen_layout.sh`: the houses, from `sim_gen.py` in the pinned tlayouts,
+  run in the scada's environment. beech1 and elm1 are AllTanks; beech2
+  and elm2 are BufferOnly. It sets each TerminalAsset's display name.
 - `house/hardware-layout.json`, `house/operational-params.json`: the
   AllTanks generator output, a `gw.house0.layout` and a
   `gw.house0.operational.params`. Regenerating gives the same params
@@ -130,4 +142,9 @@ tlayouts and the scada at their commits in `sources.txt`.
   hand. Holds the outdoor temperature and `PZoneValve` (175 W).
 - `house-buffer/`: the BufferOnly pair, `d1.isone.me.versant.keene.beech2`,
   the same plant overrides. Written by the generator.
-- `mosquitto-1884.conf`: the BufferOnly scada's local broker, port 1884.
+- `house-elm/`, `house-elm-buffer/`: Elm's two pairs, each a
+  `gw.house0.no.sieg` and a `gw.house0.no.sieg.operational.params`, with
+  the same plant overrides. Written by the generator.
+- `mosquitto-1884.conf`, `mosquitto-1886.conf`, `mosquitto-1887.conf`:
+  the local brokers of beech2, elm1 and elm2, each on the port in its
+  name. beech1's is Mosquitto's own no-auth config on 1883.
