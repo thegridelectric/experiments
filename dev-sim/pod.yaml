@@ -28,6 +28,8 @@
 # own local Mosquitto; 1885 is rabbit's MQTT face.
 # It does not build images. ./run.sh does,
 # then plays this file with each ./ hostPath made absolute to this folder.
+# Containers that exit non-zero are restarted (OnFailure); weather-mint
+# exits 0 once the records are in, and stays down.
 #
 # The FLO answers only plant shapes whose bruce transition matrix is in
 # the sim-bruce volume, which survives kube down. Fill it once per
@@ -115,7 +117,7 @@ kind: Pod
 metadata:
   name: sim
 spec:
-  restartPolicy: Never
+  restartPolicy: OnFailure
   hostname: rabbit
   initContainers:
     - name: events
