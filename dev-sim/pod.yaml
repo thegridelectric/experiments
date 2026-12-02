@@ -878,12 +878,12 @@ spec:
             "$HOME/.config/gridworks/ltn/"
           exec python gw_spaceheat/gws ltn run --message-summary
 
-    # The dev universe's FLO. The limits keep its builds from starving the
-    # house, at the FLO service's own sizing: two workers at its measured
-    # all-tanks peak of about 2 GB each under 6 GB, and two cores for the
-    # two workers. A build
-    # over the memory limit is killed and the pool replaces its worker. One
-    # thread per worker, or numpy sizes its pools to the host's cores.
+    # The dev universe's FLO. Four workers, one per house, so no house's
+    # build waits behind another's: the BufferOnly build runs about 250 s
+    # alone and the AllTanks about 90 s. The limits give each worker about
+    # 2 GB at its peak and one core. A build over the memory limit is killed
+    # and the pool replaces its worker. One thread per worker, or numpy sizes
+    # its pools to the host's cores.
     - name: flo
       image: localhost/sim_flo:latest
       env:
@@ -898,9 +898,9 @@ spec:
         - name: GWFLO_TIME_COORDINATOR_ALIAS
           value: d1.time
         - name: GWFLO_WORKERS
-          value: "2"
+          value: "4"
         - name: GWFLO_REPLY_DEADLINE_S
-          value: "240"
+          value: "600"
         - name: BRUCE_BASE_PATH
           value: /bruce
         - name: OMP_NUM_THREADS
@@ -911,11 +911,11 @@ spec:
           value: "1"
       resources:
         requests:
-          cpu: "1"
-          memory: 4Gi
-        limits:
           cpu: "2"
           memory: 6Gi
+        limits:
+          cpu: "4"
+          memory: 8Gi
       volumeMounts:
         - name: flo
           mountPath: /flo
