@@ -45,17 +45,18 @@ services:
     build:
       context: ../../gridworks-terminalasset
     environment:
-      GWTA_SERVICE_ALIAS: d1.isone.me.versant.keene.beech.at.ta
+      GWTA_SERVICE_ALIAS: d1.isone.me.versant.keene.beech1.ta
       GWTA_G_NODE_PATH: /home/gwta/g.node.gt.json
     volumes:
-      - ../dev-sim/house:/house:ro
+      - ../dev-sim/beech1:/house:ro
+      - ../dev-sim/plant-overrides.json:/plant-overrides.json:ro
     command:
       - --layout
       - /house/hardware-layout.json
       - --fmu
       - /opt/gwta/BeechPlant.fmu
       - --fmu-overrides
-      - /house/plant-overrides.json
+      - /plant-overrides.json
     stop_signal: SIGINT
 
   # The events directory is created as the host user. The scada user is a
@@ -86,7 +87,7 @@ services:
       SCADA_WEATHER_SOURCE: Sim
       SCADA_PATHS__EVENT_DIR: /events
     volumes:
-      - ../dev-sim/house:/house:ro
+      - ../dev-sim/beech1:/house:ro
       - ./events:/events
     # The scada finds its layout pair by their deployed names in its config
     # home, where it also writes: the pair is copied there at each start.

@@ -3,7 +3,7 @@
 # The MarketMaker from a gridworks-marketmaker checkout, which is the
 # build context. The dev GNode record is the identity the pod runs:
 #
-#     podman build -t localhost/beech-sim_mm:latest -f mm.Dockerfile \
+#     podman build -t localhost/sim_mm:latest -f mm.Dockerfile \
 #         --ignorefile mm.Dockerfile.dockerignore \
 #         .sources/gridworks-marketmaker
 

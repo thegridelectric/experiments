@@ -1,0 +1,3736 @@
+{
+  "TypeName": "gw.house0.no.sieg",
+  "Version": "000",
+  "GNodes": [
+    {
+      "TypeName": "g.node.gt",
+      "Version": "006",
+      "GNodeId": "c2aab33e-d189-4790-9d17-0d7dafa78725",
+      "Alias": "d1.isone.me.versant.keene.elm1",
+      "BaseClass": "LeafTransactiveNode",
+      "GNodeClass": "LeafTransactiveNode",
+      "Status": "Active",
+      "PositionPointId": "ac31495b-23c9-4921-8ab2-57d2fcc79f2d",
+      "DisplayName": "Elm1 LTN"
+    },
+    {
+      "TypeName": "g.node.gt",
+      "Version": "006",
+      "GNodeId": "d9ee54c7-f40b-4f6d-9ee3-870da0df831b",
+      "Alias": "d1.isone.me.versant.keene.elm1.ta",
+      "BaseClass": "TerminalAsset",
+      "GNodeClass": "TerminalAsset",
+      "Status": "Active",
+      "PositionPointId": "5e8f6dc1-3a8e-44e3-b324-aa16fc89ec66",
+      "DisplayName": "elm-at"
+    },
+    {
+      "TypeName": "g.node.gt",
+      "Version": "006",
+      "GNodeId": "ed895253-8b48-4ec6-a366-55e815feddb4",
+      "Alias": "d1.isone.me.versant.keene.elm1.scada",
+      "BaseClass": "Logical",
+      "GNodeClass": "Scada",
+      "Status": "Active",
+      "DisplayName": "Elm1 Scada"
+    }
+  ],
+  "ShNodes": [
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "s",
+      "ActorClass": "PrimaryScada",
+      "DisplayName": "Sim ELM SCADA",
+      "ShNodeId": "a223c012-f636-4cb4-969e-24c80da13133"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "s2",
+      "ActorClass": "SecondaryScada",
+      "DisplayName": "Secondary Scada",
+      "ShNodeId": "0c53e5e4-d625-416e-91d1-2b7adf9e833c"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "admin",
+      "Handle": "admin",
+      "ActorClass": "NoActor",
+      "DisplayName": "Local Admin",
+      "ShNodeId": "3bb2f1cc-757f-44d2-8438-6cf401caf8e4"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "auto",
+      "Handle": "auto",
+      "ActorClass": "NoActor",
+      "DisplayName": "Auto - FSM for dispatch contract",
+      "ShNodeId": "941648f6-43d1-4cd9-97e3-5c329922bf68"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "ltn",
+      "ActorClass": "NoActor",
+      "DisplayName": "LeafTransactiveNode",
+      "ShNodeId": "53ab0bd2-4c9d-4b14-bf35-72c52e379854"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "la",
+      "ActorHierarchyName": "s.la",
+      "Handle": "ltn.la",
+      "ActorClass": "LeafAlly",
+      "DisplayName": "Leaf Ally",
+      "ShNodeId": "ca4455ed-b1ce-4d15-ae95-934ec41dca66"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "five-v-boss",
+      "ActorHierarchyName": "s.five-v-boss",
+      "Handle": "auto.five-v-boss",
+      "ActorClass": "FiveVBoss",
+      "DisplayName": "Five V Boss - can hold the picos' 5VDC supply off",
+      "ShNodeId": "0f02b9c6-fd95-4d26-aae1-b6f850633d22"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "pico-cycler",
+      "ActorHierarchyName": "s.pico-cycler",
+      "Handle": "auto.five-v-boss.pico-cycler",
+      "ActorClass": "PicoCycler",
+      "DisplayName": "Pico Cycler - responsible for power cycling the 5VDC bus",
+      "ShNodeId": "09acdcbc-f3be-47eb-839a-d51b0625e9ab"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "derived-generator",
+      "ActorHierarchyName": "s.derived-generator",
+      "ActorClass": "DerivedGenerator",
+      "DisplayName": "Derived Generator",
+      "ShNodeId": "8324c0c9-f10d-4b32-aae2-7b13ac7c6a89"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "cold-watch",
+      "ActorHierarchyName": "s.cold-watch",
+      "ActorClass": "ColdWatch",
+      "DisplayName": "Cold Watch",
+      "ShNodeId": "d114f4f3-1348-463d-9e4f-68bd988250a0"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "lc",
+      "ActorHierarchyName": "s.lc",
+      "Handle": "auto.lc",
+      "ActorClass": "LocalControl",
+      "DisplayName": "LocalControl",
+      "ShNodeId": "c5209f9e-3a15-4aeb-a0bb-1b28903745d3"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "n",
+      "Handle": "auto.lc.n",
+      "ActorClass": "NoActor",
+      "DisplayName": "LocalControl Normal",
+      "ShNodeId": "c7e0d355-e327-497b-9aac-62360c30e78a"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "backup",
+      "Handle": "auto.lc.backup",
+      "ActorClass": "NoActor",
+      "DisplayName": "LocalControl Backup",
+      "ShNodeId": "43ce39d9-892c-4a79-81c2-e1a9448188ee"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "cold-override",
+      "Handle": "auto.lc.cold-override",
+      "ActorClass": "NoActor",
+      "DisplayName": "LocalControl Cold Override",
+      "ShNodeId": "489ebe37-3056-4e1f-91f0-ab13737289e5"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "scada-blind",
+      "Handle": "auto.lc.scada-blind",
+      "ActorClass": "NoActor",
+      "DisplayName": "LocalControl Scada Blind",
+      "ShNodeId": "11de16a2-2913-454d-9fac-81e4c42c7d7b"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "standby",
+      "Handle": "auto.lc.standby",
+      "ActorClass": "NoActor",
+      "DisplayName": "LocalControl Standby",
+      "ShNodeId": "2b20bb13-132f-4ace-89b9-dcc2b36d21a1"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "hp-boss",
+      "ActorHierarchyName": "s.hp-boss",
+      "Handle": "auto.hp-boss",
+      "ActorClass": "HpBoss",
+      "DisplayName": "HeatpumpBoss",
+      "ShNodeId": "75db3023-9674-4480-ab2f-1d7590e8e608"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "hp-watch",
+      "ActorHierarchyName": "s.hp-watch",
+      "ActorClass": "HpWatch",
+      "DisplayName": "Hp Watch - the heat pump's sensed running state",
+      "ShNodeId": "8d19fc3f-9e81-4ab6-932d-610edd55bbab"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "power-meter",
+      "ActorHierarchyName": "s.power-meter",
+      "ActorClass": "PowerMeter",
+      "DisplayName": "Primary Power Meter",
+      "ComponentId": "a42af7d4-23b2-441c-86e8-56581b85baee",
+      "ShNodeId": "c116473d-713f-4d42-b369-d0cb23e37a38"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "hp-odu",
+      "ActorClass": "NoActor",
+      "DisplayName": "Hp Odu",
+      "ComponentId": "c5be814a-7d25-4c83-aee8-0d7cb28676a2",
+      "NameplatePowerW": 9660,
+      "ShNodeId": "29c746ea-719b-4aa3-b8ab-eb613243516f"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "oil-boiler",
+      "ActorClass": "NoActor",
+      "DisplayName": "Oil Boiler",
+      "NameplatePowerW": 10,
+      "ShNodeId": "6be2d252-97be-4d4c-8598-a4295b9c07a5"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "dist-pump",
+      "ActorClass": "NoActor",
+      "DisplayName": "Dist Pump",
+      "NameplatePowerW": 10,
+      "ShNodeId": "56b20557-5ce4-49fd-b676-30757c9dc1ec"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "secondary-pump",
+      "ActorClass": "NoActor",
+      "DisplayName": "Secondary Pump",
+      "NameplatePowerW": 10,
+      "ShNodeId": "de1c1aff-0821-4250-97e0-0ff2eff79667"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "primary-pump",
+      "ActorClass": "NoActor",
+      "DisplayName": "Primary Pump",
+      "NameplatePowerW": 10,
+      "ShNodeId": "a0849572-f195-4ac6-bb4b-3343f2f76629"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "store-pump",
+      "ActorClass": "NoActor",
+      "DisplayName": "Store Pump",
+      "NameplatePowerW": 10,
+      "ShNodeId": "ec2a1a1d-fe17-4cc8-ab14-bbca1863f1ae"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone1-living-kitchen-whitewire",
+      "ActorClass": "NoActor",
+      "DisplayName": "Zone1 Living Kitchen Whitewire",
+      "NameplatePowerW": 10,
+      "ShNodeId": "85033754-b158-465b-b966-6df1ef3f2fe4"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone2-bedrooms-whitewire",
+      "ActorClass": "NoActor",
+      "DisplayName": "Zone2 Bedrooms Whitewire",
+      "NameplatePowerW": 10,
+      "ShNodeId": "6b1f8434-77a6-4206-950a-bf265675b06a"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone3-garage-whitewire",
+      "ActorClass": "NoActor",
+      "DisplayName": "Zone3 Garage Whitewire",
+      "NameplatePowerW": 10,
+      "ShNodeId": "43dea114-2995-4e4a-b675-bc4df5ce2c93"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone4-master-bedrm-whitewire",
+      "ActorClass": "NoActor",
+      "DisplayName": "Zone4 Master Bedrm Whitewire",
+      "NameplatePowerW": 10,
+      "ShNodeId": "bf9e847a-e9a1-4e13-880e-d080e6063f59"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "web-server",
+      "ActorClass": "NoActor",
+      "DisplayName": "Web Server",
+      "ComponentId": "5cde5b99-a29d-48b4-a887-ec35610ca791",
+      "ShNodeId": "102fa5cc-d239-477e-80d1-c7a527778a7c"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone1-living-kitchen",
+      "ActorClass": "NoActor",
+      "DisplayName": "Zone 1 Living-kitchen",
+      "ShNodeId": "502ff3fc-c66a-4766-bd07-5ec7b4bcf384"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone1-living-kitchen-temp-sensor",
+      "ActorHierarchyName": "s.zone1-living-kitchen-temp-sensor",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Zone 1 Living-kitchen Temp Sensor",
+      "ComponentId": "cd90efcb-77a9-4625-9c14-373ce904781c",
+      "ShNodeId": "ff0642d7-3d83-4105-87d9-f1d49bb96fe4"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone2-bedrooms",
+      "ActorClass": "NoActor",
+      "DisplayName": "Zone 2 Bedrooms",
+      "ShNodeId": "749b6396-a61b-4164-81f6-e67fb966e196"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone2-bedrooms-temp-sensor",
+      "ActorHierarchyName": "s.zone2-bedrooms-temp-sensor",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Zone 2 Bedrooms Temp Sensor",
+      "ComponentId": "cd540442-5d94-492f-b926-05bd9d0eda6e",
+      "ShNodeId": "3f55704e-3d19-454d-a84a-614614af82ee"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone3-garage",
+      "ActorClass": "NoActor",
+      "DisplayName": "Zone 3 Garage",
+      "ShNodeId": "51691fd9-cd6d-49cc-80aa-52b04262196e"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone3-garage-temp-sensor",
+      "ActorHierarchyName": "s.zone3-garage-temp-sensor",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Zone 3 Garage Temp Sensor",
+      "ComponentId": "c516eb8e-5367-4b84-b788-6219a2e13504",
+      "ShNodeId": "ae1bf33d-326d-4e71-bca2-a97f9c75625b"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone4-master-bedrm",
+      "ActorClass": "NoActor",
+      "DisplayName": "Zone 4 Master-bedrm",
+      "ShNodeId": "5aa90899-8a7e-4199-8a62-834ade1de2fd"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone4-master-bedrm-temp-sensor",
+      "ActorHierarchyName": "s.zone4-master-bedrm-temp-sensor",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Zone 4 Master-bedrm Temp Sensor",
+      "ComponentId": "76130300-ddfb-4f35-8397-3a2d4be3cecc",
+      "ShNodeId": "6b6ea55a-6d58-4ca6-93f1-fc3006d75663"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "krida",
+      "ActorClass": "NoActor",
+      "DisplayName": "Sim Krida relay panel",
+      "ComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "ShNodeId": "792e0c5c-5dbe-43ec-a7ad-5fccca279cec"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "i2c-bus",
+      "ActorHierarchyName": "s.i2c-bus",
+      "ActorClass": "I2cBus",
+      "DisplayName": "I2C Bus",
+      "ShNodeId": "47724b50-848d-4b15-93a6-22bf25b1c054"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "vdc-relay",
+      "ActorHierarchyName": "s.vdc-relay",
+      "Handle": "auto.five-v-boss.pico-cycler.vdc-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "5VDC Relay",
+      "ComponentId": "c4169008-4189-46af-a227-04e318fffbe8",
+      "ShNodeId": "348746e9-32bf-400d-8f33-4e959f5ee69d"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "tstat-common-relay",
+      "ActorHierarchyName": "s.tstat-common-relay",
+      "Handle": "auto.tstat-common-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "TStat Common Relay",
+      "ComponentId": "2ed6c3ce-c0c8-43b1-b328-772d874ac14c",
+      "ShNodeId": "d9c9709e-64ba-4673-8fb9-b1d562a16dc5"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "charge-discharge-relay",
+      "ActorHierarchyName": "s.charge-discharge-relay",
+      "Handle": "auto.charge-discharge-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Store Charge/Discharge Relay",
+      "ComponentId": "7724a307-d805-4e2c-be8d-1923edd11cfd",
+      "ShNodeId": "1e7a6613-3ef8-4157-9866-c13bceadd9fc"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "hp-failsafe-relay",
+      "ActorHierarchyName": "s.hp-failsafe-relay",
+      "Handle": "auto.hp-failsafe-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Hp Failsafe Relay",
+      "ComponentId": "9179ea65-566d-42a2-99de-aaf1628f0ea9",
+      "ShNodeId": "3bc2b153-3c87-424f-89b2-f522418d5383"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "hp-scada-ops-relay",
+      "ActorHierarchyName": "s.hp-scada-ops-relay",
+      "Handle": "auto.hp-boss.hp-scada-ops-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Hp Scada Ops Relay",
+      "ComponentId": "1db9aaf1-23ff-4348-b2a0-5034b4c376ff",
+      "ShNodeId": "e02227ed-2402-417f-b6a0-1ea6743321ce"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "aquastat-ctrl-relay",
+      "ActorHierarchyName": "s.aquastat-ctrl-relay",
+      "Handle": "auto.aquastat-ctrl-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Aquastat Ctrl Relay",
+      "ComponentId": "588575a4-7064-4498-bfb9-1c7db33e0f83",
+      "ShNodeId": "f7adbd26-e912-442b-aa88-5eeedd867cfc"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "store-pump-relay",
+      "ActorHierarchyName": "s.store-pump-relay",
+      "Handle": "auto.store-pump-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Store Pump Relay",
+      "ComponentId": "3e284702-78d1-4c64-9949-1f32cc95ea56",
+      "ShNodeId": "1ebe2a00-5080-4647-b9d7-3abbb4a3676c"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "secondary-pump-relay",
+      "ActorHierarchyName": "s.secondary-pump-relay",
+      "Handle": "auto.hp-boss.secondary-pump-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Secondary Pump Relay",
+      "ComponentId": "ab0263a7-ba41-4d0e-868d-19431ba29531",
+      "ShNodeId": "dff447f4-f3b5-4c0d-8789-fb0edaf1ea2b"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "secondary-pump-hack-relay",
+      "ActorHierarchyName": "s.secondary-pump-hack-relay",
+      "Handle": "auto.hp-boss.secondary-pump-hack-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Secondary Pump Hack Relay",
+      "ComponentId": "577e7498-61b2-4601-90ae-0ba32f37b889",
+      "ShNodeId": "32d2022f-8632-433b-a38a-50b2a6409bc8"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone1-living-kitchen-failsafe-relay",
+      "ActorHierarchyName": "s.zone1-living-kitchen-failsafe-relay",
+      "Handle": "auto.zone1-living-kitchen-failsafe-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Living-kitchen Zone 1 Failsf",
+      "ComponentId": "d334131b-6cbb-4f72-aad4-caf758155225",
+      "ShNodeId": "a1d3cc28-547e-4c0f-bd16-20bd07266b30"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone1-living-kitchen-ops-relay",
+      "ActorHierarchyName": "s.zone1-living-kitchen-ops-relay",
+      "Handle": "auto.zone1-living-kitchen-ops-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Living-kitchen Zone Scada Ops",
+      "ComponentId": "1fd3feaf-eb78-4dfd-9393-e0abcc3dcfe8",
+      "ShNodeId": "f13322d6-d4b2-4d8b-bc98-4801736cb879"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone2-bedrooms-failsafe-relay",
+      "ActorHierarchyName": "s.zone2-bedrooms-failsafe-relay",
+      "Handle": "auto.zone2-bedrooms-failsafe-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Bedrooms Zone 2 Failsf",
+      "ComponentId": "fe86205f-e007-425f-b1f6-dc8214b7c214",
+      "ShNodeId": "b6a0c28c-81ad-4b97-89e5-57b7fa5bba46"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone2-bedrooms-ops-relay",
+      "ActorHierarchyName": "s.zone2-bedrooms-ops-relay",
+      "Handle": "auto.zone2-bedrooms-ops-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Bedrooms Zone Scada Ops",
+      "ComponentId": "10b0e407-1f6d-4f2a-844b-e3edd1512306",
+      "ShNodeId": "546e9d17-a9c8-4080-9cb1-827599799e78"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone3-garage-failsafe-relay",
+      "ActorHierarchyName": "s.zone3-garage-failsafe-relay",
+      "Handle": "auto.zone3-garage-failsafe-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Garage Zone 3 Failsf",
+      "ComponentId": "9031a55e-b876-459e-a763-a16bf32e5a32",
+      "ShNodeId": "15043ebe-50bf-4d2f-8cb4-2169f86b53ed"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone3-garage-ops-relay",
+      "ActorHierarchyName": "s.zone3-garage-ops-relay",
+      "Handle": "auto.zone3-garage-ops-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Garage Zone Scada Ops",
+      "ComponentId": "9973e3f0-1f1b-4195-8dee-5ce61bc7c370",
+      "ShNodeId": "fd8bbd71-a124-499f-b633-c461e420c9a9"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone4-master-bedrm-failsafe-relay",
+      "ActorHierarchyName": "s.zone4-master-bedrm-failsafe-relay",
+      "Handle": "auto.zone4-master-bedrm-failsafe-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Master-bedrm Zone 4 Failsf",
+      "ComponentId": "96bf05f5-3c93-4082-90a1-08f89f10541e",
+      "ShNodeId": "ebb81519-a07b-47cf-81fc-b549fb4940f3"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "zone4-master-bedrm-ops-relay",
+      "ActorHierarchyName": "s.zone4-master-bedrm-ops-relay",
+      "Handle": "auto.zone4-master-bedrm-ops-relay",
+      "ActorClass": "Relay",
+      "DisplayName": "Master-bedrm Zone Scada Ops",
+      "ComponentId": "f2a8f4b7-d715-4074-a3d8-b388ddc51b71",
+      "ShNodeId": "1b01a265-b9e5-45c2-b733-fab49e92158f"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "buffer",
+      "ActorHierarchyName": "s.buffer",
+      "ActorClass": "ApiTankModule",
+      "DisplayName": "Buffer SIMULATED ApiTankModule actor",
+      "ComponentId": "6d6735aa-e1ce-40f4-8322-c03f9acfb013",
+      "ShNodeId": "adbecec3-981e-4915-998b-c642b1bc871a"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "buffer-depth1",
+      "ActorClass": "NoActor",
+      "DisplayName": "buffer-depth1",
+      "ShNodeId": "072c343d-c12c-4e7d-9e5e-25bce083767f"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "buffer-depth2",
+      "ActorClass": "NoActor",
+      "DisplayName": "buffer-depth2",
+      "ShNodeId": "553a43a0-e158-4bfc-bd98-eaf1c62fb18c"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "buffer-depth3",
+      "ActorClass": "NoActor",
+      "DisplayName": "buffer-depth3",
+      "ShNodeId": "cfd035c2-c058-47c1-8059-58f806d98cc4"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "tank1",
+      "ActorHierarchyName": "s.tank1",
+      "ActorClass": "ApiTankModule",
+      "DisplayName": "Tank1 SIMULATED ApiTankModule actor",
+      "ComponentId": "f2d2a99b-59ce-4d3f-aa67-d67248426cd1",
+      "ShNodeId": "98ad0b96-f9cc-4be9-ab2d-5c07d4e310ef"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "tank1-depth1",
+      "ActorClass": "NoActor",
+      "DisplayName": "tank1-depth1",
+      "ShNodeId": "d870b775-a4f6-44cd-8273-d94068883f8d"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "tank1-depth2",
+      "ActorClass": "NoActor",
+      "DisplayName": "tank1-depth2",
+      "ShNodeId": "0275a641-591a-4774-b022-ad647ad12d91"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "tank1-depth3",
+      "ActorClass": "NoActor",
+      "DisplayName": "tank1-depth3",
+      "ShNodeId": "d6f5477e-14f8-4b23-8396-c4879e69e0d7"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "tank2",
+      "ActorHierarchyName": "s.tank2",
+      "ActorClass": "ApiTankModule",
+      "DisplayName": "Tank2 SIMULATED ApiTankModule actor",
+      "ComponentId": "933abb0e-1ef9-40f8-b8c1-59d2381cb90a",
+      "ShNodeId": "bc539e77-c1a9-4808-9a5b-04ddce209a81"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "tank2-depth1",
+      "ActorClass": "NoActor",
+      "DisplayName": "tank2-depth1",
+      "ShNodeId": "35fddd88-e5d4-44b2-aca3-ba9cf7bd82c8"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "tank2-depth2",
+      "ActorClass": "NoActor",
+      "DisplayName": "tank2-depth2",
+      "ShNodeId": "da07f88d-398f-447d-878f-30788cbd6046"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "tank2-depth3",
+      "ActorClass": "NoActor",
+      "DisplayName": "tank2-depth3",
+      "ShNodeId": "e9d308ef-6fe0-4cc4-af6c-b93204e8c43e"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "tank3",
+      "ActorHierarchyName": "s.tank3",
+      "ActorClass": "ApiTankModule",
+      "DisplayName": "Tank3 SIMULATED ApiTankModule actor",
+      "ComponentId": "33d22a9c-6acd-463b-8c9c-670fbf33967c",
+      "ShNodeId": "f2839a8d-7144-4591-a568-bcd4a4bbb145"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "tank3-depth1",
+      "ActorClass": "NoActor",
+      "DisplayName": "tank3-depth1",
+      "ShNodeId": "3b6a84d2-12cf-471e-b443-58e00215ccf4"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "tank3-depth2",
+      "ActorClass": "NoActor",
+      "DisplayName": "tank3-depth2",
+      "ShNodeId": "c5353293-b9dd-4cb9-8bda-cd47a11397ce"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "tank3-depth3",
+      "ActorClass": "NoActor",
+      "DisplayName": "tank3-depth3",
+      "ShNodeId": "1038ef57-0e06-4bfc-9da0-123107f31f2f"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "dist-010v",
+      "ActorHierarchyName": "s.dist-010v",
+      "Handle": "auto.dist-010v",
+      "ActorClass": "ZeroTenOutputer",
+      "DisplayName": "Dist Pump 010V",
+      "ComponentId": "10147caf-2871-4d5d-b5ce-1f1d31db3571",
+      "ShNodeId": "7238b5ee-a878-406b-925a-eabbaf8da4fe"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "secondary-010v",
+      "ActorHierarchyName": "s.secondary-010v",
+      "Handle": "auto.secondary-010v",
+      "ActorClass": "ZeroTenOutputer",
+      "DisplayName": "Secondary Pump 010V",
+      "ComponentId": "63e4f524-bf6f-4f06-aa08-c5ccef461bf5",
+      "ShNodeId": "546e4208-292c-43b8-81a8-d90c9ebb11a7"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "store-010v",
+      "ActorHierarchyName": "s.store-010v",
+      "Handle": "auto.store-010v",
+      "ActorClass": "ZeroTenOutputer",
+      "DisplayName": "Store Pump 010V",
+      "ComponentId": "bb0bbc16-6132-4555-af1f-d8be3e5207fd",
+      "ShNodeId": "dccc2bf3-0fcc-401e-a070-71ea962a9c99"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "secondary-btu",
+      "ActorHierarchyName": "s.secondary-btu",
+      "ActorClass": "ApiBtuMeter",
+      "DisplayName": "Secondary Btu",
+      "ComponentId": "af7a7cbc-894a-44ea-9a19-42e69a240346",
+      "ShNodeId": "544ebc1b-c340-4d7b-8453-2fbb657867e0"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "secondary-flow",
+      "ActorClass": "NoActor",
+      "DisplayName": "Secondary Flow",
+      "ShNodeId": "cfffe936-3264-4737-8f5a-265bb2ba0822"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "secondary-lwt",
+      "ActorClass": "NoActor",
+      "DisplayName": "Secondary Lwt",
+      "ShNodeId": "625add05-6928-4e36-9479-9c4ac6aee849"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "secondary-ewt",
+      "ActorClass": "NoActor",
+      "DisplayName": "Secondary Ewt",
+      "ShNodeId": "d4404fc6-1025-432e-a5f2-044f8276a9f3"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "dist-flow",
+      "ActorHierarchyName": "s.dist-flow",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Dist Flow Sim Flow Meter",
+      "ComponentId": "2c3b7f3a-eb3b-4569-8a1e-4e82fda4ad9d",
+      "ShNodeId": "54249bee-fe71-40d7-864e-a96fc3467e27"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "primary-flow",
+      "ActorHierarchyName": "s.primary-flow",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Primary Flow Sim Flow Meter",
+      "ComponentId": "0d92d27c-977a-4705-b4c7-0c02882c6306",
+      "ShNodeId": "44e21269-fef9-43c7-b643-860af95bcb75"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "store-flow",
+      "ActorHierarchyName": "s.store-flow",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Store Flow Sim Flow Meter",
+      "ComponentId": "49f320a4-cea6-45fc-8663-1e8491489d61",
+      "ShNodeId": "1525cf98-5746-4625-8b10-e614f3bba864"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "hp-lwt",
+      "ActorHierarchyName": "s.hp-lwt",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Hp Lwt Sim Temp Sensor",
+      "ComponentId": "02943347-7a72-4b00-882d-903b985420a3",
+      "ShNodeId": "1b230655-a397-43c9-8b7a-6d7eea3d51b0"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "hp-ewt",
+      "ActorHierarchyName": "s.hp-ewt",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Hp Ewt Sim Temp Sensor",
+      "ComponentId": "9960577e-6e98-4063-aa75-d819ee46cfa4",
+      "ShNodeId": "456bc0cb-3c96-4441-a30a-aa54a48984aa"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "dist-swt",
+      "ActorHierarchyName": "s.dist-swt",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Dist Swt Sim Temp Sensor",
+      "ComponentId": "cc6d7ee8-e100-4a99-bc0d-7c0f78bcbd2d",
+      "ShNodeId": "dd02670b-4e9c-488b-9846-c8a2cbe4609a"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "dist-rwt",
+      "ActorHierarchyName": "s.dist-rwt",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Dist Rwt Sim Temp Sensor",
+      "ComponentId": "ebe70676-1130-4ba9-9236-f29c6704f694",
+      "ShNodeId": "b0bb4e6e-4391-4b7f-afcc-ac3644f383cd"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "store-hot-pipe",
+      "ActorHierarchyName": "s.store-hot-pipe",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Store Hot Pipe Sim Temp Sensor",
+      "ComponentId": "16890724-0c34-4892-a7ca-eaf07691f700",
+      "ShNodeId": "3c59fbd9-3d16-4378-8abe-3401c155b4a4"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "store-cold-pipe",
+      "ActorHierarchyName": "s.store-cold-pipe",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Store Cold Pipe Sim Temp Sensor",
+      "ComponentId": "be22725b-9dde-4439-9a78-b6775a92bc7f",
+      "ShNodeId": "07e72bfa-f130-4207-b4cb-f7ac25a404ba"
+    },
+    {
+      "TypeName": "spaceheat.node.gt",
+      "Version": "303",
+      "Name": "buffer-hot-pipe",
+      "ActorHierarchyName": "s.buffer-hot-pipe",
+      "ActorClass": "SimSensorActor",
+      "DisplayName": "Buffer Hot Pipe Sim Temp Sensor",
+      "ComponentId": "218b02fb-f97a-498a-93a5-6e631f5a1ada",
+      "ShNodeId": "0a607800-4ec5-4950-a125-6802f7aa4b08"
+    }
+  ],
+  "DataChannels": [
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "hp-odu-pwr",
+      "DisplayName": "HP ODU PWR",
+      "AboutNodeName": "hp-odu",
+      "CapturedByNodeName": "power-meter",
+      "TelemetryName": "PowerW",
+      "Quantity": "Power",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "b00c3825-d75d-495f-9068-938f882b3f38"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "oil-boiler-pwr",
+      "DisplayName": "OIL BOILER PWR",
+      "AboutNodeName": "oil-boiler",
+      "CapturedByNodeName": "power-meter",
+      "TelemetryName": "PowerW",
+      "Quantity": "Power",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "198eb12b-29c4-4772-8054-429f3bb75d4d"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "dist-pump-pwr",
+      "DisplayName": "DIST PUMP PWR",
+      "AboutNodeName": "dist-pump",
+      "CapturedByNodeName": "power-meter",
+      "TelemetryName": "PowerW",
+      "Quantity": "Power",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "a96f57c2-d251-40cb-b14a-0674da9688f9"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "secondary-pump-pwr",
+      "DisplayName": "SECONDARY PUMP PWR",
+      "AboutNodeName": "secondary-pump",
+      "CapturedByNodeName": "power-meter",
+      "TelemetryName": "PowerW",
+      "Quantity": "Power",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "09f3eac8-729c-4434-bbee-2701b1222b88"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "primary-pump-pwr",
+      "DisplayName": "PRIMARY PUMP PWR",
+      "AboutNodeName": "primary-pump",
+      "CapturedByNodeName": "power-meter",
+      "TelemetryName": "PowerW",
+      "Quantity": "Power",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "a218f609-54e7-459a-ab04-1025cd970810"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "store-pump-pwr",
+      "DisplayName": "STORE PUMP PWR",
+      "AboutNodeName": "store-pump",
+      "CapturedByNodeName": "power-meter",
+      "TelemetryName": "PowerW",
+      "Quantity": "Power",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "78e0257e-ddd8-4670-aebb-4ffa6ae2669c"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone1-living-kitchen-whitewire-pwr",
+      "DisplayName": "ZONE1 LIVING KITCHEN WHITEWIRE PWR",
+      "AboutNodeName": "zone1-living-kitchen-whitewire",
+      "CapturedByNodeName": "power-meter",
+      "TelemetryName": "PowerW",
+      "Quantity": "Power",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "f5e3eca4-f9ae-4ff3-81e0-6d241dbda607"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone2-bedrooms-whitewire-pwr",
+      "DisplayName": "ZONE2 BEDROOMS WHITEWIRE PWR",
+      "AboutNodeName": "zone2-bedrooms-whitewire",
+      "CapturedByNodeName": "power-meter",
+      "TelemetryName": "PowerW",
+      "Quantity": "Power",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "c0343236-6dc4-4117-a7d1-06d2818e909f"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone3-garage-whitewire-pwr",
+      "DisplayName": "ZONE3 GARAGE WHITEWIRE PWR",
+      "AboutNodeName": "zone3-garage-whitewire",
+      "CapturedByNodeName": "power-meter",
+      "TelemetryName": "PowerW",
+      "Quantity": "Power",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "84fd8e61-e113-423c-a81d-5064eca5e9ae"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone4-master-bedrm-whitewire-pwr",
+      "DisplayName": "ZONE4 MASTER BEDRM WHITEWIRE PWR",
+      "AboutNodeName": "zone4-master-bedrm-whitewire",
+      "CapturedByNodeName": "power-meter",
+      "TelemetryName": "PowerW",
+      "Quantity": "Power",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "98e09b11-7b0a-4eb5-bb4a-310e3b47caa3"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone1-living-kitchen-temp",
+      "DisplayName": "Zone1 Living Kitchen Temp",
+      "AboutNodeName": "zone1-living-kitchen",
+      "CapturedByNodeName": "zone1-living-kitchen-temp-sensor",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "ebb3c795-51aa-4c51-abc3-21672baa4906"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone2-bedrooms-temp",
+      "DisplayName": "Zone2 Bedrooms Temp",
+      "AboutNodeName": "zone2-bedrooms",
+      "CapturedByNodeName": "zone2-bedrooms-temp-sensor",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "f886115b-60c9-46a0-b0cb-90d79b4177a6"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone3-garage-temp",
+      "DisplayName": "Zone3 Garage Temp",
+      "AboutNodeName": "zone3-garage",
+      "CapturedByNodeName": "zone3-garage-temp-sensor",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "4c29d78f-41b1-4e68-9602-46e01cae74b1"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone4-master-bedrm-temp",
+      "DisplayName": "Zone4 Master Bedrm Temp",
+      "AboutNodeName": "zone4-master-bedrm",
+      "CapturedByNodeName": "zone4-master-bedrm-temp-sensor",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "bd3b236c-c597-46e0-8733-2de5188ff03a"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "vdc-relay",
+      "DisplayName": "5V DC Bus Relay State",
+      "AboutNodeName": "vdc-relay",
+      "CapturedByNodeName": "vdc-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "12b10e77-76f2-4522-8a43-f44d59ee97a3"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tstat-common-relay",
+      "DisplayName": "TStat Common Relay State",
+      "AboutNodeName": "tstat-common-relay",
+      "CapturedByNodeName": "tstat-common-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "dff5bebe-40e8-4f1e-9600-c0b866379fe3"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "charge-discharge-relay",
+      "DisplayName": "Charge/Discharge Relay State",
+      "AboutNodeName": "charge-discharge-relay",
+      "CapturedByNodeName": "charge-discharge-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "27ecd3a9-6d32-4edf-94dd-3868425aeb90"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "hp-failsafe-relay",
+      "DisplayName": "Hp Failsafe Relay State",
+      "AboutNodeName": "hp-failsafe-relay",
+      "CapturedByNodeName": "hp-failsafe-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "257d530d-2073-41df-a71b-c6bb091e6060"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "hp-scada-ops-relay",
+      "DisplayName": "Hp Scada Ops Relay State",
+      "AboutNodeName": "hp-scada-ops-relay",
+      "CapturedByNodeName": "hp-scada-ops-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "9bb4293d-e115-4592-9d06-7264616f296e"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "aquastat-ctrl-relay",
+      "DisplayName": "Aquastat Control Relay State",
+      "AboutNodeName": "aquastat-ctrl-relay",
+      "CapturedByNodeName": "aquastat-ctrl-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "345ffc9f-fcb3-4a45-801d-55835b088bfd"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "store-pump-relay",
+      "DisplayName": "Store Pump Relay State",
+      "AboutNodeName": "store-pump-relay",
+      "CapturedByNodeName": "store-pump-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "a5141896-113a-48c7-87f4-9362a03cbdeb"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "secondary-pump-relay",
+      "DisplayName": "Secondary Pump Relay State",
+      "AboutNodeName": "secondary-pump-relay",
+      "CapturedByNodeName": "secondary-pump-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "e30671d2-b5af-4628-9a82-97712273d32b"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "secondary-pump-hack-relay",
+      "DisplayName": "Secondary Pump Hack Relay State",
+      "AboutNodeName": "secondary-pump-hack-relay",
+      "CapturedByNodeName": "secondary-pump-hack-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "33989e64-a155-4f1e-a188-85483f9e609c"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone1-living-kitchen-failsafe-relay",
+      "DisplayName": "Living-kitchen Zone 1 Failsf Relay State",
+      "AboutNodeName": "zone1-living-kitchen-failsafe-relay",
+      "CapturedByNodeName": "zone1-living-kitchen-failsafe-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "bdcba4c2-4a5a-498f-bdcc-51c6f700be61"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone1-living-kitchen-ops-relay",
+      "DisplayName": "Living-kitchen Zone 1 Scada Ops Relay State",
+      "AboutNodeName": "zone1-living-kitchen-ops-relay",
+      "CapturedByNodeName": "zone1-living-kitchen-ops-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "ac8d2820-81df-4368-b37d-6a3cf5bff498"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone2-bedrooms-failsafe-relay",
+      "DisplayName": "Bedrooms Zone 2 Failsf Relay State",
+      "AboutNodeName": "zone2-bedrooms-failsafe-relay",
+      "CapturedByNodeName": "zone2-bedrooms-failsafe-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "f196ee40-34ad-4d13-a30c-e591abed59e3"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone2-bedrooms-ops-relay",
+      "DisplayName": "Bedrooms Zone 2 Scada Ops Relay State",
+      "AboutNodeName": "zone2-bedrooms-ops-relay",
+      "CapturedByNodeName": "zone2-bedrooms-ops-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "e64455c6-336d-4fb9-8c2f-a8ef0f1875d5"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone3-garage-failsafe-relay",
+      "DisplayName": "Garage Zone 3 Failsf Relay State",
+      "AboutNodeName": "zone3-garage-failsafe-relay",
+      "CapturedByNodeName": "zone3-garage-failsafe-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "1b159250-17e3-4ce4-94f7-37355f2c1660"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone3-garage-ops-relay",
+      "DisplayName": "Garage Zone 3 Scada Ops Relay State",
+      "AboutNodeName": "zone3-garage-ops-relay",
+      "CapturedByNodeName": "zone3-garage-ops-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "87cecbaa-4b63-4c88-9371-00307031a377"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone4-master-bedrm-failsafe-relay",
+      "DisplayName": "Master-bedrm Zone 4 Failsf Relay State",
+      "AboutNodeName": "zone4-master-bedrm-failsafe-relay",
+      "CapturedByNodeName": "zone4-master-bedrm-failsafe-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "9926f403-2f58-47f7-82bf-0df162e56403"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "zone4-master-bedrm-ops-relay",
+      "DisplayName": "Master-bedrm Zone 4 Scada Ops Relay State",
+      "AboutNodeName": "zone4-master-bedrm-ops-relay",
+      "CapturedByNodeName": "zone4-master-bedrm-ops-relay",
+      "TelemetryName": "RelayState",
+      "Quantity": "Unitless",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "e402fd64-94d9-4264-b58b-65b929b8fc9d"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "buffer-depth1-device",
+      "DisplayName": "Buffer Depth 1 Device Temp",
+      "AboutNodeName": "buffer-depth1",
+      "CapturedByNodeName": "buffer",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "9aaf338f-6d14-46cc-aa0d-63cc6091da2e"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "buffer-depth2-device",
+      "DisplayName": "Buffer Depth 2 Device Temp",
+      "AboutNodeName": "buffer-depth2",
+      "CapturedByNodeName": "buffer",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "635ffbbd-7657-450e-88e9-199a6e91b005"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "buffer-depth3-device",
+      "DisplayName": "Buffer Depth 3 Device Temp",
+      "AboutNodeName": "buffer-depth3",
+      "CapturedByNodeName": "buffer",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "969c1ffa-eaad-4bae-8fec-63f9b2d0bda5"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "buffer-depth1-micro-v",
+      "DisplayName": "Buffer Depth 1 MicroVolts",
+      "AboutNodeName": "buffer-depth1",
+      "CapturedByNodeName": "buffer",
+      "TelemetryName": "MicroVolts",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "1ef88aae-9933-4aca-aac7-b3162f19ac13"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "buffer-depth2-micro-v",
+      "DisplayName": "Buffer Depth 2 MicroVolts",
+      "AboutNodeName": "buffer-depth2",
+      "CapturedByNodeName": "buffer",
+      "TelemetryName": "MicroVolts",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "a63dacd1-d777-46b9-a7f9-4adf65079df7"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "buffer-depth3-micro-v",
+      "DisplayName": "Buffer Depth 3 MicroVolts",
+      "AboutNodeName": "buffer-depth3",
+      "CapturedByNodeName": "buffer",
+      "TelemetryName": "MicroVolts",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "8e147919-4649-4a3a-9237-7ba54b935235"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank1-depth1-device",
+      "DisplayName": "Tank1 Depth 1 Device Temp",
+      "AboutNodeName": "tank1-depth1",
+      "CapturedByNodeName": "tank1",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "adfd0b2a-a364-412f-8d52-8fd6e9dc5012"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank1-depth2-device",
+      "DisplayName": "Tank1 Depth 2 Device Temp",
+      "AboutNodeName": "tank1-depth2",
+      "CapturedByNodeName": "tank1",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "ed5f060f-129c-4964-b638-b8284b8fde03"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank1-depth3-device",
+      "DisplayName": "Tank1 Depth 3 Device Temp",
+      "AboutNodeName": "tank1-depth3",
+      "CapturedByNodeName": "tank1",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "67b7cab3-a5be-44b1-b6b0-41f6a65d56d2"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank1-depth1-micro-v",
+      "DisplayName": "Tank1 Depth 1 MicroVolts",
+      "AboutNodeName": "tank1-depth1",
+      "CapturedByNodeName": "tank1",
+      "TelemetryName": "MicroVolts",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "4aee0f59-68c0-4aed-b670-353014ce8893"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank1-depth2-micro-v",
+      "DisplayName": "Tank1 Depth 2 MicroVolts",
+      "AboutNodeName": "tank1-depth2",
+      "CapturedByNodeName": "tank1",
+      "TelemetryName": "MicroVolts",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "9593add3-294d-4584-a5a1-31a2ac0525e1"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank1-depth3-micro-v",
+      "DisplayName": "Tank1 Depth 3 MicroVolts",
+      "AboutNodeName": "tank1-depth3",
+      "CapturedByNodeName": "tank1",
+      "TelemetryName": "MicroVolts",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "ec087e6c-5e8c-4ff1-88ff-65efd76c84b1"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank2-depth1-device",
+      "DisplayName": "Tank2 Depth 1 Device Temp",
+      "AboutNodeName": "tank2-depth1",
+      "CapturedByNodeName": "tank2",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "d789c2e8-41b3-49ba-9de7-7b38305c6e92"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank2-depth2-device",
+      "DisplayName": "Tank2 Depth 2 Device Temp",
+      "AboutNodeName": "tank2-depth2",
+      "CapturedByNodeName": "tank2",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "6c19d0bb-5fea-4e0c-8844-07ab28112a82"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank2-depth3-device",
+      "DisplayName": "Tank2 Depth 3 Device Temp",
+      "AboutNodeName": "tank2-depth3",
+      "CapturedByNodeName": "tank2",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "b17a7856-153c-45a7-87a1-640374f7bc6a"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank2-depth1-micro-v",
+      "DisplayName": "Tank2 Depth 1 MicroVolts",
+      "AboutNodeName": "tank2-depth1",
+      "CapturedByNodeName": "tank2",
+      "TelemetryName": "MicroVolts",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "cc714a25-7691-473e-83f3-6e2802704c70"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank2-depth2-micro-v",
+      "DisplayName": "Tank2 Depth 2 MicroVolts",
+      "AboutNodeName": "tank2-depth2",
+      "CapturedByNodeName": "tank2",
+      "TelemetryName": "MicroVolts",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "6b96c167-6f42-45c4-a72a-e6dc1d81bded"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank2-depth3-micro-v",
+      "DisplayName": "Tank2 Depth 3 MicroVolts",
+      "AboutNodeName": "tank2-depth3",
+      "CapturedByNodeName": "tank2",
+      "TelemetryName": "MicroVolts",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "a642790d-fd8d-4c96-a9b2-2aa50ac12aee"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank3-depth1-device",
+      "DisplayName": "Tank3 Depth 1 Device Temp",
+      "AboutNodeName": "tank3-depth1",
+      "CapturedByNodeName": "tank3",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "1b78a5bb-91f4-4b9a-a86b-37d4b8139036"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank3-depth2-device",
+      "DisplayName": "Tank3 Depth 2 Device Temp",
+      "AboutNodeName": "tank3-depth2",
+      "CapturedByNodeName": "tank3",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "0aab2359-e77e-4e5e-be5e-f0f1cf44e230"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank3-depth3-device",
+      "DisplayName": "Tank3 Depth 3 Device Temp",
+      "AboutNodeName": "tank3-depth3",
+      "CapturedByNodeName": "tank3",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "daace41b-cbc9-4333-ac72-6e03508ca854"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank3-depth1-micro-v",
+      "DisplayName": "Tank3 Depth 1 MicroVolts",
+      "AboutNodeName": "tank3-depth1",
+      "CapturedByNodeName": "tank3",
+      "TelemetryName": "MicroVolts",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "d2d4e8d3-12f0-4a35-901a-d7278c79af96"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank3-depth2-micro-v",
+      "DisplayName": "Tank3 Depth 2 MicroVolts",
+      "AboutNodeName": "tank3-depth2",
+      "CapturedByNodeName": "tank3",
+      "TelemetryName": "MicroVolts",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "10edc324-2148-44e9-a6bf-51e74bd9f6c9"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "tank3-depth3-micro-v",
+      "DisplayName": "Tank3 Depth 3 MicroVolts",
+      "AboutNodeName": "tank3-depth3",
+      "CapturedByNodeName": "tank3",
+      "TelemetryName": "MicroVolts",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "61e16f0e-dd14-41ad-957e-ffc62488b33a"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "dist-010v",
+      "DisplayName": "Dist Pump 010V Level",
+      "AboutNodeName": "dist-010v",
+      "CapturedByNodeName": "dist-010v",
+      "TelemetryName": "VoltsTimesTen",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "355be130-41ed-4db6-9e7b-1d711a92604b"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "secondary-010v",
+      "DisplayName": "Secondary Pump 010V Level",
+      "AboutNodeName": "secondary-010v",
+      "CapturedByNodeName": "secondary-010v",
+      "TelemetryName": "VoltsTimesTen",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "5473efc3-1220-4d7d-a999-d4fa900c23e3"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "store-010v",
+      "DisplayName": "Store Pump 010V Level",
+      "AboutNodeName": "store-010v",
+      "CapturedByNodeName": "store-010v",
+      "TelemetryName": "VoltsTimesTen",
+      "Quantity": "Voltage",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "7ddee11a-3bf2-4c36-9e22-53e2f07b67e4"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "secondary-flow",
+      "DisplayName": "Secondary Flow Gpm X 100",
+      "AboutNodeName": "secondary-flow",
+      "CapturedByNodeName": "secondary-btu",
+      "TelemetryName": "GpmTimes100",
+      "Quantity": "FlowRate",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "556f5b6c-3c93-40da-925d-cc6fc63cdc4d"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "secondary-lwt",
+      "DisplayName": "Secondary Lwt Celsius X 100",
+      "AboutNodeName": "secondary-lwt",
+      "CapturedByNodeName": "secondary-btu",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "eafa569d-2867-4408-94e7-9bc97d83a8c1"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "secondary-ewt",
+      "DisplayName": "Secondary Ewt Celsius X 100",
+      "AboutNodeName": "secondary-ewt",
+      "CapturedByNodeName": "secondary-btu",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "dbdfc244-1889-40c8-a43e-0693fbf5f695"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "dist-flow",
+      "DisplayName": "Dist Flow Gpm X 100",
+      "AboutNodeName": "dist-flow",
+      "CapturedByNodeName": "dist-flow",
+      "TelemetryName": "GpmTimes100",
+      "Quantity": "FlowRate",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "75a308f6-988e-4ec1-8a40-db70cba4ef46"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "dist-flow-hz",
+      "DisplayName": "Dist Flow MicroHz",
+      "AboutNodeName": "dist-flow",
+      "CapturedByNodeName": "dist-flow",
+      "TelemetryName": "MicroHz",
+      "Quantity": "Frequency",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "bbe44981-0cc9-4499-b007-8de8458956a9"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "primary-flow",
+      "DisplayName": "Primary Flow Gpm X 100",
+      "AboutNodeName": "primary-flow",
+      "CapturedByNodeName": "primary-flow",
+      "TelemetryName": "GpmTimes100",
+      "Quantity": "FlowRate",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "db8e0508-ab37-47c8-ae7e-a5f9d1d467df"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "primary-flow-hz",
+      "DisplayName": "Primary Flow MicroHz",
+      "AboutNodeName": "primary-flow",
+      "CapturedByNodeName": "primary-flow",
+      "TelemetryName": "MicroHz",
+      "Quantity": "Frequency",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "e2847c38-08e6-410e-86ce-820acce9d46b"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "store-flow",
+      "DisplayName": "Store Flow Gpm X 100",
+      "AboutNodeName": "store-flow",
+      "CapturedByNodeName": "store-flow",
+      "TelemetryName": "GpmTimes100",
+      "Quantity": "FlowRate",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "b94ee5e9-0539-4800-acf8-915b76d244f6"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "store-flow-hz",
+      "DisplayName": "Store Flow MicroHz",
+      "AboutNodeName": "store-flow",
+      "CapturedByNodeName": "store-flow",
+      "TelemetryName": "MicroHz",
+      "Quantity": "Frequency",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "336257b6-2bd9-4b10-97e7-b33fddd3c181"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "hp-lwt",
+      "DisplayName": "Hp Lwt Temp",
+      "AboutNodeName": "hp-lwt",
+      "CapturedByNodeName": "hp-lwt",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "7d64b460-bf4c-4ecc-a999-fa68f8255fcd"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "hp-ewt",
+      "DisplayName": "Hp Ewt Temp",
+      "AboutNodeName": "hp-ewt",
+      "CapturedByNodeName": "hp-ewt",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "b67b741e-179a-47cf-b1e1-d7877574522e"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "dist-swt",
+      "DisplayName": "Dist Swt Temp",
+      "AboutNodeName": "dist-swt",
+      "CapturedByNodeName": "dist-swt",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "cde85bb8-2832-45bb-b99f-ee5758e678d6"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "dist-rwt",
+      "DisplayName": "Dist Rwt Temp",
+      "AboutNodeName": "dist-rwt",
+      "CapturedByNodeName": "dist-rwt",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "8572d3eb-4c5a-4afd-a1bc-3f7ab19657fc"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "store-hot-pipe",
+      "DisplayName": "Store Hot Pipe Temp",
+      "AboutNodeName": "store-hot-pipe",
+      "CapturedByNodeName": "store-hot-pipe",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "8d3fd3e5-3a44-4e58-a046-6d36475d2e70"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "store-cold-pipe",
+      "DisplayName": "Store Cold Pipe Temp",
+      "AboutNodeName": "store-cold-pipe",
+      "CapturedByNodeName": "store-cold-pipe",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "351cf95c-99ae-4d6f-8d04-4dd939ba60c4"
+    },
+    {
+      "TypeName": "data.channel.gt",
+      "Version": "004",
+      "Name": "buffer-hot-pipe",
+      "DisplayName": "Buffer Hot Pipe Temp",
+      "AboutNodeName": "buffer-hot-pipe",
+      "CapturedByNodeName": "buffer-hot-pipe",
+      "TelemetryName": "CelsiusTimes100",
+      "Quantity": "Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta",
+      "Id": "f3c13c50-840f-46a3-a974-072693478435"
+    }
+  ],
+  "DerivedChannels": [
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "9c8807b6-12b6-40c3-aa72-30dd84b840ba",
+      "Name": "transactive-power",
+      "CreatedByNodeName": "power-meter",
+      "Strategy": "transactive-power",
+      "InputChannelNames": [
+        "hp-odu-pwr"
+      ],
+      "OutputUnit": "Watts",
+      "OutputQuantity": "Power",
+      "EmissionMethod": "OnTrigger",
+      "DisplayName": "Transactive Power W",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "ce157d44-8ec8-4d03-936d-3985443a4b7c",
+      "Name": "usable-energy",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "system-model",
+      "InputChannelNames": [],
+      "OutputUnit": "WattHours",
+      "OutputQuantity": "Energy",
+      "EmissionMethod": "Periodic",
+      "EmitPeriodS": 60,
+      "Parameters": {
+        "EnergyModel": {
+          "TypeName": "gw0.usable.energy.layered",
+          "Version": "000"
+        }
+      },
+      "DisplayName": "Usable Energy Wh",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "092c6fb5-46ec-4c36-91e4-08412cb70fad",
+      "Name": "required-energy",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "system-model",
+      "InputChannelNames": [],
+      "OutputUnit": "WattHours",
+      "OutputQuantity": "Energy",
+      "EmissionMethod": "Periodic",
+      "EmitPeriodS": 60,
+      "Parameters": {
+        "EnergyModel": {
+          "TypeName": "gw0.required.energy.layered",
+          "Version": "000"
+        }
+      },
+      "DisplayName": "Required Energy Wh",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "91077495-894a-4e5f-a77a-300186b2e784",
+      "Name": "last-hour-dist-energy",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "rolling-dist-energy",
+      "InputChannelNames": [
+        "dist-flow",
+        "dist-swt",
+        "dist-rwt"
+      ],
+      "OutputUnit": "WattHours",
+      "OutputQuantity": "Energy",
+      "EmissionMethod": "Periodic",
+      "EmitPeriodS": 60,
+      "DisplayName": "Last Hour Distribution Energy Wh",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "203413ab-0050-4e03-999c-2e9b7104156c",
+      "Name": "zone1-living-kitchen-heat-call",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "heat-call",
+      "InputChannelNames": [
+        "zone1-living-kitchen-whitewire-pwr"
+      ],
+      "OutputUnit": "Unitless",
+      "OutputQuantity": "Unitless",
+      "EmissionMethod": "AsyncAndPeriodic",
+      "AsyncEmitDelta": 1,
+      "EmitPeriodS": 300,
+      "Parameters": {
+        "Interpretation": "GreaterThanThreshold",
+        "Threshold": 10
+      },
+      "DisplayName": "Zone1 Living Kitchen Heat Call",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "1324a8dd-c05e-4125-aa27-7d060efe1038",
+      "Name": "zone2-bedrooms-heat-call",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "heat-call",
+      "InputChannelNames": [
+        "zone2-bedrooms-whitewire-pwr"
+      ],
+      "OutputUnit": "Unitless",
+      "OutputQuantity": "Unitless",
+      "EmissionMethod": "AsyncAndPeriodic",
+      "AsyncEmitDelta": 1,
+      "EmitPeriodS": 300,
+      "Parameters": {
+        "Interpretation": "GreaterThanThreshold",
+        "Threshold": 10
+      },
+      "DisplayName": "Zone2 Bedrooms Heat Call",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "a20c699b-acfd-4d22-b03e-738159d24ff8",
+      "Name": "zone3-garage-heat-call",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "heat-call",
+      "InputChannelNames": [
+        "zone3-garage-whitewire-pwr"
+      ],
+      "OutputUnit": "Unitless",
+      "OutputQuantity": "Unitless",
+      "EmissionMethod": "AsyncAndPeriodic",
+      "AsyncEmitDelta": 1,
+      "EmitPeriodS": 300,
+      "Parameters": {
+        "Interpretation": "GreaterThanThreshold",
+        "Threshold": 10
+      },
+      "DisplayName": "Zone3 Garage Heat Call",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "be89eabe-e75e-4137-acc4-6bc1292bca8d",
+      "Name": "zone4-master-bedrm-heat-call",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "heat-call",
+      "InputChannelNames": [
+        "zone4-master-bedrm-whitewire-pwr"
+      ],
+      "OutputUnit": "Unitless",
+      "OutputQuantity": "Unitless",
+      "EmissionMethod": "AsyncAndPeriodic",
+      "AsyncEmitDelta": 1,
+      "EmitPeriodS": 300,
+      "Parameters": {
+        "Interpretation": "GreaterThanThreshold",
+        "Threshold": 10
+      },
+      "DisplayName": "Zone4 Master Bedrm Heat Call",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "89aeb27a-1145-47ed-b977-adc0d30551bc",
+      "Name": "buffer-depth1",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "identity",
+      "InputChannelNames": [
+        "buffer-depth1-device"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "OnTrigger",
+      "DisplayName": "Buffer Depth1 Effective Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "742ada7f-1d40-4635-94b4-601beb110387",
+      "Name": "buffer-depth2",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "identity",
+      "InputChannelNames": [
+        "buffer-depth2-device"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "OnTrigger",
+      "DisplayName": "Buffer Depth2 Effective Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "0982d139-1d58-472f-8cd2-bd1699d55f66",
+      "Name": "buffer-depth3",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "identity",
+      "InputChannelNames": [
+        "buffer-depth3-device"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "OnTrigger",
+      "DisplayName": "Buffer Depth3 Effective Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "a0484a9b-c9c7-46b2-bb42-f7ba6e819343",
+      "Name": "tank1-depth1",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "identity",
+      "InputChannelNames": [
+        "tank1-depth1-device"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "OnTrigger",
+      "DisplayName": "Tank1 Depth1 Effective Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "fc391724-494d-4a0e-9aa6-3f8aacf51c8d",
+      "Name": "tank1-depth2",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "identity",
+      "InputChannelNames": [
+        "tank1-depth2-device"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "OnTrigger",
+      "DisplayName": "Tank1 Depth2 Effective Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "e375963f-87c9-4c88-b805-605af9de3216",
+      "Name": "tank1-depth3",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "identity",
+      "InputChannelNames": [
+        "tank1-depth3-device"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "OnTrigger",
+      "DisplayName": "Tank1 Depth3 Effective Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "dbb90c81-11a4-4517-8055-581182f7cbef",
+      "Name": "tank2-depth1",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "identity",
+      "InputChannelNames": [
+        "tank2-depth1-device"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "OnTrigger",
+      "DisplayName": "Tank2 Depth1 Effective Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "e0536f85-1383-4739-8b64-939fecd6fe76",
+      "Name": "tank2-depth2",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "identity",
+      "InputChannelNames": [
+        "tank2-depth2-device"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "OnTrigger",
+      "DisplayName": "Tank2 Depth2 Effective Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "86087026-0858-4828-a1ab-396778219589",
+      "Name": "tank2-depth3",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "identity",
+      "InputChannelNames": [
+        "tank2-depth3-device"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "OnTrigger",
+      "DisplayName": "Tank2 Depth3 Effective Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "a9d89cd1-4e41-4a4d-8b9e-e20f97dd5632",
+      "Name": "tank3-depth1",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "identity",
+      "InputChannelNames": [
+        "tank3-depth1-device"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "OnTrigger",
+      "DisplayName": "Tank3 Depth1 Effective Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "15760746-af02-495f-bd67-5b14f5438028",
+      "Name": "tank3-depth2",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "identity",
+      "InputChannelNames": [
+        "tank3-depth2-device"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "OnTrigger",
+      "DisplayName": "Tank3 Depth2 Effective Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "778bb4cb-1605-4ba1-87f9-acb0983afb98",
+      "Name": "tank3-depth3",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "identity",
+      "InputChannelNames": [
+        "tank3-depth3-device"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "OnTrigger",
+      "DisplayName": "Tank3 Depth3 Effective Temperature",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "b7ab882b-f2ac-49fa-94af-591866621383",
+      "Name": "dist-pump-running",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "circulator-running",
+      "InputChannelNames": [
+        "dist-pump-pwr"
+      ],
+      "OutputUnit": "Unitless",
+      "OutputQuantity": "Unitless",
+      "EmissionMethod": "AsyncAndPeriodic",
+      "AsyncEmitDelta": 1,
+      "EmitPeriodS": 300,
+      "Parameters": {
+        "ThresholdW": 4
+      },
+      "DisplayName": "Dist Pump Running",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "81ecfbd0-923d-4473-b2ee-4a0fb5817f47",
+      "Name": "primary-pump-running",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "circulator-running",
+      "InputChannelNames": [
+        "primary-pump-pwr"
+      ],
+      "OutputUnit": "Unitless",
+      "OutputQuantity": "Unitless",
+      "EmissionMethod": "AsyncAndPeriodic",
+      "AsyncEmitDelta": 1,
+      "EmitPeriodS": 300,
+      "Parameters": {
+        "ThresholdW": 4
+      },
+      "DisplayName": "Primary Pump Running",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "07167392-751f-4bf6-9563-5e12f787c3bc",
+      "Name": "store-pump-running",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "circulator-running",
+      "InputChannelNames": [
+        "store-pump-pwr"
+      ],
+      "OutputUnit": "Unitless",
+      "OutputQuantity": "Unitless",
+      "EmissionMethod": "AsyncAndPeriodic",
+      "AsyncEmitDelta": 1,
+      "EmitPeriodS": 300,
+      "Parameters": {
+        "ThresholdW": 4
+      },
+      "DisplayName": "Store Pump Running",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "475c2e61-e135-4071-bc75-84e77a4719af",
+      "Name": "secondary-pump-running",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "circulator-running",
+      "InputChannelNames": [
+        "secondary-pump-pwr"
+      ],
+      "OutputUnit": "Unitless",
+      "OutputQuantity": "Unitless",
+      "EmissionMethod": "AsyncAndPeriodic",
+      "AsyncEmitDelta": 1,
+      "EmitPeriodS": 300,
+      "Parameters": {
+        "ThresholdW": 4
+      },
+      "DisplayName": "Secondary Pump Running",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "51e0d9ca-2884-4889-ba2d-0743d76304da",
+      "Name": "zone1-living-kitchen-set",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "simple-falling-edge-setpoint",
+      "InputChannelNames": [
+        "zone1-living-kitchen-temp",
+        "zone1-living-kitchen-heat-call"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "AsyncAndPeriodic",
+      "AsyncEmitDelta": 20,
+      "EmitPeriodS": 300,
+      "Parameters": {
+        "SetpointThresholdFX100": 200
+      },
+      "DisplayName": "Zone1 Living Kitchen Predicted Setpoint",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "10f19924-4be8-44bc-93bd-18dec020081a",
+      "Name": "zone2-bedrooms-set",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "simple-falling-edge-setpoint",
+      "InputChannelNames": [
+        "zone2-bedrooms-temp",
+        "zone2-bedrooms-heat-call"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "AsyncAndPeriodic",
+      "AsyncEmitDelta": 20,
+      "EmitPeriodS": 300,
+      "Parameters": {
+        "SetpointThresholdFX100": 200
+      },
+      "DisplayName": "Zone2 Bedrooms Predicted Setpoint",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "46a9f31a-e818-4e13-b976-26aa9f61891e",
+      "Name": "zone3-garage-set",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "simple-falling-edge-setpoint",
+      "InputChannelNames": [
+        "zone3-garage-temp",
+        "zone3-garage-heat-call"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "AsyncAndPeriodic",
+      "AsyncEmitDelta": 20,
+      "EmitPeriodS": 300,
+      "Parameters": {
+        "SetpointThresholdFX100": 200
+      },
+      "DisplayName": "Zone3 Garage Predicted Setpoint",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    },
+    {
+      "TypeName": "derived.channel.gt",
+      "Version": "003",
+      "Id": "fa6ab9a0-912c-4e80-9177-5d2952d43c6d",
+      "Name": "zone4-master-bedrm-set",
+      "CreatedByNodeName": "derived-generator",
+      "Strategy": "simple-falling-edge-setpoint",
+      "InputChannelNames": [
+        "zone4-master-bedrm-temp",
+        "zone4-master-bedrm-heat-call"
+      ],
+      "OutputUnit": "FahrenheitX100",
+      "OutputQuantity": "Temperature",
+      "EmissionMethod": "AsyncAndPeriodic",
+      "AsyncEmitDelta": 20,
+      "EmitPeriodS": 300,
+      "Parameters": {
+        "SetpointThresholdFX100": 200
+      },
+      "DisplayName": "Zone4 Master Bedrm Predicted Setpoint",
+      "TerminalAssetAlias": "d1.isone.me.versant.keene.elm1.ta"
+    }
+  ],
+  "Components": [
+    {
+      "TypeName": "electric.meter.component.gt",
+      "Version": "001",
+      "ComponentId": "a42af7d4-23b2-441c-86e8-56581b85baee",
+      "DeviceType": "SimPowerMeter",
+      "ConfigList": [
+        {
+          "TypeName": "electric.meter.channel.config",
+          "Version": "000",
+          "ChannelName": "hp-odu-pwr"
+        },
+        {
+          "TypeName": "electric.meter.channel.config",
+          "Version": "000",
+          "ChannelName": "oil-boiler-pwr"
+        },
+        {
+          "TypeName": "electric.meter.channel.config",
+          "Version": "000",
+          "ChannelName": "dist-pump-pwr"
+        },
+        {
+          "TypeName": "electric.meter.channel.config",
+          "Version": "000",
+          "ChannelName": "secondary-pump-pwr"
+        },
+        {
+          "TypeName": "electric.meter.channel.config",
+          "Version": "000",
+          "ChannelName": "primary-pump-pwr"
+        },
+        {
+          "TypeName": "electric.meter.channel.config",
+          "Version": "000",
+          "ChannelName": "store-pump-pwr"
+        },
+        {
+          "TypeName": "electric.meter.channel.config",
+          "Version": "000",
+          "ChannelName": "zone1-living-kitchen-whitewire-pwr"
+        },
+        {
+          "TypeName": "electric.meter.channel.config",
+          "Version": "000",
+          "ChannelName": "zone2-bedrooms-whitewire-pwr"
+        },
+        {
+          "TypeName": "electric.meter.channel.config",
+          "Version": "000",
+          "ChannelName": "zone3-garage-whitewire-pwr"
+        },
+        {
+          "TypeName": "electric.meter.channel.config",
+          "Version": "000",
+          "ChannelName": "zone4-master-bedrm-whitewire-pwr"
+        }
+      ],
+      "DisplayName": "EGauge Power Meter"
+    },
+    {
+      "TypeName": "device.component.gt",
+      "Version": "000",
+      "ComponentId": "c5be814a-7d25-4c83-aee8-0d7cb28676a2",
+      "DeviceType": "SimHpOdu",
+      "DisplayName": "Sim heat-pump outdoor unit"
+    },
+    {
+      "TypeName": "web.server.component.gt",
+      "Version": "001",
+      "ComponentId": "5cde5b99-a29d-48b4-a887-ec35610ca791",
+      "DeviceType": "AbstractWebServer",
+      "WebServer": {
+        "Serve": false,
+        "Host": "0.0.0.0",
+        "Name": "default",
+        "Port": 8000,
+        "Kwargs": {}
+      },
+      "DisplayName": "Web Server default"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "cd90efcb-77a9-4625-9c14-373ce904781c",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Zone 1 Living-kitchen Temp Sensor"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "cd540442-5d94-492f-b926-05bd9d0eda6e",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Zone 2 Bedrooms Temp Sensor"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "c516eb8e-5367-4b84-b788-6219a2e13504",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Zone 3 Garage Temp Sensor"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "76130300-ddfb-4f35-8397-3a2d4be3cecc",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Zone 4 Master-bedrm Temp Sensor"
+    },
+    {
+      "TypeName": "scada.board.component.gt",
+      "Version": "000",
+      "ComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "DeviceType": "SimGw108",
+      "I2cAddressList": [
+        32,
+        33
+      ],
+      "DisplayName": "Sim Krida relay panel"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "c4169008-4189-46af-a227-04e318fffbe8",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay1",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "vdc-relay",
+          "ActorName": "vdc-relay",
+          "WiringConfig": "NormallyClosed",
+          "EventType": "change.relay.state",
+          "DeEnergizingEvent": "CloseRelay",
+          "EnergizingEvent": "OpenRelay",
+          "StateType": "relay.closed.or.open",
+          "DeEnergizedState": "RelayClosed",
+          "EnergizedState": "RelayOpen"
+        }
+      ],
+      "DisplayName": "5VDC Relay"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "2ed6c3ce-c0c8-43b1-b328-772d874ac14c",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay2",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "tstat-common-relay",
+          "ActorName": "tstat-common-relay",
+          "WiringConfig": "NormallyClosed",
+          "EventType": "change.relay.state",
+          "DeEnergizingEvent": "CloseRelay",
+          "EnergizingEvent": "OpenRelay",
+          "StateType": "relay.closed.or.open",
+          "DeEnergizedState": "RelayClosed",
+          "EnergizedState": "RelayOpen"
+        }
+      ],
+      "DisplayName": "TStat Common Relay"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "7724a307-d805-4e2c-be8d-1923edd11cfd",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay3",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "charge-discharge-relay",
+          "ActorName": "charge-discharge-relay",
+          "WiringConfig": "NormallyOpen",
+          "EventType": "change.store.flow.relay",
+          "DeEnergizingEvent": "DischargeStore",
+          "EnergizingEvent": "ChargeStore",
+          "StateType": "store.flow.relay",
+          "DeEnergizedState": "DischargingStore",
+          "EnergizedState": "ChargingStore"
+        }
+      ],
+      "DisplayName": "Store Charge/Discharge Relay"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "9179ea65-566d-42a2-99de-aaf1628f0ea9",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay5",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "hp-failsafe-relay",
+          "ActorName": "hp-failsafe-relay",
+          "WiringConfig": "DoubleThrow",
+          "EventType": "change.heat.pump.control",
+          "DeEnergizingEvent": "SwitchToTankAquastat",
+          "EnergizingEvent": "SwitchToScada",
+          "StateType": "heat.pump.control",
+          "DeEnergizedState": "BufferTankAquastat",
+          "EnergizedState": "Scada"
+        }
+      ],
+      "DisplayName": "Hp Failsafe Relay"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "1db9aaf1-23ff-4348-b2a0-5034b4c376ff",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay6",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "hp-scada-ops-relay",
+          "ActorName": "hp-scada-ops-relay",
+          "WiringConfig": "NormallyClosed",
+          "EventType": "change.relay.state",
+          "DeEnergizingEvent": "CloseRelay",
+          "EnergizingEvent": "OpenRelay",
+          "StateType": "relay.closed.or.open",
+          "DeEnergizedState": "RelayClosed",
+          "EnergizedState": "RelayOpen"
+        }
+      ],
+      "DisplayName": "Hp Scada Ops Relay"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "588575a4-7064-4498-bfb9-1c7db33e0f83",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay8",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "aquastat-ctrl-relay",
+          "ActorName": "aquastat-ctrl-relay",
+          "WiringConfig": "DoubleThrow",
+          "EventType": "change.aquastat.control",
+          "DeEnergizingEvent": "SwitchToBoiler",
+          "EnergizingEvent": "SwitchToScada",
+          "StateType": "aquastat.control.state",
+          "DeEnergizedState": "Boiler",
+          "EnergizedState": "Scada"
+        }
+      ],
+      "DisplayName": "Aquastat Ctrl Relay"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "3e284702-78d1-4c64-9949-1f32cc95ea56",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay9",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "store-pump-relay",
+          "ActorName": "store-pump-relay",
+          "WiringConfig": "NormallyOpen",
+          "EventType": "change.relay.state",
+          "DeEnergizingEvent": "OpenRelay",
+          "EnergizingEvent": "CloseRelay",
+          "StateType": "relay.closed.or.open",
+          "DeEnergizedState": "RelayOpen",
+          "EnergizedState": "RelayClosed"
+        }
+      ],
+      "DisplayName": "Store Pump Relay"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "ab0263a7-ba41-4d0e-868d-19431ba29531",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay11",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "secondary-pump-relay",
+          "ActorName": "secondary-pump-relay",
+          "WiringConfig": "NormallyOpen",
+          "EventType": "change.relay.state",
+          "DeEnergizingEvent": "OpenRelay",
+          "EnergizingEvent": "CloseRelay",
+          "StateType": "relay.closed.or.open",
+          "DeEnergizedState": "RelayOpen",
+          "EnergizedState": "RelayClosed"
+        }
+      ],
+      "DisplayName": "Secondary Pump Relay"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "577e7498-61b2-4601-90ae-0ba32f37b889",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay12",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "secondary-pump-hack-relay",
+          "ActorName": "secondary-pump-hack-relay",
+          "WiringConfig": "NormallyOpen",
+          "EventType": "change.relay.state",
+          "DeEnergizingEvent": "OpenRelay",
+          "EnergizingEvent": "CloseRelay",
+          "StateType": "relay.closed.or.open",
+          "DeEnergizedState": "RelayOpen",
+          "EnergizedState": "RelayClosed"
+        }
+      ],
+      "DisplayName": "Secondary Pump Hack Relay"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "d334131b-6cbb-4f72-aad4-caf758155225",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay17",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "zone1-living-kitchen-failsafe-relay",
+          "ActorName": "zone1-living-kitchen-failsafe-relay",
+          "WiringConfig": "DoubleThrow",
+          "EventType": "change.zone.call.source",
+          "DeEnergizingEvent": "SwitchToWallThermostat",
+          "EnergizingEvent": "SwitchToScada",
+          "StateType": "zone.call.source",
+          "DeEnergizedState": "WallThermostat",
+          "EnergizedState": "Scada"
+        }
+      ],
+      "DisplayName": "Living-kitchen Zone 1 Failsf"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "1fd3feaf-eb78-4dfd-9393-e0abcc3dcfe8",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay18",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "zone1-living-kitchen-ops-relay",
+          "ActorName": "zone1-living-kitchen-ops-relay",
+          "WiringConfig": "NormallyOpen",
+          "EventType": "change.relay.state",
+          "DeEnergizingEvent": "OpenRelay",
+          "EnergizingEvent": "CloseRelay",
+          "StateType": "relay.closed.or.open",
+          "DeEnergizedState": "RelayOpen",
+          "EnergizedState": "RelayClosed"
+        }
+      ],
+      "DisplayName": "Living-kitchen Zone Scada Ops"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "fe86205f-e007-425f-b1f6-dc8214b7c214",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay19",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "zone2-bedrooms-failsafe-relay",
+          "ActorName": "zone2-bedrooms-failsafe-relay",
+          "WiringConfig": "DoubleThrow",
+          "EventType": "change.zone.call.source",
+          "DeEnergizingEvent": "SwitchToWallThermostat",
+          "EnergizingEvent": "SwitchToScada",
+          "StateType": "zone.call.source",
+          "DeEnergizedState": "WallThermostat",
+          "EnergizedState": "Scada"
+        }
+      ],
+      "DisplayName": "Bedrooms Zone 2 Failsf"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "10b0e407-1f6d-4f2a-844b-e3edd1512306",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay20",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "zone2-bedrooms-ops-relay",
+          "ActorName": "zone2-bedrooms-ops-relay",
+          "WiringConfig": "NormallyOpen",
+          "EventType": "change.relay.state",
+          "DeEnergizingEvent": "OpenRelay",
+          "EnergizingEvent": "CloseRelay",
+          "StateType": "relay.closed.or.open",
+          "DeEnergizedState": "RelayOpen",
+          "EnergizedState": "RelayClosed"
+        }
+      ],
+      "DisplayName": "Bedrooms Zone Scada Ops"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "9031a55e-b876-459e-a763-a16bf32e5a32",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay21",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "zone3-garage-failsafe-relay",
+          "ActorName": "zone3-garage-failsafe-relay",
+          "WiringConfig": "DoubleThrow",
+          "EventType": "change.zone.call.source",
+          "DeEnergizingEvent": "SwitchToWallThermostat",
+          "EnergizingEvent": "SwitchToScada",
+          "StateType": "zone.call.source",
+          "DeEnergizedState": "WallThermostat",
+          "EnergizedState": "Scada"
+        }
+      ],
+      "DisplayName": "Garage Zone 3 Failsf"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "9973e3f0-1f1b-4195-8dee-5ce61bc7c370",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay22",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "zone3-garage-ops-relay",
+          "ActorName": "zone3-garage-ops-relay",
+          "WiringConfig": "NormallyOpen",
+          "EventType": "change.relay.state",
+          "DeEnergizingEvent": "OpenRelay",
+          "EnergizingEvent": "CloseRelay",
+          "StateType": "relay.closed.or.open",
+          "DeEnergizedState": "RelayOpen",
+          "EnergizedState": "RelayClosed"
+        }
+      ],
+      "DisplayName": "Garage Zone Scada Ops"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "96bf05f5-3c93-4082-90a1-08f89f10541e",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay23",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "zone4-master-bedrm-failsafe-relay",
+          "ActorName": "zone4-master-bedrm-failsafe-relay",
+          "WiringConfig": "DoubleThrow",
+          "EventType": "change.zone.call.source",
+          "DeEnergizingEvent": "SwitchToWallThermostat",
+          "EnergizingEvent": "SwitchToScada",
+          "StateType": "zone.call.source",
+          "DeEnergizedState": "WallThermostat",
+          "EnergizedState": "Scada"
+        }
+      ],
+      "DisplayName": "Master-bedrm Zone 4 Failsf"
+    },
+    {
+      "TypeName": "i2c.relay.component.gt",
+      "Version": "000",
+      "ComponentId": "f2a8f4b7-d715-4074-a3d8-b388ddc51b71",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "RelayName": "Relay24",
+      "ConfigList": [
+        {
+          "TypeName": "relay.control.config",
+          "Version": "000",
+          "ChannelName": "zone4-master-bedrm-ops-relay",
+          "ActorName": "zone4-master-bedrm-ops-relay",
+          "WiringConfig": "NormallyOpen",
+          "EventType": "change.relay.state",
+          "DeEnergizingEvent": "OpenRelay",
+          "EnergizingEvent": "CloseRelay",
+          "StateType": "relay.closed.or.open",
+          "DeEnergizedState": "RelayOpen",
+          "EnergizedState": "RelayClosed"
+        }
+      ],
+      "DisplayName": "Master-bedrm Zone Scada Ops"
+    },
+    {
+      "TypeName": "sim.pico.tank.module.component.gt",
+      "Version": "001",
+      "ComponentId": "6d6735aa-e1ce-40f4-8322-c03f9acfb013",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Buffer",
+      "PicoHwUid": "sim-buffer-pico",
+      "TempCalcMethod": "SimpleBeta",
+      "ThermistorBeta": 3977,
+      "SendMicroVolts": true,
+      "Samples": 1000,
+      "NumSampleAverages": 30,
+      "SerialNumber": "NA",
+      "SimLifeS": 120,
+      "SimRebootS": 20,
+      "SimulatesTypeName": "pico.tank.module.component.gt",
+      "SimulatesVersion": "012"
+    },
+    {
+      "TypeName": "sim.pico.tank.module.component.gt",
+      "Version": "001",
+      "ComponentId": "f2d2a99b-59ce-4d3f-aa67-d67248426cd1",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Tank1",
+      "PicoHwUid": "sim-tank1-pico",
+      "TempCalcMethod": "SimpleBeta",
+      "ThermistorBeta": 3977,
+      "SendMicroVolts": true,
+      "Samples": 1000,
+      "NumSampleAverages": 30,
+      "SerialNumber": "NA",
+      "SimLifeS": 120,
+      "SimRebootS": 20,
+      "SimulatesTypeName": "pico.tank.module.component.gt",
+      "SimulatesVersion": "012"
+    },
+    {
+      "TypeName": "sim.pico.tank.module.component.gt",
+      "Version": "001",
+      "ComponentId": "933abb0e-1ef9-40f8-b8c1-59d2381cb90a",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Tank2",
+      "PicoHwUid": "sim-tank2-pico",
+      "TempCalcMethod": "SimpleBeta",
+      "ThermistorBeta": 3977,
+      "SendMicroVolts": true,
+      "Samples": 1000,
+      "NumSampleAverages": 30,
+      "SerialNumber": "NA",
+      "SimLifeS": 120,
+      "SimRebootS": 20,
+      "SimulatesTypeName": "pico.tank.module.component.gt",
+      "SimulatesVersion": "012"
+    },
+    {
+      "TypeName": "sim.pico.tank.module.component.gt",
+      "Version": "001",
+      "ComponentId": "33d22a9c-6acd-463b-8c9c-670fbf33967c",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Tank3",
+      "PicoHwUid": "sim-tank3-pico",
+      "TempCalcMethod": "SimpleBeta",
+      "ThermistorBeta": 3977,
+      "SendMicroVolts": true,
+      "Samples": 1000,
+      "NumSampleAverages": 30,
+      "SerialNumber": "NA",
+      "SimLifeS": 120,
+      "SimRebootS": 20,
+      "SimulatesTypeName": "pico.tank.module.component.gt",
+      "SimulatesVersion": "012"
+    },
+    {
+      "TypeName": "i2c.dac.output.component.gt",
+      "Version": "000",
+      "ComponentId": "10147caf-2871-4d5d-b5ce-1f1d31db3571",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "DacName": "Dfr1",
+      "ConfigList": [
+        {
+          "TypeName": "dac.output.config",
+          "Version": "000",
+          "ChannelName": "dist-010v",
+          "ActorName": "dist-010v",
+          "DacChannel": "A"
+        }
+      ],
+      "DisplayName": "Dist Pump 010V"
+    },
+    {
+      "TypeName": "i2c.dac.output.component.gt",
+      "Version": "000",
+      "ComponentId": "63e4f524-bf6f-4f06-aa08-c5ccef461bf5",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "DacName": "Dfr1",
+      "ConfigList": [
+        {
+          "TypeName": "dac.output.config",
+          "Version": "000",
+          "ChannelName": "secondary-010v",
+          "ActorName": "secondary-010v",
+          "DacChannel": "B"
+        }
+      ],
+      "DisplayName": "Secondary Pump 010V"
+    },
+    {
+      "TypeName": "i2c.dac.output.component.gt",
+      "Version": "000",
+      "ComponentId": "bb0bbc16-6132-4555-af1f-d8be3e5207fd",
+      "BoardComponentId": "12e5a7b6-dfef-401f-b31e-2902adaeabaf",
+      "DacName": "Dfr2",
+      "ConfigList": [
+        {
+          "TypeName": "dac.output.config",
+          "Version": "000",
+          "ChannelName": "store-010v",
+          "ActorName": "store-010v",
+          "DacChannel": "A"
+        }
+      ],
+      "DisplayName": "Store Pump 010V"
+    },
+    {
+      "TypeName": "sim.pico.btu.meter.component.gt",
+      "Version": "000",
+      "ComponentId": "af7a7cbc-894a-44ea-9a19-42e69a240346",
+      "DeviceType": "SimSensor",
+      "SerialNumber": "NA",
+      "FlowChannelName": "secondary-flow",
+      "HotChannelName": "secondary-lwt",
+      "ColdChannelName": "secondary-ewt",
+      "ReadCtVoltage": false,
+      "SendHz": false,
+      "FlowMeterType": "SaierFlowSensor",
+      "HzCalcMethod": "UniformWindow",
+      "TempCalcMethod": "SimpleBeta",
+      "GpmFromHzMethod": "Constant",
+      "ThermistorBeta": 3977,
+      "GallonsPerPulse": 0.0009,
+      "AsyncCaptureDeltaGpmX100": 10,
+      "AsyncCaptureDeltaCelsiusX100": 20,
+      "DisplayName": "Sim secondary-btu BtuMeter",
+      "HwUid": "sim-secondary-btu-pico",
+      "SimLifeS": 120,
+      "SimRebootS": 20,
+      "SimulatesTypeName": "pico.btu.meter.component.gt",
+      "SimulatesVersion": "000"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "2c3b7f3a-eb3b-4569-8a1e-4e82fda4ad9d",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Dist Flow Sim Flow Meter"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "0d92d27c-977a-4705-b4c7-0c02882c6306",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Primary Flow Sim Flow Meter"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "49f320a4-cea6-45fc-8663-1e8491489d61",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Store Flow Sim Flow Meter"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "02943347-7a72-4b00-882d-903b985420a3",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Hp Lwt Sim Temp Sensor"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "9960577e-6e98-4063-aa75-d819ee46cfa4",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Hp Ewt Sim Temp Sensor"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "cc6d7ee8-e100-4a99-bc0d-7c0f78bcbd2d",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Dist Swt Sim Temp Sensor"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "ebe70676-1130-4ba9-9236-f29c6704f694",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Dist Rwt Sim Temp Sensor"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "16890724-0c34-4892-a7ca-eaf07691f700",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Store Hot Pipe Sim Temp Sensor"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "be22725b-9dde-4439-9a78-b6775a92bc7f",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Store Cold Pipe Sim Temp Sensor"
+    },
+    {
+      "TypeName": "sim.sensor.component.gt",
+      "Version": "000",
+      "ComponentId": "218b02fb-f97a-498a-93a5-6e631f5a1ada",
+      "DeviceType": "SimSensor",
+      "DisplayName": "Buffer Hot Pipe Sim Temp Sensor"
+    }
+  ],
+  "DeviceTypes": [
+    {
+      "TypeName": "electric.meter.device.type.gt",
+      "Version": "000",
+      "DeviceType": "SimPowerMeter",
+      "DisplayName": "Gridworks Pm1 Simulated Power Meter",
+      "MinPollPeriodMs": 1000,
+      "TelemetryNameList": [
+        "PowerW"
+      ]
+    },
+    {
+      "TypeName": "gw1.scada.device.type.gt",
+      "Version": "000",
+      "DeviceType": "SimGw108",
+      "DisplayName": "GridWorks Simulated Gw108",
+      "MinPollPeriodMs": 200,
+      "BusList": [
+        {
+          "TypeName": "i2c.bus",
+          "Version": "000",
+          "Name": "DefaultBus",
+          "BusNumber": 1
+        }
+      ],
+      "TelemetryNameList": [
+        "RelayState"
+      ],
+      "NativeGpioInputs": [],
+      "NativeGpioOutputs": [],
+      "Expanders": [
+        {
+          "TypeName": "i2c.expander",
+          "Version": "000",
+          "ExpanderIdx": 1,
+          "I2cBus": "DefaultBus",
+          "ExpanderType": "Pcf8575",
+          "AllowedI2cAddressList": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        },
+        {
+          "TypeName": "i2c.expander",
+          "Version": "000",
+          "ExpanderIdx": 2,
+          "I2cBus": "DefaultBus",
+          "ExpanderType": "Pcf8575",
+          "AllowedI2cAddressList": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        }
+      ],
+      "Muxes": [],
+      "I2cRelays": [
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay1",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 0,
+          "BitIndex": 7,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay2",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 0,
+          "BitIndex": 6,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay3",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 0,
+          "BitIndex": 5,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay4",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 0,
+          "BitIndex": 4,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay5",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 0,
+          "BitIndex": 3,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay6",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 0,
+          "BitIndex": 2,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay7",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 0,
+          "BitIndex": 1,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay8",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 0,
+          "BitIndex": 0,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay9",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 1,
+          "BitIndex": 0,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay10",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 1,
+          "BitIndex": 1,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay11",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 1,
+          "BitIndex": 2,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay12",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 1,
+          "BitIndex": 3,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay13",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 1,
+          "BitIndex": 4,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay14",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 1,
+          "BitIndex": 5,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay15",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 1,
+          "BitIndex": 6,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay16",
+          "ExpanderIdx": 1,
+          "RegisterIndex": 1,
+          "BitIndex": 7,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay17",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 0,
+          "BitIndex": 7,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay18",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 0,
+          "BitIndex": 6,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay19",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 0,
+          "BitIndex": 5,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay20",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 0,
+          "BitIndex": 4,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay21",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 0,
+          "BitIndex": 3,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay22",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 0,
+          "BitIndex": 2,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay23",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 0,
+          "BitIndex": 1,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay24",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 0,
+          "BitIndex": 0,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay25",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 1,
+          "BitIndex": 0,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay26",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 1,
+          "BitIndex": 1,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay27",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 1,
+          "BitIndex": 2,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay28",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 1,
+          "BitIndex": 3,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay29",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 1,
+          "BitIndex": 4,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay30",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 1,
+          "BitIndex": 5,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay31",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 1,
+          "BitIndex": 6,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        },
+        {
+          "TypeName": "i2c.relay.capability",
+          "Version": "000",
+          "RelayName": "Relay32",
+          "ExpanderIdx": 2,
+          "RegisterIndex": 1,
+          "BitIndex": 7,
+          "SupportedWiringConfigs": [
+            "NormallyClosed",
+            "NormallyOpen",
+            "DoubleThrow"
+          ]
+        }
+      ],
+      "SupportsPinReadback": false,
+      "RelayEnergizedLevel": 0,
+      "ThermistorAdcs": [],
+      "Dacs": [
+        {
+          "TypeName": "i2c.dac.capability",
+          "Version": "000",
+          "DacName": "Dfr1",
+          "I2cBus": "DefaultBus",
+          "I2cAddress": 94,
+          "DacType": "Gp8403",
+          "Channels": 2
+        },
+        {
+          "TypeName": "i2c.dac.capability",
+          "Version": "000",
+          "DacName": "Dfr2",
+          "I2cBus": "DefaultBus",
+          "I2cAddress": 95,
+          "DacType": "Gp8403",
+          "Channels": 2
+        }
+      ]
+    }
+  ],
+  "Hydronic": {
+    "TypeName": "gw.hydronic",
+    "Version": "000",
+    "Zones": [
+      {
+        "TypeName": "gw1.hvac.zone",
+        "Version": "000",
+        "Name": "living-kitchen",
+        "Critical": true,
+        "KwhPerDegF": 1.0,
+        "PrimaryCircuitPosition": 1
+      },
+      {
+        "TypeName": "gw1.hvac.zone",
+        "Version": "000",
+        "Name": "bedrooms",
+        "Critical": true,
+        "KwhPerDegF": 1.0,
+        "PrimaryCircuitPosition": 2
+      },
+      {
+        "TypeName": "gw1.hvac.zone",
+        "Version": "000",
+        "Name": "garage",
+        "Critical": false,
+        "KwhPerDegF": 0.0,
+        "PrimaryCircuitPosition": 3
+      },
+      {
+        "TypeName": "gw1.hvac.zone",
+        "Version": "000",
+        "Name": "master-bedrm",
+        "Critical": true,
+        "KwhPerDegF": 1.0,
+        "PrimaryCircuitPosition": 4
+      }
+    ],
+    "ZoneCallCircuits": [
+      {
+        "TypeName": "gw1.zone.call.circuit",
+        "Version": "000",
+        "CircuitPosition": 1,
+        "Name": "living-kitchen",
+        "ServesZone": "living-kitchen",
+        "EmitterType": "Other",
+        "CanCool": false,
+        "SetpointSource": "Learned",
+        "Thermostat": {
+          "TypeName": "gw1.zone.thermostat",
+          "Version": "000",
+          "Kind": "MechanicalDial"
+        },
+        "WhitewireChannelName": "zone1-living-kitchen-whitewire-pwr",
+        "SetpointChannelName": "zone1-living-kitchen-set",
+        "TempChannelName": "zone1-living-kitchen-temp",
+        "FailsafeRelayNode": "zone1-living-kitchen-failsafe-relay",
+        "OpsRelayNode": "zone1-living-kitchen-ops-relay"
+      },
+      {
+        "TypeName": "gw1.zone.call.circuit",
+        "Version": "000",
+        "CircuitPosition": 2,
+        "Name": "bedrooms",
+        "ServesZone": "bedrooms",
+        "EmitterType": "Other",
+        "CanCool": false,
+        "SetpointSource": "Learned",
+        "Thermostat": {
+          "TypeName": "gw1.zone.thermostat",
+          "Version": "000",
+          "Kind": "MechanicalDial"
+        },
+        "WhitewireChannelName": "zone2-bedrooms-whitewire-pwr",
+        "SetpointChannelName": "zone2-bedrooms-set",
+        "TempChannelName": "zone2-bedrooms-temp",
+        "FailsafeRelayNode": "zone2-bedrooms-failsafe-relay",
+        "OpsRelayNode": "zone2-bedrooms-ops-relay"
+      },
+      {
+        "TypeName": "gw1.zone.call.circuit",
+        "Version": "000",
+        "CircuitPosition": 3,
+        "Name": "garage",
+        "ServesZone": "garage",
+        "EmitterType": "Other",
+        "CanCool": false,
+        "SetpointSource": "Learned",
+        "Thermostat": {
+          "TypeName": "gw1.zone.thermostat",
+          "Version": "000",
+          "Kind": "MechanicalDial"
+        },
+        "WhitewireChannelName": "zone3-garage-whitewire-pwr",
+        "SetpointChannelName": "zone3-garage-set",
+        "TempChannelName": "zone3-garage-temp",
+        "FailsafeRelayNode": "zone3-garage-failsafe-relay",
+        "OpsRelayNode": "zone3-garage-ops-relay"
+      },
+      {
+        "TypeName": "gw1.zone.call.circuit",
+        "Version": "000",
+        "CircuitPosition": 4,
+        "Name": "master-bedrm",
+        "ServesZone": "master-bedrm",
+        "EmitterType": "Other",
+        "CanCool": false,
+        "SetpointSource": "Learned",
+        "Thermostat": {
+          "TypeName": "gw1.zone.thermostat",
+          "Version": "000",
+          "Kind": "MechanicalDial"
+        },
+        "WhitewireChannelName": "zone4-master-bedrm-whitewire-pwr",
+        "SetpointChannelName": "zone4-master-bedrm-set",
+        "TempChannelName": "zone4-master-bedrm-temp",
+        "FailsafeRelayNode": "zone4-master-bedrm-failsafe-relay",
+        "OpsRelayNode": "zone4-master-bedrm-ops-relay"
+      }
+    ],
+    "Circulators": [
+      {
+        "TypeName": "gw.circulator",
+        "Version": "000",
+        "PumpNodeName": "dist-pump",
+        "Role": "Dist",
+        "RunningChannelName": "dist-pump-running",
+        "FlowChannelName": "dist-flow",
+        "PowerChannelName": "dist-pump-pwr",
+        "ZeroTenNodeName": "dist-010v"
+      },
+      {
+        "TypeName": "gw.circulator",
+        "Version": "000",
+        "PumpNodeName": "primary-pump",
+        "Role": "Primary",
+        "RunningChannelName": "primary-pump-running",
+        "FlowChannelName": "primary-flow",
+        "PowerChannelName": "primary-pump-pwr"
+      },
+      {
+        "TypeName": "gw.circulator",
+        "Version": "000",
+        "PumpNodeName": "store-pump",
+        "Role": "Store",
+        "RunningChannelName": "store-pump-running",
+        "FlowChannelName": "store-flow",
+        "PowerChannelName": "store-pump-pwr",
+        "ZeroTenNodeName": "store-010v"
+      },
+      {
+        "TypeName": "gw.circulator",
+        "Version": "000",
+        "PumpNodeName": "secondary-pump",
+        "Role": "Secondary",
+        "RunningChannelName": "secondary-pump-running",
+        "FlowChannelName": "secondary-flow",
+        "PowerChannelName": "secondary-pump-pwr",
+        "ZeroTenNodeName": "secondary-010v"
+      }
+    ],
+    "WaterStore": {
+      "TypeName": "gw.water.store",
+      "Version": "000",
+      "TotalStoreTanks": 3,
+      "GallonsPerTank": 120,
+      "TempSensorsPerTank": 3
+    },
+    "Backup": {
+      "TypeName": "gw.boiler.backup",
+      "Version": "001",
+      "FailsafeRelayName": "hp-failsafe-relay",
+      "InterceptRelayName": "aquastat-ctrl-relay",
+      "InService": true
+    },
+    "PrimaryFlowSource": "Measured",
+    "PrimaryPumpOwner": "HeatPump",
+    "RefrigerantCycle": "Cascade"
+  },
+  "DisabledNodeNames": [],
+  "DisabledChannelNames": []
+}

@@ -3,7 +3,7 @@
 # The journal keeper from a gridworks-journalkeeper checkout, which is
 # the build context:
 #
-#     podman build -t localhost/beech-sim_journal:latest -f journal.Dockerfile \
+#     podman build -t localhost/sim_journal:latest -f journal.Dockerfile \
 #         --ignorefile journal.Dockerfile.dockerignore \
 #         .sources/gridworks-journalkeeper
 

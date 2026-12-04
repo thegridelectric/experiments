@@ -1,12 +1,11 @@
 {
   "TypeName": "gw.operational.params",
   "Version": "000",
-  "ScadaAlias": "d1.isone.me.versant.keene.beech.at.scada",
+  "ScadaAlias": "d1.isone.me.versant.keene.elm1.scada",
   "FamilyParams": {
-    "TypeName": "gw.house0.family.params",
+    "TypeName": "gw.house0.no.sieg.family.params",
     "Version": "000",
-    "SiegLoopStrategy": "StratProtect",
-    "KeepBufferFull": false,
+    "KeepBufferFull": true,
     "SeasonalStorageMode": "AllTanks"
   },
   "CaptureTuningList": [
@@ -16,34 +15,16 @@
       "ChannelName": "hp-odu-pwr",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
-      "AsyncCaptureDelta": 200,
+      "AsyncCaptureDelta": 100,
       "PollPeriodMs": 1000
     },
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "hp-idu-pwr",
+      "ChannelName": "oil-boiler-pwr",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
-      "AsyncCaptureDelta": 200,
-      "PollPeriodMs": 1000
-    },
-    {
-      "TypeName": "capture.tuning",
-      "Version": "000",
-      "ChannelName": "primary-pump-pwr",
-      "CapturePeriodS": 300,
-      "AsyncCapture": true,
-      "AsyncCaptureDelta": 5,
-      "PollPeriodMs": 1000
-    },
-    {
-      "TypeName": "capture.tuning",
-      "Version": "000",
-      "ChannelName": "store-pump-pwr",
-      "CapturePeriodS": 300,
-      "AsyncCapture": true,
-      "AsyncCaptureDelta": 5,
+      "AsyncCaptureDelta": 2,
       "PollPeriodMs": 1000
     },
     {
@@ -52,31 +33,76 @@
       "ChannelName": "dist-pump-pwr",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
-      "AsyncCaptureDelta": 5,
+      "AsyncCaptureDelta": 2,
       "PollPeriodMs": 1000
     },
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "zone1-down-whitewire-pwr",
+      "ChannelName": "secondary-pump-pwr",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
-      "AsyncCaptureDelta": 10,
+      "AsyncCaptureDelta": 2,
       "PollPeriodMs": 1000
     },
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "zone2-up-whitewire-pwr",
+      "ChannelName": "primary-pump-pwr",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
-      "AsyncCaptureDelta": 10,
+      "AsyncCaptureDelta": 2,
       "PollPeriodMs": 1000
     },
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "zone1-down-temp",
+      "ChannelName": "store-pump-pwr",
+      "CapturePeriodS": 300,
+      "AsyncCapture": true,
+      "AsyncCaptureDelta": 2,
+      "PollPeriodMs": 1000
+    },
+    {
+      "TypeName": "capture.tuning",
+      "Version": "000",
+      "ChannelName": "zone1-living-kitchen-whitewire-pwr",
+      "CapturePeriodS": 300,
+      "AsyncCapture": true,
+      "AsyncCaptureDelta": 2,
+      "PollPeriodMs": 1000
+    },
+    {
+      "TypeName": "capture.tuning",
+      "Version": "000",
+      "ChannelName": "zone2-bedrooms-whitewire-pwr",
+      "CapturePeriodS": 300,
+      "AsyncCapture": true,
+      "AsyncCaptureDelta": 2,
+      "PollPeriodMs": 1000
+    },
+    {
+      "TypeName": "capture.tuning",
+      "Version": "000",
+      "ChannelName": "zone3-garage-whitewire-pwr",
+      "CapturePeriodS": 300,
+      "AsyncCapture": true,
+      "AsyncCaptureDelta": 2,
+      "PollPeriodMs": 1000
+    },
+    {
+      "TypeName": "capture.tuning",
+      "Version": "000",
+      "ChannelName": "zone4-master-bedrm-whitewire-pwr",
+      "CapturePeriodS": 300,
+      "AsyncCapture": true,
+      "AsyncCaptureDelta": 2,
+      "PollPeriodMs": 1000
+    },
+    {
+      "TypeName": "capture.tuning",
+      "Version": "000",
+      "ChannelName": "zone1-living-kitchen-temp",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 1
@@ -84,7 +110,23 @@
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "zone2-up-temp",
+      "ChannelName": "zone2-bedrooms-temp",
+      "CapturePeriodS": 300,
+      "AsyncCapture": true,
+      "AsyncCaptureDelta": 1
+    },
+    {
+      "TypeName": "capture.tuning",
+      "Version": "000",
+      "ChannelName": "zone3-garage-temp",
+      "CapturePeriodS": 300,
+      "AsyncCapture": true,
+      "AsyncCaptureDelta": 1
+    },
+    {
+      "TypeName": "capture.tuning",
+      "Version": "000",
+      "ChannelName": "zone4-master-bedrm-temp",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 1
@@ -155,7 +197,7 @@
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "primary-pump-failsafe-relay",
+      "ChannelName": "secondary-pump-relay",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 1,
@@ -164,7 +206,7 @@
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "primary-pump-scada-ops-relay",
+      "ChannelName": "secondary-pump-hack-relay",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 1,
@@ -173,7 +215,7 @@
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "hp-loop-on-off-relay",
+      "ChannelName": "zone1-living-kitchen-failsafe-relay",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 1,
@@ -182,7 +224,7 @@
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "hp-loop-keep-send-relay",
+      "ChannelName": "zone1-living-kitchen-ops-relay",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 1,
@@ -191,7 +233,7 @@
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "zone1-down-failsafe-relay",
+      "ChannelName": "zone2-bedrooms-failsafe-relay",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 1,
@@ -200,7 +242,7 @@
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "zone1-down-ops-relay",
+      "ChannelName": "zone2-bedrooms-ops-relay",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 1,
@@ -209,7 +251,7 @@
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "zone2-up-failsafe-relay",
+      "ChannelName": "zone3-garage-failsafe-relay",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 1,
@@ -218,7 +260,25 @@
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "zone2-up-ops-relay",
+      "ChannelName": "zone3-garage-ops-relay",
+      "CapturePeriodS": 300,
+      "AsyncCapture": true,
+      "AsyncCaptureDelta": 1,
+      "PollPeriodMs": 200
+    },
+    {
+      "TypeName": "capture.tuning",
+      "Version": "000",
+      "ChannelName": "zone4-master-bedrm-failsafe-relay",
+      "CapturePeriodS": 300,
+      "AsyncCapture": true,
+      "AsyncCaptureDelta": 1,
+      "PollPeriodMs": 200
+    },
+    {
+      "TypeName": "capture.tuning",
+      "Version": "000",
+      "ChannelName": "zone4-master-bedrm-ops-relay",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 1,
@@ -415,7 +475,7 @@
     {
       "TypeName": "capture.tuning",
       "Version": "000",
-      "ChannelName": "primary-010v",
+      "ChannelName": "secondary-010v",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 1
@@ -427,6 +487,30 @@
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 1
+    },
+    {
+      "TypeName": "capture.tuning",
+      "Version": "000",
+      "ChannelName": "secondary-flow",
+      "CapturePeriodS": 300,
+      "AsyncCapture": true,
+      "AsyncCaptureDelta": 10
+    },
+    {
+      "TypeName": "capture.tuning",
+      "Version": "000",
+      "ChannelName": "secondary-lwt",
+      "CapturePeriodS": 300,
+      "AsyncCapture": true,
+      "AsyncCaptureDelta": 20
+    },
+    {
+      "TypeName": "capture.tuning",
+      "Version": "000",
+      "ChannelName": "secondary-ewt",
+      "CapturePeriodS": 300,
+      "AsyncCapture": true,
+      "AsyncCaptureDelta": 20
     },
     {
       "TypeName": "capture.tuning",
@@ -472,22 +556,6 @@
       "TypeName": "capture.tuning",
       "Version": "000",
       "ChannelName": "store-flow-hz",
-      "CapturePeriodS": 300,
-      "AsyncCapture": true,
-      "AsyncCaptureDelta": 100000
-    },
-    {
-      "TypeName": "capture.tuning",
-      "Version": "000",
-      "ChannelName": "sieg-flow",
-      "CapturePeriodS": 300,
-      "AsyncCapture": true,
-      "AsyncCaptureDelta": 10
-    },
-    {
-      "TypeName": "capture.tuning",
-      "Version": "000",
-      "ChannelName": "sieg-flow-hz",
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 100000
@@ -547,22 +615,6 @@
       "CapturePeriodS": 300,
       "AsyncCapture": true,
       "AsyncCaptureDelta": 200
-    },
-    {
-      "TypeName": "capture.tuning",
-      "Version": "000",
-      "ChannelName": "sieg-cold",
-      "CapturePeriodS": 300,
-      "AsyncCapture": true,
-      "AsyncCaptureDelta": 200
-    },
-    {
-      "TypeName": "capture.tuning",
-      "Version": "000",
-      "ChannelName": "sieg-hot",
-      "CapturePeriodS": 300,
-      "AsyncCapture": true,
-      "AsyncCaptureDelta": 200
     }
   ],
   "ZeroTenPowerOnList": [
@@ -570,19 +622,19 @@
       "TypeName": "zero.ten.power.on",
       "Version": "000",
       "NodeName": "dist-010v",
-      "PowerOnVoltsTimesTen": 20
+      "PowerOnVoltsTimesTen": 25
     },
     {
       "TypeName": "zero.ten.power.on",
       "Version": "000",
-      "NodeName": "primary-010v",
-      "PowerOnVoltsTimesTen": 40
+      "NodeName": "secondary-010v",
+      "PowerOnVoltsTimesTen": 21
     },
     {
       "TypeName": "zero.ten.power.on",
       "Version": "000",
       "NodeName": "store-010v",
-      "PowerOnVoltsTimesTen": 0
+      "PowerOnVoltsTimesTen": 25
     }
   ],
   "Standby": false,
@@ -601,31 +653,31 @@
   "CopCurve": {
     "TypeName": "cop.curve",
     "Version": "001",
-    "Intercept": 1.02,
-    "LwtMinusOatCoeff": 0.0
+    "Intercept": 2.517,
+    "LwtMinusOatCoeff": -0.008051
   },
   "HeatingCurve": {
     "TypeName": "heating.curve",
     "Version": "000",
-    "BaselineAlphaTimes10": 55,
-    "BaselineBetaTimes100": -10,
-    "BaselineGammaEx6": 0,
-    "AlphaEx6": -450000,
-    "BetaEx6": 30000,
-    "GammaEx6": -1000,
-    "DeltaEx6": -500,
-    "EpsilonEx6": 6000,
-    "ZetaEx6": 300000,
-    "EtaEx6": 500000,
-    "RhoTimes100": 120,
+    "BaselineAlphaTimes10": 93,
+    "BaselineBetaTimes100": -17,
+    "BaselineGammaEx6": -68,
+    "AlphaEx6": -6552097,
+    "BetaEx6": 196266,
+    "GammaEx6": -50,
+    "DeltaEx6": 0,
+    "EpsilonEx6": 95607,
+    "ZetaEx6": 255844,
+    "EtaEx6": 139032,
+    "RhoTimes100": 139,
     "IntermediatePowerKw": 1.5,
-    "IntermediateRswtF": 100,
-    "DdPowerKw": 5.5,
+    "IntermediateRswtF": 120,
+    "DdPowerKw": 10.4,
     "DdRswtF": 150,
-    "DdRoomTempF": 68,
+    "DdRoomTempF": 62,
     "DdDeltaTF": 20,
     "MaxEwtF": 170,
-    "MassFlowKgH": 480
+    "MassFlowKgH": 512
   },
   "HpTurnOnMinutes": 12,
   "HpMaxKwEl": 9.66,
@@ -658,7 +710,7 @@
     "RswtPenaltyDecayMaxHour": 12,
     "ShortCyclePenaltyEnabled": false,
     "ShortCyclePenaltyWeight": 6.0,
-    "StabilityPenaltyEnabled": false,
+    "StabilityPenaltyEnabled": true,
     "StabilityPenaltyWeight": 0.5,
     "StabilityPenaltyDecay": 0.75,
     "StabilityPenaltyThresholdKwh": 10.0,
@@ -668,7 +720,8 @@
     "TerminalCostEndWindowHours": 24,
     "Experimental": {
       "UnmetLoadPenaltyEnabled": true,
-      "UnmetLoadPenaltyWeight": 10.0
+      "UnmetLoadPenaltyWeight": 10.0,
+      "HeatPumpModeTrackingEnabled": false
     }
   },
   "WeatherBundleName": "us.me.millinocket.moose",

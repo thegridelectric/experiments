@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Fill the beech-sim-bruce volume with the transition matrices the FLO
-# needs for the house in ./house, one per seasonal storage mode.
+# Fill the bruce volume with the transition matrices the FLO needs for
+# the houses, one per seasonal storage mode. Twins have one store, so
+# ./beech1 stands for the Beech pair and ./elm1 for the Elm pair. A
+# matrix already in the volume is loaded, not rebuilt.
 #
 #     ./fill-bruce.sh
 #
@@ -15,15 +17,17 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/images.sh"
 cd "$HERE"
 
-if ! podman image exists localhost/beech-sim_flo:latest; then
+if ! podman image exists localhost/sim_flo:latest; then
     echo "no FLO image. Build it with ./build.sh" >&2
     exit 1
 fi
 
 podman volume create --ignore "$BRUCE_VOLUME" >/dev/null
-podman run --rm --memory 8g --cpus 1 \
-    -e CAN_COMPUTE_TRANSITION_MATRICES=true -e BRUCE_BASE_PATH=/bruce \
-    -v "$BRUCE_VOLUME":/bruce:U -v ./house:/house:ro,z \
-    -v ./flo_matrix.py:/flo_matrix.py:ro,z \
-    --entrypoint python localhost/beech-sim_flo:latest \
-    /flo_matrix.py /house
+for house in beech1 elm1; do
+    podman run --rm --memory 8g --cpus 1 \
+        -e CAN_COMPUTE_TRANSITION_MATRICES=true -e BRUCE_BASE_PATH=/bruce \
+        -v "$BRUCE_VOLUME":/bruce:U -v "./$house":/house:ro,z \
+        -v ./flo_matrix.py:/flo_matrix.py:ro,z \
+        --entrypoint python localhost/sim_flo:latest \
+        /flo_matrix.py /house
+done

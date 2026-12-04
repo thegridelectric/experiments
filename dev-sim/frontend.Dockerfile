@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
 #
 # The web frontend from a gridworks-web-frontend checkout, which is the
-# build context. Vite serves the dev app on any host that reached it,
-# and proxies /api to the API and the realtime socket to the gateway,
-# both on the pod's localhost.
+# build context. The image holds the app and its toolchain. The pod
+# builds the production bundle (so the page uses the host that served
+# it) and serves it with `vite preview`.
 #
-#     podman build -t localhost/beech-sim_frontend:latest -f frontend.Dockerfile \
+#     podman build -t localhost/sim_frontend:latest -f frontend.Dockerfile \
 #         --ignorefile frontend.Dockerfile.dockerignore \
 #         .sources/gridworks-web-frontend
 
@@ -15,4 +15,4 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 EXPOSE 5173
-CMD ["npx", "vite", "--host", "0.0.0.0", "--port", "5173", "--strictPort"]
+CMD ["sh", "-c", "npx vite build && exec npx vite preview --host 0.0.0.0 --port 5173 --strictPort"]

@@ -2,7 +2,7 @@
 #
 # The ear from a gridworks-ear checkout, which is the build context:
 #
-#     podman build -t localhost/beech-sim_ear:latest -f ear.Dockerfile \
+#     podman build -t localhost/sim_ear:latest -f ear.Dockerfile \
 #         --ignorefile ear.Dockerfile.dockerignore \
 #         .sources/gridworks-ear
 #

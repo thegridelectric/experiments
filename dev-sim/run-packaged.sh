@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start the sim from a zip ./package.sh wrote. Load the packed images,
-# pull Rabbit, Mosquitto, Postgres and Timescale, import the bruce
+# pull Rabbit, the registry, Mosquitto, Postgres and Timescale, import the bruce
 # volume if it is packed, then play the pod. Stop with ./stop.sh.
 set -euo pipefail
 
@@ -18,14 +18,19 @@ if [[ -f MANIFEST ]]; then
     fi
 fi
 
-if podman pod exists beech-sim; then
-    echo "beech-sim is already up. Stop it with ./stop.sh" >&2
+if podman pod exists sim; then
+    echo "sim is already up. Stop it with ./stop.sh" >&2
     exit 1
 fi
 
-for need in pod.yaml house/hardware-layout.json house/operational-params.json \
-    house/plant-overrides.json house/ta-deed.json flo/g.node.gt.json \
-    journal_boot.py price.env mm.env; do
+HOUSES=(beech1 beech2 elm1 elm2)
+needs=(pod.yaml plant-overrides.json flo/g.node.gt.json journal_boot.py price.env
+    mm.env mosquitto-1884.conf mosquitto-1886.conf mosquitto-1887.conf)
+for house in "${HOUSES[@]}"; do
+    needs+=("$house/hardware-layout.json" "$house/operational-params.json"
+        "$house/ta-deed.json")
+done
+for need in "${needs[@]}"; do
     if [[ ! -e "$need" ]]; then
         echo "missing $need" >&2
         exit 1
@@ -58,18 +63,18 @@ if [[ -f bruce.tar ]]; then
     fi
 elif ! podman volume exists "$BRUCE_VOLUME"; then
     echo "no bruce.tar and no $BRUCE_VOLUME volume." >&2
-    echo "Fill it before the pod starts:" >&2
+    echo "Fill it before the pod starts, for ./beech1 and again for ./elm1:" >&2
     echo "  podman volume create --ignore $BRUCE_VOLUME" >&2
     echo "  podman run --rm --memory 8g --cpus 1 \\" >&2
     echo "    -e CAN_COMPUTE_TRANSITION_MATRICES=true -e BRUCE_BASE_PATH=/bruce \\" >&2
-    echo "    -v $BRUCE_VOLUME:/bruce:U -v ./house:/house:ro,z \\" >&2
+    echo "    -v $BRUCE_VOLUME:/bruce:U -v ./beech1:/house:ro,z \\" >&2
     echo "    -v ./flo_matrix.py:/flo_matrix.py:ro,z \\" >&2
-    echo "    --entrypoint python localhost/beech-sim_flo:latest \\" >&2
+    echo "    --entrypoint python localhost/sim_flo:latest \\" >&2
     echo "    /flo_matrix.py /house" >&2
     exit 1
 fi
 
-mkdir -p events eventstore
+mkdir -p "${HOUSES[@]/#/events-}" eventstore
 # The podman service resolves a relative hostPath from its own working
 # directory, which under `podman machine` is inside the VM, so the pod is
 # played with this folder's absolute path in place of each "./".
