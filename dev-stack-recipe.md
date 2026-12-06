@@ -306,17 +306,7 @@ cannot parse a `+psycopg2` URL; use the plain `postgresql://` form or
 
 ## A scada and its plant in containers
 
-`2026-11-11-beech-sim-compose/compose.yaml` stands up a sim scada, the
-sim plant it runs and the two brokers they meet on with `docker compose
-up --build -d`, beside the laptop's standing stack: the four share one
-network namespace and publish no port, so nothing collides with port
-8000 or the standing broker. It builds from the sibling
-`gridworks-scada` and `gridworks-terminalasset` checkouts as they stand,
-so check both branches first. The scada image's one recipe is
-`dev-sim/scada.Dockerfile`, and the house is the layout pair in
-`dev-sim/beech1/`.
-
-`dev-sim/` is the same idea grown to a whole `d1` world as one Pod for
+`dev-sim/` is the dev simulation as a whole `d1` world, one Pod for
 `podman kube play`: four houses (the Beech twins and the Elm twins), the
 FLO, price, the market maker, weather, the GNode registry, the journal
 and the web app. It publishes 5173, 8100 and 5434

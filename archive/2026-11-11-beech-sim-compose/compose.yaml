@@ -64,7 +64,6 @@ services:
   events-owner:
     build:
       context: ../../gridworks-scada
-      dockerfile: ../experiments/dev-sim/scada.Dockerfile
     user: "0:0"
     volumes:
       - ./events:/events
@@ -81,7 +80,6 @@ services:
         condition: service_completed_successfully
     build:
       context: ../../gridworks-scada
-      dockerfile: ../experiments/dev-sim/scada.Dockerfile
     environment:
       SCADA_GRIDWORKS_MQTT__PORT: 1885
       SCADA_WEATHER_SOURCE: Sim

@@ -8,8 +8,9 @@
 #
 # Once per house shape or bruce tuning, before the pod starts. The FLO
 # answers only plant shapes whose matrix is in the volume, and the volume
-# stays across ./stop.sh. Needs the FLO image (./build.sh). Takes tens of
-# minutes on one core; the output is each matrix as it is built.
+# stays across ./stop.sh. Runs flo_matrix.py in the FLO image pod.yaml
+# names, pulled here. Takes tens of minutes on one core; the output is
+# each matrix as it is built.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -17,17 +18,13 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/images.sh"
 cd "$HERE"
 
-if ! podman image exists localhost/sim_flo:latest; then
-    echo "no FLO image. Build it with ./build.sh" >&2
-    exit 1
-fi
-
+podman pull "$FLO_IMAGE"
 podman volume create --ignore "$BRUCE_VOLUME" >/dev/null
 for house in beech1 elm1; do
     podman run --rm --memory 8g --cpus 1 \
         -e CAN_COMPUTE_TRANSITION_MATRICES=true -e BRUCE_BASE_PATH=/bruce \
         -v "$BRUCE_VOLUME":/bruce:U -v "./$house":/house:ro,z \
         -v ./flo_matrix.py:/flo_matrix.py:ro,z \
-        --entrypoint python localhost/sim_flo:latest \
+        --entrypoint python "$FLO_IMAGE" \
         /flo_matrix.py /house
 done

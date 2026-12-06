@@ -9,7 +9,7 @@
 # The layouts are tlayouts' sim output, the FLO's GNode is the registry's
 # export, and twin_houses.py runs in the environment of the scada at its
 # commit. The folders are committed, so a box that only plays the pod
-# needs none of this. ./run.sh runs the check before it builds.
+# needs none of this. ./run.sh runs the check before it plays the pod.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
