@@ -26,8 +26,12 @@
 # The pod is named sim. A house's containers are <house>-plant,
 # <house>-scada, <house>-ltn and <house>-mosquitto. Each scada has its
 # own local Mosquitto; 1885 is rabbit's MQTT face.
-# It does not build images. ./run.sh does,
-# then plays this file with each ./ hostPath made absolute to this folder.
+# Every image is pulled: each service's repo publishes it to GHCR as
+# ghcr.io/thegridelectric/<package>:<YYYYMMDD>__<short sha>, the commit's
+# UTC date and first seven hex, and this file names that tag. Moving a
+# pin is editing the tag. ./run.sh checks the houses against sources.txt,
+# pulls, then plays this file with each ./ hostPath made absolute to
+# this folder.
 # Containers that exit non-zero are restarted (OnFailure); weather-mint
 # exits 0 once the records are in, and stays down.
 #
@@ -35,15 +39,8 @@
 # the sim-bruce volume, which survives kube down. Fill it once per
 # house shape or bruce tuning, before the pod starts, for ./beech1 and
 # again for ./elm1 (twins have one store, so one of each pair fills the
-# matrices of both modes):
-#
-#     podman volume create --ignore sim-bruce
-#     podman run --rm --memory 8g --cpus 1 \
-#         -e CAN_COMPUTE_TRANSITION_MATRICES=true -e BRUCE_BASE_PATH=/bruce \
-#         -v sim-bruce:/bruce:U -v ./beech1:/house:ro,z \
-#         -v ./flo_matrix.py:/flo_matrix.py:ro,z \
-#         --entrypoint python localhost/sim_flo:latest \
-#         /flo_matrix.py /house
+# matrices of both modes): ./fill-bruce.sh, which runs flo_matrix.py in
+# the FLO image this file names.
 #
 # The scada and the LTN run from the one scada image, so the LTN is the
 # one the scada's checkout deploys and the two agree on the words between
@@ -121,7 +118,7 @@ spec:
   hostname: rabbit
   initContainers:
     - name: events
-      image: localhost/sim_scada:latest
+      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
       securityContext:
         runAsUser: 0
       command:
@@ -138,7 +135,7 @@ spec:
         - name: events-elm2
           mountPath: /events-elm2
     - name: price-data
-      image: localhost/sim_price:latest
+      image: ghcr.io/thegridelectric/gwpf:20261203__77d09d9
       securityContext:
         runAsUser: 0
       command: ["sh", "-c", "chown 1000:1000 /var/lib/price-forecast"]
@@ -205,7 +202,7 @@ spec:
         - cp /usr/sbin/mosquitto /tmp/mosquitto && exec /tmp/mosquitto -c /mosquitto-1887.conf
 
     - name: beech1-plant
-      image: localhost/sim_plant:latest
+      image: ghcr.io/thegridelectric/gwta:20261204__122249b
       env:
         - name: GWTA_SERVICE_ALIAS
           value: d1.isone.me.versant.keene.beech1.ta
@@ -250,7 +247,7 @@ spec:
             --weather-bundle us.me.millinocket.moose
 
     - name: beech1-scada
-      image: localhost/sim_scada:latest
+      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
       env:
         - name: SCADA_GRIDWORKS_MQTT__PORT
           value: "1885"
@@ -318,7 +315,7 @@ spec:
     # route price-api serves. Its weather is the weather service on the
     # pod's localhost, the bundle the house's operational params name.
     - name: beech1-ltn
-      image: localhost/sim_scada:latest
+      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
       env:
         - name: LTN_SCADA_MQTT__PORT
           value: "1885"
@@ -378,7 +375,7 @@ spec:
           exec python gw_spaceheat/gws ltn run --message-summary
 
     - name: beech2-plant
-      image: localhost/sim_plant:latest
+      image: ghcr.io/thegridelectric/gwta:20261204__122249b
       env:
         - name: GWTA_SERVICE_ALIAS
           value: d1.isone.me.versant.keene.beech2.ta
@@ -423,7 +420,7 @@ spec:
             --weather-bundle us.me.millinocket.moose
 
     - name: beech2-scada
-      image: localhost/sim_scada:latest
+      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
       env:
         - name: SCADA_GRIDWORKS_MQTT__PORT
           value: "1885"
@@ -485,7 +482,7 @@ spec:
           exec python gw_spaceheat/gws run --message-summary --seconds-per-report 60
 
     - name: beech2-ltn
-      image: localhost/sim_scada:latest
+      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
       env:
         - name: LTN_SCADA_MQTT__PORT
           value: "1885"
@@ -545,7 +542,7 @@ spec:
           exec python gw_spaceheat/gws ltn run --message-summary
 
     - name: elm1-plant
-      image: localhost/sim_plant:latest
+      image: ghcr.io/thegridelectric/gwta:20261204__122249b
       env:
         - name: GWTA_SERVICE_ALIAS
           value: d1.isone.me.versant.keene.elm1.ta
@@ -590,7 +587,7 @@ spec:
             --weather-bundle us.me.millinocket.moose
 
     - name: elm1-scada
-      image: localhost/sim_scada:latest
+      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
       env:
         - name: SCADA_GRIDWORKS_MQTT__PORT
           value: "1885"
@@ -652,7 +649,7 @@ spec:
           exec python gw_spaceheat/gws run --message-summary --seconds-per-report 60
 
     - name: elm1-ltn
-      image: localhost/sim_scada:latest
+      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
       env:
         - name: LTN_SCADA_MQTT__PORT
           value: "1885"
@@ -712,7 +709,7 @@ spec:
           exec python gw_spaceheat/gws ltn run --message-summary
 
     - name: elm2-plant
-      image: localhost/sim_plant:latest
+      image: ghcr.io/thegridelectric/gwta:20261204__122249b
       env:
         - name: GWTA_SERVICE_ALIAS
           value: d1.isone.me.versant.keene.elm2.ta
@@ -757,7 +754,7 @@ spec:
             --weather-bundle us.me.millinocket.moose
 
     - name: elm2-scada
-      image: localhost/sim_scada:latest
+      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
       env:
         - name: SCADA_GRIDWORKS_MQTT__PORT
           value: "1885"
@@ -819,7 +816,7 @@ spec:
           exec python gw_spaceheat/gws run --message-summary --seconds-per-report 60
 
     - name: elm2-ltn
-      image: localhost/sim_scada:latest
+      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
       env:
         - name: LTN_SCADA_MQTT__PORT
           value: "1885"
@@ -885,7 +882,7 @@ spec:
     # and the pool replaces its worker. One thread per worker, or numpy sizes
     # its pools to the host's cores.
     - name: flo
-      image: localhost/sim_flo:latest
+      image: ghcr.io/thegridelectric/gwflo:20261206__48d4772
       env:
         - name: GWFLO_RABBIT__URL
           value: amqp://smqPublic:smqPublic@localhost:5672/d1__1
@@ -950,7 +947,7 @@ spec:
     # The price service's actor. It writes the kept forecast once ISO-NE
     # answers; price-api serves that file and does not call ISO-NE.
     - name: price
-      image: localhost/sim_price:latest
+      image: ghcr.io/thegridelectric/gwpf:20261203__77d09d9
       env: &price-env
         - name: GWPF_SERVICE_ALIAS
           value: d1.price
@@ -1010,7 +1007,7 @@ spec:
           PY
 
     - name: price-api
-      image: localhost/sim_price:latest
+      image: ghcr.io/thegridelectric/gwpf:20261203__77d09d9
       env: *price-env
       volumeMounts:
         - name: price-data
@@ -1037,7 +1034,7 @@ spec:
     # broker's rjb bridge, which is the topic the LTN subscribes to from
     # the house's operational params. Bids arrive and are dropped.
     - name: mm
-      image: localhost/sim_mm:latest
+      image: ghcr.io/thegridelectric/gwmm:20261203__e7943f7
       env:
         - name: GWMM_SERVICE_ALIAS
           value: d1.isone.me.versant.keene
@@ -1105,7 +1102,7 @@ spec:
     # and publishes. The dev records are minted by weather-mint once
     # this process is answering.
     - name: weather
-      image: localhost/sim_weather:latest
+      image: ghcr.io/thegridelectric/gwwf:20261203__bdfe78b
       env: &weather-env
         - name: GWWF_SERVICE_ALIAS
           value: d1.weather
@@ -1152,7 +1149,7 @@ spec:
     # from /d1-weather. Migrating here is a no-op once weather has
     # reached head, and it covers this process winning the race.
     - name: weather-api
-      image: localhost/sim_weather:latest
+      image: ghcr.io/thegridelectric/gwwf:20261203__bdfe78b
       env: *weather-env
       command: ["sh", "-c"]
       args:
@@ -1182,7 +1179,7 @@ spec:
     # Mints dev-records/ onto the empty database, in filename order,
     # then exits. The house's bundle is us.me.millinocket.moose.
     - name: weather-mint
-      image: localhost/sim_weather:latest
+      image: ghcr.io/thegridelectric/gwwf:20261203__bdfe78b
       env: *weather-env
       command: ["sh", "-c"]
       args:
@@ -1254,7 +1251,7 @@ spec:
     # whose first snapshot is GNR_SNAPSHOT_STARTUP_DELAY_S after start.
     # The image tag is the grid-node-registry commit in sources.txt.
     - name: gnr
-      image: ghcr.io/thegridelectric/grid-node-registry:cd4c9d69a7cbc99fc0cce21261a67bdffc18eba6
+      image: ghcr.io/thegridelectric/gnr:20261204__cd4c9d6
       env:
         - name: GNR_UNIVERSE
           value: d1
@@ -1325,7 +1322,7 @@ spec:
     # Direct file store: --no-s3 skips the object store and writes each
     # message under XDG_DATA_HOME, which is the host mount.
     - name: ear
-      image: localhost/sim_ear:latest
+      image: ghcr.io/thegridelectric/gear:20261203__afb4711
       securityContext:
         runAsUser: 0
       env:
@@ -1369,7 +1366,7 @@ spec:
           PY
 
     - name: journal
-      image: localhost/sim_journal:latest
+      image: ghcr.io/thegridelectric/gjk:20261204__1b1895d
       env:
         - name: GJK_SERVICE_ALIAS
           value: d1.journal
@@ -1389,7 +1386,7 @@ spec:
     # broker out to the realtime page. The frontend's preview proxies
     # /api here, so this port stays inside the pod.
     - name: web-api
-      image: localhost/sim_web:latest
+      image: ghcr.io/thegridelectric/web-backend:20261204__52a9731
       env: &web-env
         - name: BACKEND_JOURNAL_DB_PASSWORD
           value: unused
@@ -1446,7 +1443,7 @@ spec:
           PY
 
     - name: web-gateway
-      image: localhost/sim_web:latest
+      image: ghcr.io/thegridelectric/web-backend:20261204__52a9731
       env: *web-env
       ports:
         - containerPort: 8100
@@ -1479,7 +1476,7 @@ spec:
           PY
 
     - name: web
-      image: localhost/sim_frontend:latest
+      image: ghcr.io/thegridelectric/web-frontend-dev:20261204__2239890
       ports:
         - containerPort: 5173
           hostPort: 5173

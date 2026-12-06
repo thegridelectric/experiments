@@ -71,8 +71,8 @@ archive/2026-09-15-alerter-no-data/watcher.py
 procedures/sieg-valve-calibration/drive.py
 2026-11-10-plant-crossing/crossing.py
 2026-11-10-plant-loop/loop_check.py
-2026-11-11-beech-sim-compose/stack_check.py
-2026-11-11-beech-sim-compose/channel_readings.py
+archive/2026-11-11-beech-sim-compose/stack_check.py
+archive/2026-11-11-beech-sim-compose/channel_readings.py
 dev-sim/twin_houses.py
 dev-sim/journal_boot.py
 dev-sim/flo_matrix.py

@@ -54,7 +54,8 @@ Five kinds of folder, told apart by where they sit:
   under `runs/`. The first is `procedures/sieg-valve-calibration/`, the
   Siegenthaler valve's positions in motor seconds.
 - `dev-sim/` — the **standing stack**: the dev simulation as one Pod,
-  with its images' Dockerfiles, its run scripts and its houses. Undated
+  pulling each service's published image, with its run scripts and its
+  houses. Undated
   because it is what runs, changed in place; an experiment that runs on
   it is a dated folder of its own and names the commit of the stack it
   ran.

@@ -1,17 +1,9 @@
-# What the pod is built from: one repo and one commit per line.
-# fetch-sources.sh makes ./.sources/<repo> at that commit from the sibling
-# checkout of the same name; build.sh and houses.sh read only
-# ./.sources. To move a pin, change its commit here and run ./run.sh.
-gridworks-terminalasset 122249b043f1acbccf5b9fe6da2650bf13f0c707
-gridworks-scada 0a7b58fa7b3f35ddbe6294018942766f41092563
-gridworks-flo 0e414a14a047cf5ef99755e6b21d010116e21436
-optimal-flexibility 9e93c6cd5ac9ad42930faeed0f74fd6dd288a473
-gridworks-price-forecast 77d09d914622960076a156f4dd380c2bebbd0c46
-gridworks-marketmaker e7943f7c024be2e1973117a87c8da05d7191fd17
-gridworks-journalkeeper 1b1895dc77878be97c6bc786567a61bffaae867b
-gridworks-ear afb4711b16996b7fccdd3520558548670828aa52
-gridworks-weather-forecast bdfe78b9744664ec6e505e1267f0de0c80d71df5
-gridworks-web-backend 52a97315351b83f2985e6da8ef184353f5fb1fda
-gridworks-web-frontend 22398905dde35cfc844eaf63f850410a7a064ea9
+# The repos houses.sh reads, one commit per line. fetch-sources.sh makes
+# ./.sources/<repo> at that commit from the sibling checkout of the same
+# name. The registry and scada commits are the ones their images in
+# pod.yaml were built from, and run.sh checks the tags against them. To
+# move a pin, change its line (and the tag), run ./houses.sh and read
+# the diff.
 tlayouts 84b60151fd5a439d2e708f282c8352a414c09a00
 grid-node-registry cd4c9d69a7cbc99fc0cce21261a67bdffc18eba6
+gridworks-scada b7375e6246390d61374f310ad67cf0f226d9c89d
