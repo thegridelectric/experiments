@@ -108,13 +108,16 @@ writes `g_nodes` from its `g.node.forest`, and the web API reads
   Sourced by `run.sh` and `fill-bruce.sh`.
 - `journal_boot.py`: creates the dev roles, the `gridworks` tables and
   the web login before the keeper starts, in the keeper's image.
-- `flo_matrix.py`: fills the bruce volume with a house's transition
-  matrices, one per seasonal storage mode, run once in the FLO's image.
-  Beech's took 535 s (AllTanks) and 1105 s (BufferOnly) on one core,
-  peaking at 452 MB.
-- `fill-bruce.sh`: runs `flo_matrix.py` for `./beech1` and `./elm1` in
-  the FLO image `pod.yaml` names. Elm's store and bruce tuning are
-  Beech's, so its matrices are Beech's and its run loads them.
+- `flo_matrix.py`: builds the transition matrix a house's FLO requests
+  key on (its storage mode, the tuning's layer count, its store) into the
+  bruce volume, run once in the FLO's image. A BufferOnly house has 9
+  layers and an AllTanks house 27, so the twins need two matrices.
+- `fill-bruce.sh`: runs `flo_matrix.py` for every house folder here
+  (one with an `operational-params.json`) in the FLO image `pod.yaml`
+  names. Houses that share a store and bruce tuning share a matrix, and
+  a run whose matrix is already in the volume loads it in a second. The
+  27-layer matrix is hours on one core; one built elsewhere is copied
+  into the volume under its own name.
 - `flo/g.node.gt.json`: the FLO's identity, `d1.flo`, a copy of the
   registry's export. Written by `houses.sh`.
 - `sources.txt`, `fetch-sources.sh`: the commit of each repo

@@ -3,10 +3,11 @@ into bruce's cache under BRUCE_BASE_PATH. The FLO refuses a plant shape
 with no cached matrix rather than build one in the request path, so this
 runs before the FLO serves the house.
 
-Each request is the FLO's sample flo.params set to the house: its bruce
-tuning from the operational params and its store from the hardware
-layout, in each seasonal storage mode: AllTanks models every store tank
-and BufferOnly one.
+The request is the FLO's sample flo.params set to the house: its bruce
+tuning and seasonal storage mode from the operational params and its
+store from the hardware layout. AllTanks models every store tank and
+BufferOnly one, and the tuning's layer count goes with the mode, so each
+house gets the one matrix its own requests key on.
 bruce keys a matrix on the tuning, the store volume and the longest step,
 so the sample's prices and forecasts do not reach the key.
 
@@ -70,19 +71,19 @@ def main() -> None:
     house = Path(sys.argv[1])
     ops = json.loads((house / "operational-params.json").read_text())
     tuning = FloTuningBruce.from_dict(ops["FloTuning"])
+    mode = SeasonalStorageMode(ops["FamilyParams"]["SeasonalStorageMode"])
     store = water_store(json.loads((house / "hardware-layout.json").read_text()))
-    for mode in SeasonalStorageMode:
-        start = time.monotonic()
-        asset = HeatPumpWaterTankAsset(params_from_request(request(tuning, mode, store)))
-        matrix = get_transition_matrix(asset)
-        peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
-        print(
-            f"{mode.value}: "
-            f"{asset.transition_matrix_params().cache_filename(asset.name)} "
-            f"shape {matrix.next_state_index.shape} in {time.monotonic() - start:.0f} s, "
-            f"peak {peak_mb:.0f} MB",
-            flush=True,
-        )
+    start = time.monotonic()
+    asset = HeatPumpWaterTankAsset(params_from_request(request(tuning, mode, store)))
+    matrix = get_transition_matrix(asset)
+    peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    print(
+        f"{mode.value} {tuning.num_layers} layers: "
+        f"{asset.transition_matrix_params().cache_filename(asset.name)} "
+        f"shape {matrix.next_state_index.shape} in {time.monotonic() - start:.0f} s, "
+        f"peak {peak_mb:.0f} MB",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":
