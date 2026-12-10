@@ -118,7 +118,7 @@ spec:
   hostname: rabbit
   initContainers:
     - name: events
-      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
+      image: ghcr.io/thegridelectric/scada:20261208__7c4a697
       securityContext:
         runAsUser: 0
       command:
@@ -135,7 +135,7 @@ spec:
         - name: events-elm2
           mountPath: /events-elm2
     - name: price-data
-      image: ghcr.io/thegridelectric/gwpf:20261203__77d09d9
+      image: ghcr.io/thegridelectric/gwpf:20261209__524db97
       securityContext:
         runAsUser: 0
       command: ["sh", "-c", "chown 1000:1000 /var/lib/price-forecast"]
@@ -247,7 +247,7 @@ spec:
             --weather-bundle us.me.millinocket.moose
 
     - name: beech1-scada
-      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
+      image: ghcr.io/thegridelectric/scada:20261208__7c4a697
       env:
         - name: SCADA_GRIDWORKS_MQTT__PORT
           value: "1885"
@@ -315,7 +315,7 @@ spec:
     # route price-api serves. Its weather is the weather service on the
     # pod's localhost, the bundle the house's operational params name.
     - name: beech1-ltn
-      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
+      image: ghcr.io/thegridelectric/scada:20261208__7c4a697
       env:
         - name: LTN_SCADA_MQTT__PORT
           value: "1885"
@@ -420,7 +420,7 @@ spec:
             --weather-bundle us.me.millinocket.moose
 
     - name: beech2-scada
-      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
+      image: ghcr.io/thegridelectric/scada:20261208__7c4a697
       env:
         - name: SCADA_GRIDWORKS_MQTT__PORT
           value: "1885"
@@ -482,7 +482,7 @@ spec:
           exec python gw_spaceheat/gws run --message-summary --seconds-per-report 60
 
     - name: beech2-ltn
-      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
+      image: ghcr.io/thegridelectric/scada:20261208__7c4a697
       env:
         - name: LTN_SCADA_MQTT__PORT
           value: "1885"
@@ -587,7 +587,7 @@ spec:
             --weather-bundle us.me.millinocket.moose
 
     - name: elm1-scada
-      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
+      image: ghcr.io/thegridelectric/scada:20261208__7c4a697
       env:
         - name: SCADA_GRIDWORKS_MQTT__PORT
           value: "1885"
@@ -649,7 +649,7 @@ spec:
           exec python gw_spaceheat/gws run --message-summary --seconds-per-report 60
 
     - name: elm1-ltn
-      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
+      image: ghcr.io/thegridelectric/scada:20261208__7c4a697
       env:
         - name: LTN_SCADA_MQTT__PORT
           value: "1885"
@@ -754,7 +754,7 @@ spec:
             --weather-bundle us.me.millinocket.moose
 
     - name: elm2-scada
-      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
+      image: ghcr.io/thegridelectric/scada:20261208__7c4a697
       env:
         - name: SCADA_GRIDWORKS_MQTT__PORT
           value: "1885"
@@ -816,7 +816,7 @@ spec:
           exec python gw_spaceheat/gws run --message-summary --seconds-per-report 60
 
     - name: elm2-ltn
-      image: ghcr.io/thegridelectric/scada:20261204__b7375e6
+      image: ghcr.io/thegridelectric/scada:20261208__7c4a697
       env:
         - name: LTN_SCADA_MQTT__PORT
           value: "1885"
@@ -947,7 +947,7 @@ spec:
     # The price service's actor. It writes the kept forecast once ISO-NE
     # answers; price-api serves that file and does not call ISO-NE.
     - name: price
-      image: ghcr.io/thegridelectric/gwpf:20261203__77d09d9
+      image: ghcr.io/thegridelectric/gwpf:20261209__524db97
       env: &price-env
         - name: GWPF_SERVICE_ALIAS
           value: d1.price
@@ -969,6 +969,8 @@ spec:
           value: d1.isone.me.versant.keene
         - name: GWPF_LTN_ROUTE
           value: /hw1-isone-me-versant-keene-ps/gw0-price-forecast
+        - name: GWPF_ANNOUNCE_STARTUP_DELAY_S
+          value: "30"
       volumeMounts:
         - name: price-data
           mountPath: /var/lib/price-forecast
@@ -1007,7 +1009,7 @@ spec:
           PY
 
     - name: price-api
-      image: ghcr.io/thegridelectric/gwpf:20261203__77d09d9
+      image: ghcr.io/thegridelectric/gwpf:20261209__524db97
       env: *price-env
       volumeMounts:
         - name: price-data
@@ -1034,7 +1036,7 @@ spec:
     # broker's rjb bridge, which is the topic the LTN subscribes to from
     # the house's operational params. Bids arrive and are dropped.
     - name: mm
-      image: ghcr.io/thegridelectric/gwmm:20261203__e7943f7
+      image: ghcr.io/thegridelectric/gwmm:20261209__602736a
       env:
         - name: GWMM_SERVICE_ALIAS
           value: d1.isone.me.versant.keene
@@ -1102,7 +1104,7 @@ spec:
     # and publishes. The dev records are minted by weather-mint once
     # this process is answering.
     - name: weather
-      image: ghcr.io/thegridelectric/gwwf:20261203__bdfe78b
+      image: ghcr.io/thegridelectric/gwwf:20261209__848b31c
       env: &weather-env
         - name: GWWF_SERVICE_ALIAS
           value: d1.weather
@@ -1118,6 +1120,8 @@ spec:
           value: postgresql+psycopg://gwwf:gwwfpass@127.0.0.1:5436/gwwf
         - name: GWWF_API_HOST
           value: 127.0.0.1
+        - name: GWWF_ANNOUNCE_STARTUP_DELAY_S
+          value: "30"
         - name: GWWF_API_PORT
           value: "8531"
       command: ["sh", "-c"]
@@ -1149,7 +1153,7 @@ spec:
     # from /d1-weather. Migrating here is a no-op once weather has
     # reached head, and it covers this process winning the race.
     - name: weather-api
-      image: ghcr.io/thegridelectric/gwwf:20261203__bdfe78b
+      image: ghcr.io/thegridelectric/gwwf:20261209__848b31c
       env: *weather-env
       command: ["sh", "-c"]
       args:
@@ -1179,7 +1183,7 @@ spec:
     # Mints dev-records/ onto the empty database, in filename order,
     # then exits. The house's bundle is us.me.millinocket.moose.
     - name: weather-mint
-      image: ghcr.io/thegridelectric/gwwf:20261203__bdfe78b
+      image: ghcr.io/thegridelectric/gwwf:20261209__848b31c
       env: *weather-env
       command: ["sh", "-c"]
       args:
@@ -1366,7 +1370,7 @@ spec:
           PY
 
     - name: journal
-      image: ghcr.io/thegridelectric/gjk:20261204__1b1895d
+      image: ghcr.io/thegridelectric/gjk:20261208__829e721
       env:
         - name: GJK_SERVICE_ALIAS
           value: d1.journal
@@ -1386,7 +1390,7 @@ spec:
     # broker out to the realtime page. The frontend's preview proxies
     # /api here, so this port stays inside the pod.
     - name: web-api
-      image: ghcr.io/thegridelectric/web-backend:20261204__52a9731
+      image: ghcr.io/thegridelectric/web-backend:20261208__69ce562
       env: &web-env
         - name: BACKEND_JOURNAL_DB_PASSWORD
           value: unused
@@ -1443,7 +1447,7 @@ spec:
           PY
 
     - name: web-gateway
-      image: ghcr.io/thegridelectric/web-backend:20261204__52a9731
+      image: ghcr.io/thegridelectric/web-backend:20261208__69ce562
       env: *web-env
       ports:
         - containerPort: 8100
@@ -1476,7 +1480,7 @@ spec:
           PY
 
     - name: web
-      image: ghcr.io/thegridelectric/web-frontend-dev:20261204__2239890
+      image: ghcr.io/thegridelectric/web-frontend-dev:20261208__f41ac5a
       ports:
         - containerPort: 5173
           hostPort: 5173

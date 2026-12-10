@@ -1,0 +1,493 @@
+{
+  "bindings": [
+    {
+      "arguments": {},
+      "destination": "mm_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.ltn.*.mm.*",
+      "source": "ltnmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "super_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.ltn.*.super.*",
+      "source": "ltnmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "time_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.ltn.*.time.*",
+      "source": "ltnmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "flo_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.ltn.*.flo.*",
+      "source": "ltnmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "ltn_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.flo.*.ltn.*",
+      "source": "flomic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "super_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.mm.*.super.*",
+      "source": "mmmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "time_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.mm.*.time.*",
+      "source": "mmmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "ltn_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.super.*.ltn.*",
+      "source": "supermic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "mm_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.super.*.mm.*",
+      "source": "supermic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "time_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.super.*.time.*",
+      "source": "supermic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "super_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.time.*.super.*",
+      "source": "timemic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "gnr_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.mm.*.gnr.*",
+      "source": "mmmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "mm_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.gnr.*.mm.*",
+      "source": "gnrmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "weather_tx",
+      "destination_type": "exchange",
+      "routing_key": "*.*.weather.*.weather.*",
+      "source": "weathermic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "ear_tx",
+      "destination_type": "exchange",
+      "routing_key": "#",
+      "source": "alertsmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "ear_tx",
+      "destination_type": "exchange",
+      "routing_key": "#",
+      "source": "flomic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "ear_tx",
+      "destination_type": "exchange",
+      "routing_key": "#",
+      "source": "gnrmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "ear_tx",
+      "destination_type": "exchange",
+      "routing_key": "#",
+      "source": "ltnmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "ear_tx",
+      "destination_type": "exchange",
+      "routing_key": "#",
+      "source": "mmmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "ear_tx",
+      "destination_type": "exchange",
+      "routing_key": "#",
+      "source": "pricemic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "ear_tx",
+      "destination_type": "exchange",
+      "routing_key": "#",
+      "source": "supermic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "ear_tx",
+      "destination_type": "exchange",
+      "routing_key": "#",
+      "source": "tamic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "ear_tx",
+      "destination_type": "exchange",
+      "routing_key": "#",
+      "source": "timemic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "ear_tx",
+      "destination_type": "exchange",
+      "routing_key": "#",
+      "source": "weathermic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "ear_tx",
+      "destination_type": "exchange",
+      "routing_key": "#",
+      "source": "amq.topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "gnr_ear_tx",
+      "destination_type": "exchange",
+      "routing_key": "#",
+      "source": "gnr_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "gnr_ear_tx",
+      "destination_type": "exchange",
+      "routing_key": "#",
+      "source": "gnrmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "amq.topic",
+      "destination_type": "exchange",
+      "routing_key": "rjb.#",
+      "source": "timemic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "amq.topic",
+      "destination_type": "exchange",
+      "routing_key": "rjb.#",
+      "source": "gnrmic_tx",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "destination": "amq.topic",
+      "destination_type": "exchange",
+      "routing_key": "rjb.#",
+      "source": "mmmic_tx",
+      "vhost": "d1__1"
+    }
+  ],
+  "exchanges": [
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": true,
+      "name": "ear_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": true,
+      "name": "gnr_ear_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": true,
+      "name": "alerts_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": false,
+      "name": "alertsmic_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": true,
+      "name": "flo_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": false,
+      "name": "flomic_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": true,
+      "name": "gnr_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": false,
+      "name": "gnrmic_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": true,
+      "name": "ltn_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": false,
+      "name": "ltnmic_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": true,
+      "name": "mm_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": false,
+      "name": "mmmic_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": true,
+      "name": "price_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": false,
+      "name": "pricemic_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": true,
+      "name": "super_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": false,
+      "name": "supermic_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": true,
+      "name": "ta_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": false,
+      "name": "tamic_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": true,
+      "name": "time_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": false,
+      "name": "timemic_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": true,
+      "name": "weather_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    },
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "internal": false,
+      "name": "weathermic_tx",
+      "type": "topic",
+      "vhost": "d1__1"
+    }
+  ],
+  "global_parameters": [],
+  "parameters": [],
+  "permissions": [
+    {
+      "configure": ".*",
+      "read": ".*",
+      "user": "smqPublic",
+      "vhost": "d1__1",
+      "write": ".*"
+    }
+  ],
+  "policies": [
+    {
+      "apply-to": "queues",
+      "definition": {
+        "max-length": 1000,
+        "overflow": "drop-head"
+      },
+      "name": "debug-cap",
+      "pattern": "^debug$",
+      "priority": 0,
+      "vhost": "d1__1"
+    }
+  ],
+  "queues": [
+    {
+      "arguments": {},
+      "auto_delete": false,
+      "durable": true,
+      "name": "debug",
+      "vhost": "d1__1"
+    }
+  ],
+  "topic_permissions": [],
+  "users": [
+    {
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "name": "smqPublic",
+      "password_hash": "Gis8TUAK1VsagmBndoIKftO47khQPOXLSCTQZnfgDwW9QDX9",
+      "tags": [
+        "administrator"
+      ]
+    }
+  ],
+  "vhosts": [
+    {
+      "name": "d1__1"
+    }
+  ]
+}

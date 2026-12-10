@@ -1,0 +1,117 @@
+ Service actor  Building
+#0 building with "gw" instance using docker-container driver
+
+#1 [actor internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.82kB done
+#1 DONE 0.0s
+
+#2 [actor] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.3s
+
+#3 [actor] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+#3 CACHED
+
+#4 [actor auth] astral-sh/uv:pull token for ghcr.io
+#4 DONE 0.0s
+
+#5 [actor internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#5 DONE 0.2s
+
+#6 [actor internal] load metadata for docker.io/openmodelica/openmodelica:v1.27.1-minimal
+#6 DONE 0.2s
+
+#7 [actor internal] load metadata for ghcr.io/astral-sh/uv:0.12.23
+#7 DONE 0.5s
+
+#8 [actor internal] load .dockerignore
+#8 transferring context: 157B done
+#8 DONE 0.0s
+
+#9 [actor fmu 1/5] FROM docker.io/openmodelica/openmodelica:v1.27.1-minimal@sha256:ac9a0223e69b8055d444b42f58ccb9680342b56848c68b81385bf83d7c0ba824
+#9 resolve docker.io/openmodelica/openmodelica:v1.27.1-minimal@sha256:ac9a0223e69b8055d444b42f58ccb9680342b56848c68b81385bf83d7c0ba824 done
+#9 DONE 0.0s
+
+#10 [actor] FROM ghcr.io/astral-sh/uv:0.12.23@sha256:61d393e44e249f2e4b526b6c7ddcecce245946826e608e11c93ad4f5bba55b21
+#10 resolve ghcr.io/astral-sh/uv:0.12.23@sha256:61d393e44e249f2e4b526b6c7ddcecce245946826e608e11c93ad4f5bba55b21 done
+#10 DONE 0.0s
+
+#11 [actor plant 1/9] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#11 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 done
+#11 DONE 0.0s
+
+#12 [actor internal] load build context
+#12 transferring context: 51.23kB 0.0s done
+#12 DONE 0.0s
+
+#13 [actor plant 6/9] RUN uv sync --locked --no-dev --no-editable
+#13 CACHED
+
+#14 [actor plant 3/9] WORKDIR /app
+#14 CACHED
+
+#15 [actor plant 2/9] COPY --from=ghcr.io/astral-sh/uv:0.12.23 /uv /usr/local/bin/uv
+#15 CACHED
+
+#16 [actor plant 4/9] COPY pyproject.toml uv.lock README.md LICENSE ./
+#16 CACHED
+
+#17 [actor plant 7/9] COPY --from=fmu /work/KatahdinPlant.fmu /work/BeechPlant.fmu /opt/gwta/
+#17 CACHED
+
+#18 [actor fmu 5/5] RUN omc check_components.mos > check_components.log; cat check_components.log;     test "$(grep -c 'completed successfully' check_components.log)" = 2
+#18 CACHED
+
+#19 [actor plant 5/9] COPY src/ src/
+#19 CACHED
+
+#20 [actor fmu 2/5] WORKDIR /work
+#20 CACHED
+
+#21 [actor fmu 4/5] RUN omc build_fmu.mos && test -f KatahdinPlant.fmu && test -f BeechPlant.fmu
+#21 CACHED
+
+#22 [actor fmu 3/5] COPY modelica/ ./
+#22 CACHED
+
+#23 [actor plant 8/9] RUN useradd --create-home gwta
+#23 CACHED
+
+#24 [actor plant 9/9] WORKDIR /home/gwta
+#24 CACHED
+
+#25 [actor] exporting to docker image format
+#25 exporting layers done
+#25 exporting manifest sha256:24a87075610fa5102b76af36d8426e1de7c160cf8cbfdc04d32e62fff7d11b03 done
+#25 exporting config sha256:4747d7af0bcfdeaf092fbf135ac99bcc3cfd02cae8368dce94cd3e5011ce908a done
+#25 sending tarball
+ Service actor  Built
+#25 sending tarball 1.7s done
+#25 DONE 1.7s
+
+#26 [actor] importing to docker
+#26 DONE 0.0s
+
+#27 [actor] resolving provenance for metadata file
+#27 DONE 0.0s
+ Container p384-plant-1  Stopping
+ Container p384-plant-1  Stopped
+ Container p384-plant-1  Removing
+ Container p384-plant-1  Removed
+ Container p384-rabbit-1  Running
+ Container p384-mosquitto-1  Running
+ Container p384-actor-1  Creating
+ Container p384-stub-fis-1  Running
+ Container p384-scada-1  Recreate
+ Container p384-actor-1  Created
+ Container p384-scada-1  Recreated
+ Container p384-rabbit-1  Waiting
+ Container p384-rabbit-1  Waiting
+ Container p384-rabbit-1  Waiting
+ Container p384-rabbit-1  Healthy
+ Container p384-rabbit-1  Healthy
+ Container p384-scada-1  Starting
+ Container p384-rabbit-1  Healthy
+ Container p384-actor-1  Starting
+ Container p384-actor-1  Started
+ Container p384-scada-1  Started

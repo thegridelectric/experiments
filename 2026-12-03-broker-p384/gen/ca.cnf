@@ -1,0 +1,25 @@
+[ca]
+default_ca = test
+[test]
+database = ca/index.txt
+crlnumber = ca/crlnumber
+default_md = sha256
+default_crl_days = 30
+[req]
+distinguished_name = dn
+prompt = no
+[dn]
+CN = p384-experiment-test-ca
+[v3_ca]
+basicConstraints = critical,CA:TRUE
+keyUsage = critical,keyCertSign,cRLSign
+subjectKeyIdentifier = hash
+[server]
+basicConstraints = CA:FALSE
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = DNS:localhost,IP:127.0.0.1
+[client]
+basicConstraints = CA:FALSE
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = clientAuth

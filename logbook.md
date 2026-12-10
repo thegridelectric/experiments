@@ -13,6 +13,16 @@ leading with what went well). Queued experiments live in
 `future/<slug>/` and sit at the top here as **queued** until their
 first run dates them.
 
+- **2026-12-09 · [tou-tariff-price-service](2026-12-09-tou-tariff-price-service/)**
+  — the price service and the MarketMaker read the tariff word: on the
+  dev-sim pod every forecast hour's delivery and the 18:00 clearing's
+  Delivery component are the word's for the hour, the maker names the
+  tariff by the instance's Alias, no negative hour, and the four houses'
+  summaries serve the same tariff text the page reads; PASS.
+- **2026-12-07 · [tou-tariff-dashboard](2026-12-07-tou-tariff-dashboard/)**
+  — the dashboard reads the tariff word: no band and no negative hour on
+  Thanksgiving, 07-12 and 16-20 on the weekdays; axis title open; the
+  dev-sim pod serves four houses as `layout.lite` 015.
 - **2026-11-20 · [spruce-gw108-revc-bench](2026-11-20-spruce-gw108-revc-bench/)** — first bench of the Gw108 Rev C on spruce, four windows, PASS each (OPS-701): every input, ADC and DAC at its stated pin, bus and address; three of four zones follow their thermostats and bring dist flow (upstairs thermostat suspected); the FCM end of the DB25 was on the Rev B pinout and nothing fed AUX 24 VAC, fixed on the bench, then Pump 2, Valve 1, Pump 3 and the heat pump dry contact each drive their load; the secondary pump reaches full speed near 8.5 V; CT1 reads the store pump; spruce rolled to `jm/gw108-revc` and every relay works under the scada and hp-boss. Open: store flow with the iso valve open and the charge valve closed.
 - **2026-11-18 · [spruce-plant-seam-roll](2026-11-18-spruce-plant-seam-roll/)** — spruce rolled to `jm/plant-seam` (PR 630, device actors reach their hardware through a plant) for 45 minutes: clean boot, the fleet's one GPIO relay actuated twice under the pico cycler with the picos rebooting each time, every channel reporting, no device-path glitch. PR 630 merged as 2b2028f0 and the six houses, secondaries and LTNs rolled to it 19:58 to 20:04 ET with no traceback. Found on the way: the `code-update` posts quieted (#632), the relay pin's in-use warning dropped at setup.
 - **2026-11-13 · [sieg-valve-calibration/beech](procedures/sieg-valve-calibration/runs/2026-11-13-beech/)** — first run of the Siegenthaler valve calibration procedure: three full traverses and two timed stops at beech through admin, pump only. Keep onset 13 s, keep complete 54 s, keep stop 75 s, meter lag 3.5 s, against maple's 26 / 56 / 94 s. The first attempt ran with the pump off (failsafe relay on the heat pump side); the driver now switches it.

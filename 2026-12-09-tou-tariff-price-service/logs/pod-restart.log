@@ -1,0 +1,355 @@
+stop 17:57:09
++++ dirname ./stop.sh
+++ cd .
+++ pwd
++ HERE=/Users/jessica/GridWorks/experiments/dev-sim
++ cd /Users/jessica/GridWorks/experiments/dev-sim
++ podman pod exists beech-sim
++ podman pod exists sim
++ podman kube down pod.yaml
+Pods stopped:
+f7ceea900f127ed5af94916adf246ef56bf9a35802daf88bff8a06a5b0578d4d
+Pods removed:
+f7ceea900f127ed5af94916adf246ef56bf9a35802daf88bff8a06a5b0578d4d
+Secrets removed:
+Volumes removed:
+run 17:57:22
++++ dirname ./run.sh
+++ cd .
+++ pwd
++ HERE=/Users/jessica/GridWorks/experiments/dev-sim
++ source /Users/jessica/GridWorks/experiments/dev-sim/images.sh
+++ IMAGES=()
+++ read -r image
++++ awk '$1 == "image:" {print $2}' /Users/jessica/GridWorks/experiments/dev-sim/pod.yaml
++++ sort -u
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
+++ IMAGES+=("$image")
+++ read -r image
++++ awk '$1 == "image:" && $2 ~ /\/gwflo:/ {print $2}' /Users/jessica/GridWorks/experiments/dev-sim/pod.yaml
++++ sort -u
+++ FLO_IMAGE=ghcr.io/thegridelectric/gwflo:20261206__48d4772
+++ BRUCE_VOLUME=sim-bruce
++ cd /Users/jessica/GridWorks/experiments/dev-sim
++ podman pod exists sim
++ for pair in '"grid-node-registry gnr"' '"gridworks-scada scada"'
++ set -- grid-node-registry gnr
+++ awk -v repo=grid-node-registry '$1 == repo {print $2}' sources.txt
++ commit=cd4c9d69a7cbc99fc0cce21261a67bdffc18eba6
+++ awk -v name=gnr '$1 == "image:" && $2 ~ ("/" name ":") {print $2}' pod.yaml
+++ sort -u
++ tag=ghcr.io/thegridelectric/gnr:20261204__cd4c9d6
++ [[ cd4c9d69a7cbc99fc0cce21261a67bdffc18eba6 != \c\d\4\c\9\d\6* ]]
++ for pair in '"grid-node-registry gnr"' '"gridworks-scada scada"'
++ set -- gridworks-scada scada
+++ awk -v repo=gridworks-scada '$1 == repo {print $2}' sources.txt
++ commit=7c4a697ef04b4ea4732e00288dadef49f2e4d6c1
+++ awk -v name=scada '$1 == "image:" && $2 ~ ("/" name ":") {print $2}' pod.yaml
+++ sort -u
++ tag=ghcr.io/thegridelectric/scada:20261208__7c4a697
++ [[ 7c4a697ef04b4ea4732e00288dadef49f2e4d6c1 != \7\c\4\a\6\9\7* ]]
++ /Users/jessica/GridWorks/experiments/dev-sim/houses.sh --check
++ for image in '"${IMAGES[@]}"'
++ podman pull docker.io/library/eclipse-mosquitto:2
+Trying to pull docker.io/library/eclipse-mosquitto:2...
+Getting image source signatures
+Copying blob sha256:25a98294cfa3ae12afa2800e9bfea9788e674a95f8abd3926a784c541a5bfabd
+Copying blob sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9
+Copying blob sha256:0e4b79315da2fcd649ba22d0481aee77ebe7092b8a22ee3de7bb4898c7ffe3d0
+Copying config sha256:7242e9c4722390ce92de3f4a9fb4f21ae8b2d4ed27783f4613d431d128f3af3f
+Writing manifest to image destination
+7242e9c4722390ce92de3f4a9fb4f21ae8b2d4ed27783f4613d431d128f3af3f
++ for image in '"${IMAGES[@]}"'
++ podman pull docker.io/library/postgres:16
+Trying to pull docker.io/library/postgres:16...
+Getting image source signatures
+Copying blob sha256:07c28650093e932b8a94a742c2c128000f30619cd90a35f0fea27c73d1c28578
+Copying blob sha256:5742a4d965d9b114b61500f982d7e2372690f742f1cbbeae9054380b792c8267
+Copying blob sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6
+Copying blob sha256:b04d793d531e1d92a1c32b6d535a9d2fcc53801fbb2900c3ee716b4737602207
+Copying blob sha256:2cbcfc28649acced8f42fbbd12f5a463ce1821f3e0f42fffcb4a88857a739b59
+Copying blob sha256:107634afbf9547ad7dd742eb114a4fa9980791c57f2666262f2b94bdac78bd4c
+Copying blob sha256:52d55b067867242b4c9f2b680a444b317fff353b8ec4dab2999ea1b69b2d4226
+Copying blob sha256:cf6e09ee7f0cb27ea65ad938f06bf098c45619e4f824528765bcb384d467a126
+Copying blob sha256:0f040d12b715986d026a90b01b0f40fb7bb658d3ef1237e5034e8c2ed6b59135
+Copying blob sha256:f6839eb792611891c54ffffbef49021fe11e1b93817119ad2c86fc0f8d074f16
+Copying blob sha256:cb8be29fdf814f6b52edb88ded70033718baa8b16787cb811baca9c7e56ca5e6
+Copying blob sha256:6d59cdb8031f03b05fe9555af3ba0157f0f16c1b37b3446e620257b528e8b815
+Copying blob sha256:903c0ac5733af3f5e874ba4e6f9a5da167672a759fe14dc1c14ec318b65a1275
+Copying config sha256:15316c337be9290eff799ec243b007491d7602901ffc16c0428ad018f8059935
+Writing manifest to image destination
+15316c337be9290eff799ec243b007491d7602901ffc16c0428ad018f8059935
++ for image in '"${IMAGES[@]}"'
++ podman pull docker.io/timescale/timescaledb-ha:pg18-ts2.25
+Trying to pull docker.io/timescale/timescaledb-ha:pg18-ts2.25...
+Getting image source signatures
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:d8364c8c9df0e0e921c4d9565df4c60b43f71fa9b6d3347292b2246f7e6a42ad
+Copying config sha256:bd87e59b30bdd9d71ce073874d29d06acc1239b26fa80b10ca21ba3a10d325cb
+Writing manifest to image destination
+bd87e59b30bdd9d71ce073874d29d06acc1239b26fa80b10ca21ba3a10d325cb
++ for image in '"${IMAGES[@]}"'
++ podman pull ghcr.io/thegridelectric/dev-rabbit:latest
+Trying to pull ghcr.io/thegridelectric/dev-rabbit:latest...
+Getting image source signatures
+Copying blob sha256:0466551df774a58417278aec7da69fc16d3398a530bf5f7f1f84d86a89585161
+Copying blob sha256:fb9c382718a7bf52127b5af5813e673fce0f47d02c48ded746eb94e8f6d6b811
+Copying blob sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc
+Copying blob sha256:77d7124d7f7012544e36d84b48fc02a773e3876dfdfd6cee7fad22cfc09ec456
+Copying blob sha256:99b716ccf795fbaddae1fe0543d5c543a545399b83c696fd0b50ae96ed998841
+Copying blob sha256:e821e216cf622a3b53c59cb48378180be721c90fe7f4591295713fe57a16f5cc
+Copying blob sha256:d48dbbc350369bb9f0cf3006f83f63add1555b6c604425ca326a18035b5b3d46
+Copying blob sha256:b44d4af8ceb0eb80bafa91d12d3e7f7b6879ee44d237481d30613d0abee682e8
+Copying blob sha256:1b00a9c872d8540dfcf47b2ba1c1af696437e955825ee88bd45d2ef1d255f9d3
+Copying blob sha256:79df7b6f9d6820e0d465dd0c8bb3d2b5750a587fd50dfcba518237886243ff3f
+Copying blob sha256:e6c6c121345da413e0cb1fd71e0f7d113ccaf298fe8a129cbc4061970705afb4
+Copying blob sha256:5fb6dc4006cda7e77eccec64fb598a136ccf527e04fe0115ecffbb85698eebb2
+Copying blob sha256:964b5643f7a3d8e3247b0b8d1431ece35d16f9b22b7337586a8c5ad00ec29044
+Copying blob sha256:ae9d4ef2a4a826d1e2f3068c5d1caf54202f9f780eb70e0cd1aee6af7cc090f7
+Copying config sha256:0ca7e02d7642f7adf177fcfd42ad677ced20042b72e7d9b9b62eb3d1db41f56b
+Writing manifest to image destination
+0ca7e02d7642f7adf177fcfd42ad677ced20042b72e7d9b9b62eb3d1db41f56b
++ for image in '"${IMAGES[@]}"'
++ podman pull ghcr.io/thegridelectric/gear:20261203__afb4711
+Trying to pull ghcr.io/thegridelectric/gear:20261203__afb4711...
+Getting image source signatures
+Copying blob sha256:2eea136a932c3862ebd9b6d1f91fce166d654056f6039ecbca84c0555250dde7
+Copying blob sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae
+Copying blob sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e
+Copying blob sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3
+Copying blob sha256:ddf6e0569a3b9da4982161b375a32a81b54085256b6925a568511de646ab0a9e
+Copying blob sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803
+Copying blob sha256:594838b5f7c46c625371ce5263bd748229efb8f77ddc8488e4ad4939edd19e57
+Copying config sha256:7800cbc094ba4495ee76fb9fde4d2b45798f320b85e0374e21c4ceed5c0bd8ff
+Writing manifest to image destination
+7800cbc094ba4495ee76fb9fde4d2b45798f320b85e0374e21c4ceed5c0bd8ff
++ for image in '"${IMAGES[@]}"'
++ podman pull ghcr.io/thegridelectric/gjk:20261208__829e721
+Trying to pull ghcr.io/thegridelectric/gjk:20261208__829e721...
+Getting image source signatures
+Copying blob sha256:50e95c635781ea463a9f1a811e8f15741192d6b7872ba5cbbe98161be4d328c5
+Copying blob sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e
+Copying blob sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3
+Copying blob sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae
+Copying blob sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803
+Copying blob sha256:281a24abef865232f64969493bc1ece22b7fb37f93919cb573d39bd5f090876d
+Copying blob sha256:926a7499cb9530403efe2656e4f6669910a38f96f1c7e9a0b5b8e9a88f6f4a61
+Copying blob sha256:8d72badf34d6d39d973df4bdb9780b4d2068fdf875060189e4bee0a6cf2ad12d
+Copying config sha256:636d6a60a99b91b265ea70e4d23ba29382bbe0e705489dc7f47ea1c90245037d
+Writing manifest to image destination
+636d6a60a99b91b265ea70e4d23ba29382bbe0e705489dc7f47ea1c90245037d
++ for image in '"${IMAGES[@]}"'
++ podman pull ghcr.io/thegridelectric/gnr:20261204__cd4c9d6
+Trying to pull ghcr.io/thegridelectric/gnr:20261204__cd4c9d6...
+Getting image source signatures
+Copying blob sha256:1919274b512b7b6610436856d2f62700be99667443a25d3987fbfe5383e7ed71
+Copying blob sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae
+Copying blob sha256:40e17eab19592db10ef88ba39e7a0785c7d1984be0cc81a7b79294ca19e5eb97
+Copying blob sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e
+Copying blob sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803
+Copying blob sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3
+Copying blob sha256:c26bad27a1866aadefba5b3487f4e1bdd449e8bb7a0fbf63b54d80d264dd7c5e
+Copying blob sha256:dea7348224a51b72bcba8a34a514956aded48c95d3fc8733102fb804fc3d7f08
+Copying blob sha256:cfd16a9f57f24df38a305208675c3d8d214a2476c40cf89a964041d51cd80eaf
+Copying config sha256:3d899b8a7a393d415a7c879c5b05f6f47c5c15132aa541dc67930ed4b6d170c3
+Writing manifest to image destination
+3d899b8a7a393d415a7c879c5b05f6f47c5c15132aa541dc67930ed4b6d170c3
++ for image in '"${IMAGES[@]}"'
++ podman pull ghcr.io/thegridelectric/gwflo:20261206__48d4772
+Trying to pull ghcr.io/thegridelectric/gwflo:20261206__48d4772...
+Getting image source signatures
+Copying blob sha256:045606bf844186f7e4c8e0ab0e5b14c8a27a0079868bff46bdb0c6ed11a36fb6
+Copying blob sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e
+Copying blob sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3
+Copying blob sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae
+Copying blob sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803
+Copying blob sha256:753da5497615fffeb6542e8872d39a7714718404c9b1f7f2995465163176016a
+Copying blob sha256:ccc9122890f8f8497aa3245d6126f5c6e4437441718ecd97e54cdad687853966
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying config sha256:eaa5c750aae9e0dd4f0d0cd4ff07ec92afcf540ec588b755dd31698558ff263d
+Writing manifest to image destination
+eaa5c750aae9e0dd4f0d0cd4ff07ec92afcf540ec588b755dd31698558ff263d
++ for image in '"${IMAGES[@]}"'
++ podman pull ghcr.io/thegridelectric/gwmm:20261209__06bff15
+Trying to pull ghcr.io/thegridelectric/gwmm:20261209__06bff15...
+Getting image source signatures
+Copying blob sha256:3b4690bfa6056848212c2238670e009657569f6fb2aa1bf6b32e7eb2fa7391da
+Copying blob sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae
+Copying blob sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e
+Copying blob sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803
+Copying blob sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3
+Copying blob sha256:b33a849056cea5030d9cb4a1f2e280e7b2e3367a0a8b37ea2e9ac9d030734843
+Copying blob sha256:9726db8e52827b905992dab01bd9edd83db8de76f4e36c21bd4d6ee14611f751
+Copying blob sha256:d1fc1d42b030a89f7e86ce93924b076cef44af99b865000e91a076da1ae29494
+Copying config sha256:1390e2345f5746139fe13bd08d333eac5bf36608f643302dbe8e05d5ec18c45a
+Writing manifest to image destination
+1390e2345f5746139fe13bd08d333eac5bf36608f643302dbe8e05d5ec18c45a
++ for image in '"${IMAGES[@]}"'
++ podman pull ghcr.io/thegridelectric/gwpf:20261209__6a98d76
+Trying to pull ghcr.io/thegridelectric/gwpf:20261209__6a98d76...
+Getting image source signatures
+Copying blob sha256:d9d63c12cf453449d183f58b1c2b20e5728f2f1cec7939a34a536a91c9662714
+Copying blob sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae
+Copying blob sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e
+Copying blob sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803
+Copying blob sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3
+Copying blob sha256:ec547f809190fac45a8dc3603963b2a007f02d855bde0e79794e031ff80f0bee
+Copying blob sha256:d9ace37655df0553b4e05f51874c47760c9ff37c85fbc4ae93ac8e1c83eb429f
+Copying blob sha256:1671d5e4351111307f4f170393127bbba387ba6421e6aa0c28da8175d6f744eb
+Copying config sha256:e1b65c4561e0c9e6b3a5be50c9ec5465b44e1406e48c9a3b87f5a64b8ae9aab9
+Writing manifest to image destination
+e1b65c4561e0c9e6b3a5be50c9ec5465b44e1406e48c9a3b87f5a64b8ae9aab9
++ for image in '"${IMAGES[@]}"'
++ podman pull ghcr.io/thegridelectric/gwta:20261204__122249b
+Trying to pull ghcr.io/thegridelectric/gwta:20261204__122249b...
+Getting image source signatures
+Copying blob sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e
+Copying blob sha256:01b911ca200106eb1eae4fe20210615c287119edfc3c6d0abc2c3f820b8de66e
+Copying blob sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae
+Copying blob sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3
+Copying blob sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803
+Copying blob sha256:125e5ae6fc9c483fc50e5f5a98aa730fe50f8d602bb95aa729dcf464a474ae12
+Copying blob sha256:03911bd033a18cfbb6faf645875f53186baee922deb765a88fb7ea6ab262c8d8
+Copying blob sha256:d116148da05d62d37b2c369919937bc87cc359ab011f039251ed1d8b2ea6e22e
+Copying blob sha256:df23cd1ff8b900981fa459847ba80d7cf0bdd8d1aad17c05eb16b494cfbb3629
+Copying blob sha256:579d5966b26442028aafd1b2d9526b5d1369b4a89fc5540f2194d7657f744b81
+Copying blob sha256:e3f78ba0e1d3cc58eecb6ed3b5a620de39979711e4f6f0b57084de8ceb65883d
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying config sha256:df4b7a7ab9094d0cd6069b1f34b4c20523a093c0f25a693fda414a29fe06b81e
+Writing manifest to image destination
+df4b7a7ab9094d0cd6069b1f34b4c20523a093c0f25a693fda414a29fe06b81e
++ for image in '"${IMAGES[@]}"'
++ podman pull ghcr.io/thegridelectric/gwwf:20261209__dddb712
+Trying to pull ghcr.io/thegridelectric/gwwf:20261209__dddb712...
+Getting image source signatures
+Copying blob sha256:c104a9f3a50f2b2c85351e1a1593f37a9067b4e7077cbf8dff1566549536a5d1
+Copying blob sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae
+Copying blob sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e
+Copying blob sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803
+Copying blob sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3
+Copying blob sha256:870522639a774f1b9ce8449a56cb7c46a264189f240c5355628f15beec9724fd
+Copying blob sha256:ffc13ac728e12e9c3b9a306414fefcfa2fbcb94418fd8ac3108528c41ce94c3f
+Copying blob sha256:0444c28f02347e4325b5192ec7e472199c834262c2faf634ea20da3c78767e5c
+Copying blob sha256:31b67d7b395499729e7d303a68092d9c1c3f6e088b4efc098722f77dcdddef52
+Copying blob sha256:6d7dd2db30f5ca12b94577c8fb66665d7edd411b0b16f74317e2142d94f05417
+Copying blob sha256:f344fffdb1faf96ba718424a91c8f1406084c460d6d007afe27a51603d1b6b8f
+Copying config sha256:a35cbde90fb481006bf3f639ab266ba4842bee5cbba46934fbd837df6022cc7a
+Writing manifest to image destination
+a35cbde90fb481006bf3f639ab266ba4842bee5cbba46934fbd837df6022cc7a
++ for image in '"${IMAGES[@]}"'
++ podman pull ghcr.io/thegridelectric/scada:20261208__7c4a697
+Trying to pull ghcr.io/thegridelectric/scada:20261208__7c4a697...
+Getting image source signatures
+Copying blob sha256:6b20758779656f2a58c1a5dd680ecbb073db3120a444b68e950f71b585ca9f5b
+Copying blob sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae
+Copying blob sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e
+Copying blob sha256:2e81fbb0d99f215a71ece3cf42b41c3125ce31c335bc11efef47ce4f9e5a52fc
+Copying blob sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3
+Copying blob sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803
+Copying blob sha256:75e32497880ba8e22bafede172a119d63cbe394839120778052543389d3d844d
+Copying blob sha256:ff5d74edd4585c020aac62a690d1ab21983eacb5495c65d1f6506569401a08d8
+Copying blob sha256:460fae7f602bd96eebc614757981abc15cfd6db61f6e75fa6bdf02ed1911cc9e
+Copying config sha256:35d807562e834ad86bcb51344181909561b4ae1d0989474b6953919b3da4b447
+Writing manifest to image destination
+35d807562e834ad86bcb51344181909561b4ae1d0989474b6953919b3da4b447
++ for image in '"${IMAGES[@]}"'
++ podman pull ghcr.io/thegridelectric/web-backend:20261208__69ce562
+Trying to pull ghcr.io/thegridelectric/web-backend:20261208__69ce562...
+Getting image source signatures
+Copying blob sha256:d5d55084fd884bbb4d3582b296367fd4a78d5dbb193b12a1889e96367d1e625b
+Copying blob sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae
+Copying blob sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e
+Copying blob sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803
+Copying blob sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3
+Copying blob sha256:691e822f42c347c9773bba9a4bf338ad91c455f72d034df97bd3f299f125baee
+Copying blob sha256:414e4c6a20fb61f4d4716d0e035cdac1b0d66746cc5a31ce4b798ad748d7683a
+Copying blob sha256:62ae30a24ded736f73fb2571c467fbd3bb61ef4c894a8c61d33ca04a379bd596
+Copying blob sha256:7e3fd88ace09466949d2004911b357c624af4e46c87d6793cc90689c2475ddb1
+Copying config sha256:fd90502ad1a1d7107d8071e19228d5bf33c39982815867573b9853d6a0d3aef1
+Writing manifest to image destination
+fd90502ad1a1d7107d8071e19228d5bf33c39982815867573b9853d6a0d3aef1
++ for image in '"${IMAGES[@]}"'
++ podman pull ghcr.io/thegridelectric/web-frontend-dev:20261208__f41ac5a
+Trying to pull ghcr.io/thegridelectric/web-frontend-dev:20261208__f41ac5a...
+Getting image source signatures
+Copying blob sha256:c59e50b65540dbbe597f87b5edb19f46de73aa31c2f88bcacb25fab230bb81a4
+Copying blob sha256:ffa9850d80ac251f798759e70d13f5b23247104cdbc29529ac33da67803dc709
+Copying blob sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e
+Copying blob sha256:554452bf9594dae031b6e20e06e2df5ca7da3a17616a5ffb88c74d50d7acffa8
+Copying blob sha256:8bb20b278fc7393990169b04560e84cec5828651fc1a4a2d22be8db47adac174
+Copying blob sha256:9fe1c356e323ea430bdf1f8946cf3a3bb4ce90445f22aefeb16b63f931d0f007
+Copying blob sha256:21ade380b23d2129481fedb20a9310ceb54f10353b4c58d165fc6ef015b75ac3
+Copying blob sha256:6c4430ccde8974a1ec676fa2b37f94722693d7cfc57cc7db41cdbba59639d905
+Copying blob sha256:becc6e0c29298e27b17b9b1c2b5506b19d2fef89c0829b5c9e203e147f5517f1
+Copying blob sha256:afae819177e0960c3b0fd905e71c5c44b7cb52e0fc41c820825e8800046f99cf
+Copying blob sha256:786470f03b25af42e37af551eb92368da082b85b8b870dfe2d735e4c0a1ce2f8
+Copying config sha256:04c0c394e18af7e0ccdaa3401cbcd3e5aeac0d39c5a0f9a7b2a43d90c67d3223
+Writing manifest to image destination
+04c0c394e18af7e0ccdaa3401cbcd3e5aeac0d39c5a0f9a7b2a43d90c67d3223
++ sed 's|path: \./|path: /Users/jessica/GridWorks/experiments/dev-sim/|' pod.yaml
++ podman kube play -
+Pod:
+ec7502a2c5d2828842fe78c9a1d6e22f32aee9033f9190c9e081d7a8ad87016c
+Containers:
+1350e8bacf7ad85c6277872da948084b5984110dc1f6abd1d6b73ece92e261dc
+fe8660c38b1d1013da40e8d42ba56517590f66ea1a58daf3c045af85de9f72d5
+2e681a8c2602a697f79d0e254b40fbd7569671af4386e4795810fc2a644f8934
+7e94e7a3ca4244b45330ff4b9c9aa28e460eb28dc91e21739743dba9731e66b2
+59c93772291805e597d83f29eca7f27a282356fef5d123bf7bcc1ce60bc0b78e
+f28bb1b259fed294176b79046b9243e1490250db9b68a8f152be8b9fd7fdc0ed
+c13e57c17370ae6abb7b7f6ccda506ff14506bd172ce97666d3b5948db85f8be
+47571fa6ba22dc2a08f64f31039a5200dc7fcd33b23198fee47aa54a2d8326c6
+1e1743e59b99225a3eaa55a0996ac4c4d626ac6a2ad5610ba1f8d257ca426636
+8f120dfb483b55f9e52b3beccfcee78def9317ef78d7e0849762917484f1e1e1
+f3ee41db7cfff2d6ec64b89413e84694f1007b950bbbdb81e24341304217888c
+9cbf6fb4cd8ca22386e792305aee9ec5c010fd916ca8bf9d15b029510761b64f
+eb2dc1bd5961de48122ed2527831b1d57dccd1faea5744062b17ef44dca914bc
+59435b6ea34b5600158fb6c0a82260f323f606e7754ec5490058eb71d0273aae
+e7a912553187fd31b28da40e87c1f665fb4a18d8416e71edaf6f5fbf858fe045
+a1f7c76466a857f2c39d924254c29730de6a047c2103961f52bb8a62e02ba212
+854b4764e9c728d0c107eff97864ba71fac1fe87015e9910d8cb2f82166053ea
+ea70d594dcd9da8c3ffaaba2d2e174b36baa90fc6faa6c63f1ac776eb0d4e5d2
+426cd5ae73575281b9fbec94964f773167e51072888182c217a6b4a619aff430
+0e911c7bd4f380decc753c5291229d5c2380bb811278e26e7a2f9041527c97ec
+b7a1c5f514b30db27fa2242e7511adca8f363e1067cd3623b197b689b441fb94
+7abd05fc3af6c6f29c440806cdcd7c112946e6699f53a767c3921db815e0309b
+f306957991fccba07f63ac578f88aa3be664616e3b6f977936ec9cd10f01e0a0
+75ac7908c5fb189599e0dccc35d4df9763473f2a7d54f50f72ab6b08927ba220
+f4e35fe18e96499626fb35a9612fc6edcd7d9c856250d3ce59b8e4c7e6913ba3
+be90a7e941916d96f35a427c95e42afbed5b08fc1ec9c7fb7cec9ff25c037941
+acf6aed6d2a27f042504b975c577cbee55b63025df2f65274d9dc68f4e32aff2
+84c056496c35d7a3abc338a2af60a291183cb5b23ed760b8405212d6affc0848
+311fc4db12f3b4233421bc685bbd253bf94053b9c0dce29f93ace5679a5d431e
+56b9ab2ebea8f13a53794d50488a3ed1a4c0826e505f43308bbe239a09e2ad47
+decf3f8210ce0d3aff98203bd55cb0d3760d9c56290d6ecff38860051dab31e7
+b22a9184309a01d4c2578c7f72670ddd7f22a1abbd5fdb4191a89617c4382e02
+4068104577e7ac02ad580c5db2638b12c4394b746402f5e50fb758c2383c2ef1
+
+played 17:57:55
