@@ -13,6 +13,13 @@ leading with what went well). Queued experiments live in
 `future/<slug>/` and sit at the top here as **queued** until their
 first run dates them.
 
+- **2026-12-11 · [journal-completeness](2026-12-11-journal-completeness-edd/)**
+  — the systems monitor's detector on a dev tap fed by the shovel, with
+  the journalkeeper stopped for three minutes under three emitted scadas:
+  six windows, 180 heard, 123 delivered equal to the journal's rows, the
+  stop's two windows missing with every message named, 52 records out on
+  `sysmonmic_tx` and heard on the tap; a stop's miss is final because the
+  keeper's queue is auto-delete; PASS.
 - **2026-12-09 · [tou-tariff-price-service](2026-12-09-tou-tariff-price-service/)**
   — the price service and the MarketMaker read the tariff word: on the
   dev-sim pod every forecast hour's delivery and the 18:00 clearing's

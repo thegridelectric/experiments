@@ -91,6 +91,12 @@ what you are testing.
   a word version the consumer's snapshot lacks, the row is not written
   and the log says `Degraded decode`. Publish the version the consumer has,
   or regenerate the consumer first.
+- **A second broker from the stock image dies if `rabbitmqctl` runs too
+  soon.** A `docker exec rabbitmqctl` before the server has written its
+  Erlang cookie writes one as root, and the server then fails at boot
+  with `.erlang.cookie: eacces`. Wait on the `Server startup complete`
+  log line, not on `rabbitmqctl await_startup`
+  (`2026-12-11-journal-completeness-edd/run.sh`).
 - **A service a script starts in the background cannot hear Ctrl-C.**
   Bash starts a background job with SIGINT ignored, `uv run` and the
   Python under it inherit that, and a service that stops on
