@@ -265,6 +265,16 @@ types:
       - uuid4.str
       types: []
       versionless_types: []
+  gregorian.holiday:
+    '000':
+      enums:
+      - day.of.week:000
+      formats:
+      - month.day
+      - month.number
+      - month.weekday.ordinal
+      types: []
+      versionless_types: []
   gridworks.header:
     '001':
       enums: []
@@ -301,7 +311,7 @@ types:
       - channel.readings:002
       versionless_types: []
   gw.boiler.backup:
-    '000':
+    '001':
       enums: []
       formats:
       - spaceheat.name
@@ -340,6 +350,14 @@ types:
       - positive.int
       - spaceheat.name
       - utc.milliseconds
+      types: []
+      versionless_types: []
+  gw.circulator:
+    '000':
+      enums:
+      - gw.circulator.role:000
+      formats:
+      - spaceheat.name
       types: []
       versionless_types: []
   gw.element.backup:
@@ -394,12 +412,15 @@ types:
       - gw.top.state:000
       - gw1.actor.class:009
       - gw1.actor.class:011
+      - gw1.actor.class:014
       - gw1.emission.method:000
       - gw1.quantity:000
+      - gw1.quantity:003
       - gw1.seasonal.storage.mode:000
       - gw1.service.mode:000
       - gw1.system.mode:000
       - gw1.unit:000
+      - gw1.unit:003
       - hz.calc.method:001
       - relay.closed.or.open:000
       - relay.wiring.config:000
@@ -415,6 +436,7 @@ types:
       - non.empty.string
       - positive.int
       - positive.int.as.str
+      - sema.version
       - spaceheat.name
       - utc.iso8601.seconds
       - utc.milliseconds
@@ -424,11 +446,15 @@ types:
       - channel.config:000
       - data.channel.gt:001
       - data.channel.gt:002
+      - data.channel.gt:004
       - derived.channel.gt:000
       - derived.channel.gt:001
+      - derived.channel.gt:003
       - gw.house.operating.status:000
+      - gw.state.machine:000
       - gw1.tank.temp.calibration.map:000
       - gw1.tank.temp.calibration:000
+      - gw1.unit.quantity.projection:001
       - ha1.params:004
       - ha1.params:005
       - ha1.params:006
@@ -436,17 +462,21 @@ types:
       - i2c.multichannel.dt.relay.component.gt:003
       - layout.lite:011
       - layout.lite:012
+      - layout.lite:013
       - pico.flow.module.component.gt:000
       - pico.tank.module.component.gt:011
       - relay.actor.config:002
       - sim.pico.tank.module.component.gt:000
       - spaceheat.node.gt:300
       - spaceheat.node.gt:301
+      - spaceheat.node.gt:303
       - spaceheat.telemetry.quantity.projection:000
+      - spaceheat.telemetry.quantity.projection:001
       versionless_types: []
   gw.hydronic:
     '000':
       enums:
+      - gw.circulator.role:000
       - gw.primary.flow.source:000
       - gw.primary.pump.owner:000
       - gw.refrigerant.cycle:000
@@ -458,7 +488,8 @@ types:
       - spaceheat.name
       - uuid4.str
       types:
-      - gw.boiler.backup:000
+      - gw.boiler.backup:001
+      - gw.circulator:000
       - gw.element.backup:000
       - gw.water.store:000
       - gw1.hvac.zone:000
@@ -481,6 +512,7 @@ types:
       - g.node.status:000
       - gpio.sense.mode:000
       - gpm.from.hz.method:000
+      - gw.circulator.role:000
       - gw.primary.flow.source:000
       - gw.primary.pump.owner:000
       - gw.refrigerant.cycle:000
@@ -528,7 +560,8 @@ types:
       - g.node.gt:006
       - gpio.relay.component.gt:000
       - gpio.sensor.component.gt:000
-      - gw.boiler.backup:000
+      - gw.boiler.backup:001
+      - gw.circulator:000
       - gw.element.backup:000
       - gw.hydronic:000
       - gw.native.gpio.pin:000
@@ -617,6 +650,34 @@ types:
       - gw1.unit.quantity.projection:001
       - spaceheat.telemetry.quantity.projection:001
       versionless_types: []
+  gw.state.machine:
+    '000':
+      enums: []
+      formats:
+      - left.right.dot
+      - sema.version
+      - spaceheat.name
+      types: []
+      versionless_types: []
+  gw.tou.tariff:
+    '000':
+      enums:
+      - day.of.week:000
+      formats:
+      - hh.mm
+      - iana.timezone.str
+      - left.right.dot
+      types:
+      - gw.tou.window:000
+      versionless_types: []
+  gw.tou.window:
+    '000':
+      enums:
+      - day.of.week:000
+      formats:
+      - hh.mm
+      types: []
+      versionless_types: []
   gw.water.store:
     '000':
       enums: []
@@ -662,11 +723,6 @@ types:
       formats: []
       types: []
       versionless_types: []
-    '001':
-      enums: []
-      formats: []
-      types: []
-      versionless_types: []
   gw1.tank.temp.calibration.map:
     '000':
       enums: []
@@ -674,13 +730,6 @@ types:
       - positive.int.as.str
       types:
       - gw1.tank.temp.calibration:000
-      versionless_types: []
-    '001':
-      enums: []
-      formats:
-      - positive.int.as.str
-      types:
-      - gw1.tank.temp.calibration:001
       versionless_types: []
   gw1.unit.quantity.projection:
     '000':
@@ -851,21 +900,6 @@ types:
       - uuid4.str
       types:
       - relay.actor.config:002
-      versionless_types: []
-    '004':
-      enums:
-      - change.relay.state:000
-      - relay.closed.or.open:000
-      - relay.wiring.config:000
-      formats:
-      - left.right.dot
-      - non.empty.string
-      - pascal.case
-      - positive.int
-      - spaceheat.name
-      - uuid4.str
-      types:
-      - relay.actor.config:003
       versionless_types: []
   i2c.mux:
     '000':
@@ -1281,25 +1315,16 @@ types:
       versionless_types: []
     '013':
       enums:
-      - change.relay.state:000
-      - gpm.from.hz.method:000
       - gw1.actor.class:014
       - gw1.emission.method:000
       - gw1.quantity:003
       - gw1.unit:003
-      - hz.calc.method:001
-      - pico.board.variant:000
-      - relay.closed.or.open:000
-      - relay.wiring.config:000
       - spaceheat.telemetry.name:007
-      - temp.calc.method:000
       formats:
       - handle.name
       - left.right.dot
-      - non.empty.string
-      - pascal.case
       - positive.int
-      - positive.int.as.str
+      - sema.version
       - spaceheat.name
       - utc.milliseconds
       - utc.seconds
@@ -1307,17 +1332,81 @@ types:
       types:
       - data.channel.gt:004
       - derived.channel.gt:003
-      - gw1.tank.temp.calibration.map:001
-      - gw1.tank.temp.calibration:001
+      - gw.state.machine:000
       - gw1.unit.quantity.projection:001
-      - ha1.params:006
-      - i2c.multichannel.dt.relay.component.gt:004
-      - pico.flow.module.component.gt:001
-      - pico.tank.module.component.gt:012
-      - relay.actor.config:003
-      - sim.pico.tank.module.component.gt:001
       - spaceheat.node.gt:303
       - spaceheat.telemetry.quantity.projection:001
+      versionless_types: []
+    '014':
+      enums:
+      - day.of.week:000
+      - gw1.actor.class:014
+      - gw1.emission.method:000
+      - gw1.quantity:003
+      - gw1.unit:003
+      - spaceheat.telemetry.name:007
+      formats:
+      - handle.name
+      - hh.mm
+      - iana.timezone.str
+      - left.right.dot
+      - positive.int
+      - sema.version
+      - spaceheat.name
+      - utc.milliseconds
+      - utc.seconds
+      - uuid4.str
+      types:
+      - data.channel.gt:004
+      - derived.channel.gt:003
+      - gw.state.machine:000
+      - gw.tou.tariff:000
+      - gw.tou.window:000
+      - gw1.unit.quantity.projection:001
+      - spaceheat.node.gt:303
+      - spaceheat.telemetry.quantity.projection:001
+      versionless_types: []
+    '015':
+      enums:
+      - day.of.week:000
+      - electric.utility:000
+      - gw1.actor.class:014
+      - gw1.emission.method:000
+      - gw1.quantity:003
+      - gw1.unit:003
+      - holiday.observance:000
+      - spaceheat.telemetry.name:007
+      - tou.period:000
+      formats:
+      - handle.name
+      - hh.mm
+      - https.url
+      - iana.timezone.str
+      - iso.date
+      - left.right.dot
+      - month.day
+      - month.number
+      - month.weekday.ordinal
+      - positive.float
+      - positive.int
+      - sema.version
+      - spaceheat.name
+      - utc.milliseconds
+      - utc.seconds
+      - uuid4.str
+      types:
+      - data.channel.gt:004
+      - derived.channel.gt:003
+      - gregorian.holiday:000
+      - gw.state.machine:000
+      - gw.tou.window:000
+      - gw1.unit.quantity.projection:001
+      - residential.tou.tariff:000
+      - spaceheat.node.gt:303
+      - spaceheat.telemetry.quantity.projection:001
+      - tou.delivery.price:000
+      - tou.period.schedule:000
+      - tou.season:000
       versionless_types: []
   machine.states:
     '000':
@@ -1356,17 +1445,6 @@ types:
       - uuid4.str
       types:
       - channel.config:000
-      versionless_types: []
-    '001':
-      enums:
-      - gpm.from.hz.method:000
-      - hz.calc.method:001
-      - pico.board.variant:000
-      formats:
-      - pascal.case
-      - spaceheat.name
-      - uuid4.str
-      types: []
       versionless_types: []
   pico.tank.module.component.gt:
     '000':
@@ -1419,18 +1497,6 @@ types:
       - relay.closed.or.open:000
       - relay.wiring.config:000
       - spaceheat.unit:001
-      formats:
-      - left.right.dot
-      - non.empty.string
-      - positive.int
-      - spaceheat.name
-      types: []
-      versionless_types: []
-    '003':
-      enums:
-      - change.relay.state:000
-      - relay.closed.or.open:000
-      - relay.wiring.config:000
       formats:
       - left.right.dot
       - non.empty.string
@@ -1553,6 +1619,30 @@ types:
       - fsm.full.report:001
       - machine.states:000
       - report:003
+      versionless_types: []
+  residential.tou.tariff:
+    '000':
+      enums:
+      - day.of.week:000
+      - electric.utility:000
+      - holiday.observance:000
+      - tou.period:000
+      formats:
+      - hh.mm
+      - https.url
+      - iana.timezone.str
+      - iso.date
+      - left.right.dot
+      - month.day
+      - month.number
+      - month.weekday.ordinal
+      - positive.float
+      types:
+      - gregorian.holiday:000
+      - gw.tou.window:000
+      - tou.delivery.price:000
+      - tou.period.schedule:000
+      - tou.season:000
       versionless_types: []
   scada.board.component.gt:
     '000':
@@ -1724,6 +1814,31 @@ types:
       - positive.int
       - spaceheat.name
       - uuid4.str
+      types: []
+      versionless_types: []
+  tou.delivery.price:
+    '000':
+      enums:
+      - tou.period:000
+      formats:
+      - positive.float
+      types: []
+      versionless_types: []
+  tou.period.schedule:
+    '000':
+      enums:
+      - day.of.week:000
+      - tou.period:000
+      formats:
+      - hh.mm
+      types:
+      - gw.tou.window:000
+      versionless_types: []
+  tou.season:
+    '000':
+      enums: []
+      formats:
+      - month.day
       types: []
       versionless_types: []
   web.server.component.gt:

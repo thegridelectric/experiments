@@ -1,6 +1,6 @@
 metadata:
   registry_version: "1.0"
-  last_updated: "2026-10-21T17:40:00Z"
+  last_updated: "2026-12-09T22:00:00Z"
   maintainer: "gridworks-energy"
 
 formats:
@@ -11,12 +11,61 @@ formats:
     status: "published"
     description: "Dot-separated hierarchical identifier with hyphen-friendly lowercase segments"
 
+  hh.mm:
+    owner: gridworks-energy
+    schema_url: "https://schemas.electricity.works/formats/hh.mm"
+    created: "2026-08-12T22:15:00Z"
+    status: "published"
+    description: "Wall-clock time of day at minute resolution, 24-hour zero-padded HH:MM (00:00 through 23:59); timezone-free"
+
+  https.url:
+    owner: gridworks-energy
+    schema_url: "https://schemas.electricity.works/formats/https.url"
+    created: "2026-12-01T13:45:00Z"
+    status: "published"
+    description: "A URL with the https scheme and no whitespace; shape only, nothing about reachability"
+
+  iana.timezone.str:
+    owner: gridworks-energy
+    schema_url: "https://schemas.electricity.works/formats/iana.timezone.str"
+    created: "2026-09-17T20:10:00Z"
+    status: "published"
+    description: "Shape of an IANA tz-database identifier: one to three slash-separated segments of letters, digits, underscore, plus, or minus (e.g. America/New_York, Etc/GMT+5, UTC); validates shape only, not membership in the current tz database"
+
+  iso.date:
+    owner: gridworks-energy
+    schema_url: "https://schemas.electricity.works/formats/iso.date"
+    created: "2026-12-01T13:45:00Z"
+    status: "published"
+    description: "A Gregorian calendar date in ISO 8601 YYYY-MM-DD form; shape only, the day is not checked against the month"
+
   left.right.dot:
     owner: gridworks-energy
     schema_url: "https://schemas.electricity.works/formats/left.right.dot"
     created: "2022-01-01T00:00:00Z"
     status: "published"
     description: "Dot-separated hierarchical identifier composed of lowercase alphanumeric segments"
+
+  month.day:
+    owner: gridworks-energy
+    schema_url: "https://schemas.electricity.works/formats/month.day"
+    created: "2026-12-01T13:45:00Z"
+    status: "published"
+    description: "A day of the Gregorian year as MM-DD, for a date that recurs every year; shape only"
+
+  month.number:
+    owner: gridworks-energy
+    schema_url: "https://schemas.electricity.works/formats/month.number"
+    created: "2026-12-01T13:45:00Z"
+    status: "published"
+    description: "A month of the Gregorian year as an integer 1 (January) through 12 (December), validated non-coercively"
+
+  month.weekday.ordinal:
+    owner: gridworks-energy
+    schema_url: "https://schemas.electricity.works/formats/month.weekday.ordinal"
+    created: "2026-12-01T13:45:00Z"
+    status: "published"
+    description: "Which occurrence of a weekday in a month a rule names, integer 1 through 5; 1 to 4 count from the first, 5 is the last occurrence"
 
   non.empty.string:
     owner: gridworks-energy
@@ -59,6 +108,13 @@ formats:
     created: "2024-12-31T15:00:00Z"
     status: "published"
     description: "Canonical decimal string form of a positive integer; used as the propertyNames $ref for int-keyed Typed Maps"
+
+  sema.version:
+    owner: gridworks-energy
+    schema_url: "https://schemas.electricity.works/formats/sema.version"
+    created: "2026-10-22T20:00:00Z"
+    status: "published"
+    description: "Three-digit version string of a versioned Sema vocabulary word"
 
   spaceheat.name:
     owner: gridworks-energy
@@ -115,6 +171,26 @@ enums:
     schema_url: "https://schemas.electricity.works/enums/change.relay.state/000"
     created: "2024-09-17T20:17:00Z"
     status: "published"
+
+  day.of.week:
+    owner: gridworks-energy
+    enum_type: "literal"
+    description: "Day of the civil week, for schedules that bind behavior to particular days (e.g. time-of-use windows)."
+    schema_url: "https://schemas.electricity.works/enums/day.of.week/000"
+    created: "2026-08-12T22:15:00Z"
+    status: "published"
+
+  electric.utility:
+    latest_version: "000"
+    owner: gridworks-energy
+    enum_type: "versioned"
+    description: "The electric distribution utility whose filed tariff a rate comes from; additive."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/enums/electric.utility/000"
+        created: "2026-12-01T13:45:00Z"
+        status: "published"
 
   fsm.report.type:
     owner: gridworks-energy
@@ -180,6 +256,18 @@ enums:
     created: "2026-09-16T17:45:00Z"
     status: "published"
 
+  gw.circulator.role:
+    latest_version: "000"
+    owner: gridworks-energy
+    enum_type: "versioned"
+    description: "The hydronic loop a circulator pump serves: Dist, Primary, Store or Secondary; Unknown is the default."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/enums/gw.circulator.role/000"
+        created: "2026-10-29T12:25:00Z"
+        status: "staging"
+
   gw.dashboard.role:
     latest_version: "000"
     owner: gridworks-energy
@@ -190,7 +278,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/gw.dashboard.role/000"
         created: "2026-10-21T17:40:00Z"
-        status: "staging"
+        status: "published"
 
   gw.dispatch.refusal.reason:
     latest_version: "000"
@@ -202,7 +290,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/gw.dispatch.refusal.reason/000"
         created: "2026-09-30T18:35:00Z"
-        status: "staging"
+        status: "published"
 
   gw.experiment.verdict:
     latest_version: "000"
@@ -314,7 +402,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/gw.standby.posture/000"
         created: "2026-09-30T18:35:00Z"
-        status: "staging"
+        status: "published"
 
   gw.top.state:
     latest_version: "000"
@@ -326,7 +414,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/gw.top.state/000"
         created: "2026-09-29T22:05:00Z"
-        status: "staging"
+        status: "published"
 
   gw.zone.emitter.type:
     latest_version: "000"
@@ -350,7 +438,7 @@ enums:
       "014":
         schema_url: "https://schemas.electricity.works/enums/gw1.actor.class/014"
         created: "2026-09-08T21:20:00Z"
-        status: "staging"
+        status: "published"
         added_values:
           - "FiveVBoss"
           - "HpWatch"
@@ -432,7 +520,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/gw1.service.mode/000"
         created: "2026-08-13T11:55:00Z"
-        status: "staging"
+        status: "published"
 
   gw1.system.mode:
     latest_version: "000"
@@ -486,7 +574,19 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/gw2.lc.top.state/000"
         created: "2026-10-06T11:35:00Z"
-        status: "staging"
+        status: "published"
+
+  holiday.observance:
+    latest_version: "000"
+    owner: gridworks-energy
+    enum_type: "versioned"
+    description: "How a tariff moves a holiday that falls on a weekend day; each value names the mechanism; additive."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/enums/holiday.observance/000"
+        created: "2026-12-01T13:45:00Z"
+        status: "published"
 
   hz.calc.method:
     latest_version: "001"
@@ -678,7 +778,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/ta.validation.state/000"
         created: "2026-09-09T02:05:00Z"
-        status: "staging"
+        status: "published"
 
   temp.calc.method:
     latest_version: "000"
@@ -703,6 +803,18 @@ enums:
         schema_url: "https://schemas.electricity.works/enums/thermostat.kind/000"
         created: "2026-08-11T15:55:00Z"
         status: "staging"
+
+  tou.period:
+    latest_version: "000"
+    owner: gridworks-energy
+    enum_type: "versioned"
+    description: "A rung of a time-of-use tariff's price ladder, from the cheapest hours (OffPeak) to the dearest (OnPeak); a utility's printed label maps to the rung it occupies; additive."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/enums/tou.period/000"
+        created: "2026-12-01T13:45:00Z"
+        status: "published"
 
   zone.setpoint.source:
     latest_version: "000"
@@ -797,7 +909,7 @@ types:
       "004":
         schema_url: "https://schemas.electricity.works/types/data.channel.gt/004"
         created: "2026-10-15T16:00:00Z"
-        status: "staging"
+        status: "published"
         summary: "- Quantity: gw1.quantity 000 -> 003 - TelemetryQuantityConsistency axiom: spaceheat.telemetry.quantity.projection 000 -> 001"
         direct_dependencies:
           structural:
@@ -862,7 +974,7 @@ types:
       "003":
         schema_url: "https://schemas.electricity.works/types/derived.channel.gt/003"
         created: "2026-10-15T11:35:00Z"
-        status: "staging"
+        status: "published"
         summary: "- OutputUnit: gw1.unit 001 -> 003 - OutputQuantity: gw1.quantity 001 -> 003 - OutputUnitQuantityConsistency axiom: gw1.unit.quantity.projection 000 -> 001"
         direct_dependencies:
           structural:
@@ -1138,6 +1250,25 @@ types:
             - "pascal.case"
             - "uuid4.str"
 
+  gregorian.holiday:
+    latest_version: "000"
+    owner: gridworks-energy
+    versioning_strategy: "literal"
+    description: "A holiday as a date rule on the Gregorian calendar, named as the observing party prints it: a fixed MonthDay, or an ordinal Weekday of a Month (Ordinal 5 is the last)."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/types/gregorian.holiday/000"
+        created: "2026-12-01T13:45:00Z"
+        status: "published"
+        summary: "Initial version: Name, and one of MonthDay (month.day) or Month (month.number) + Weekday (day.of.week) + Ordinal (month.weekday.ordinal). Axiom 1: exactly one rule form, the triple all or nothing."
+        direct_dependencies:
+          structural:
+            - "day.of.week:000"
+            - "month.day"
+            - "month.number"
+            - "month.weekday.ordinal"
+
   gridworks.header:
     latest_version: "001"
     owner: smoothstone-computing
@@ -1200,17 +1331,17 @@ types:
             - "uuid4.str"
 
   gw.boiler.backup:
-    latest_version: "000"
+    latest_version: "001"
     owner: gridworks-energy
     versioning_strategy: "literal"
-    description: "A boiler held by its aquastat as backup heat: its failsafe and aquastat-control relays, and whether it is in service."
+    description: "A boiler fired by an aquastat as backup heat: its intercept relay, a heat pump failsafe relay where the plant has one, and whether it is in service."
 
     versions:
-      "000":
-        schema_url: "https://schemas.electricity.works/types/gw.boiler.backup/000"
-        created: "2026-10-06T18:10:00Z"
-        status: "staging"
-        summary: "FailsafeRelayName and AquastatCtrlRelayName (spaceheat.name), InService (boolean). Axiom DistinctRelays. Carried by gw.hydronic as one kind of the optional Backup."
+      "001":
+        schema_url: "https://schemas.electricity.works/types/gw.boiler.backup/001"
+        created: "2026-11-25T18:20:00Z"
+        status: "published"
+        summary: "- FailsafeRelayName becomes optional - AquastatCtrlRelayName becomes InterceptRelayName"
         direct_dependencies:
           structural:
             - "spaceheat.name"
@@ -1277,6 +1408,23 @@ types:
             - "spaceheat.name"
             - "utc.milliseconds"
 
+  gw.circulator:
+    latest_version: "000"
+    owner: gridworks-energy
+    versioning_strategy: "literal"
+    description: "One circulator pump of a hydronic layout: its node, role, running channel, and the optional flow, power, CT channels and 0-10V node."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/types/gw.circulator/000"
+        created: "2026-10-29T12:25:00Z"
+        status: "staging"
+        summary: "PumpNodeName and RunningChannelName (spaceheat.name) and Role (gw.circulator.role) required; FlowChannelName, PowerChannelName, CtChannelName and ZeroTenNodeName optional. Axiom InputDeclared: at least one of PowerChannelName and CtChannelName is present. Relays are not here. Carried by gw.hydronic as Circulators."
+        direct_dependencies:
+          structural:
+            - "gw.circulator.role:000"
+            - "spaceheat.name"
+
   gw.element.backup:
     latest_version: "000"
     owner: gridworks-energy
@@ -1332,7 +1480,7 @@ types:
 
     versions:
       "000":
-        status: "staging"
+        status: "published"
         schema_url: "https://schemas.electricity.works/types/gw.house.operating.status/000"
         created: "2026-09-30T18:35:00Z"
         summary: "Initial version. ScadaAlias + ValidationState (from the deed) + Standby x StandbyPosture + SeasonalStorageMode + ServiceMode + AcceptsDispatch x DispatchRefusalReason (the derived answer, present iff refusing, axiom 1; Standby refuses as OperatorHold, axiom 2) + TopState + ScadaBlind + LtnDispatching + CreatedMs. The slow facts of the LTN-scada agreement; nothing that cycles inside a healthy hour."
@@ -1355,16 +1503,17 @@ types:
 
     versions:
       "000":
-        status: "staging"
+        status: "published"
         schema_url: "https://schemas.electricity.works/types/gw.house.summary/000"
-        created: "2026-10-21T17:40:00Z"
-        summary: "Initial version. Role (gw.dashboard.role) + TaGNodeId + GNodeAlias + DisplayName + Layout (a union of layout.lite 011 and 012) + OperatingStatus (gw.house.operating.status) + LatestSnapshotTime + the longest-running zone pair (axiom 1: together or not at all) + SendTimeMs (the sender-time standard: a reassembled read response)."
+        created: "2026-10-23T02:22:00Z"
+        summary: "Initial version. Role (gw.dashboard.role) + TaGNodeId + GNodeAlias + DisplayName + Layout (a union of layout.lite 011 through 013) + OperatingStatus (gw.house.operating.status) + LatestSnapshotTime + the longest-running zone pair (axiom 1: together or not at all) + SendTimeMs (the sender-time standard: a reassembled read response)."
         direct_dependencies:
           structural:
             - "gw.dashboard.role:000"
             - "gw.house.operating.status:000"
             - "layout.lite:011"
             - "layout.lite:012"
+            - "layout.lite:013"
             - "left.right.dot"
             - "spaceheat.name"
             - "utc.iso8601.seconds"
@@ -1375,17 +1524,18 @@ types:
     latest_version: "000"
     owner: gridworks-energy
     versioning_strategy: "literal"
-    description: "Hydronic / flow-topology config: zones, zone-call circuits, water store, backup heat, primary-flow source, primary-pump owner, refrigerant cycle."
+    description: "Hydronic / flow-topology config: zones, zone-call circuits, circulators, water store, backup heat, primary-flow source, primary-pump owner, refrigerant cycle."
 
     versions:
       "000":
         schema_url: "https://schemas.electricity.works/types/gw.hydronic/000"
-        created: "2026-10-06T18:10:00Z"
+        created: "2026-11-25T18:20:00Z"
         status: "staging"
-        summary: "- Typed hydronic block promoted out of gw.house0.layout's freeform Hydronic: Zones (gw1.hvac.zone list), ZoneCallCircuits (gw1.zone.call.circuit list, required), PrimaryFlowSource (gw.primary.flow.source), Strategy. Axioms: Cardinality, CircuitResolution. The Siegenthaler-loop flags left this word: plumbed-ness is what a has-sieg layout word means, and use is operational (gw.house0.family.params SiegLoopStrategy). - HpCommandNodeName (optional spaceheat.name): the node that takes heat-pump commands under hp-boss; absent = nothing commands the heat pump. The layout words' CommandableHeatPump axiom governs it. - Strategy dropped: the control family is the layout word's own TypeName (invariant per word, so not a data field; the same rule that retired SiegLoopPlumbed). - WaterStore (optional gw.water.store): the water store tanks; absent for a layout whose store is not water tanks. Cardinality bounds the zones. - PrimaryPumpOwner (gw.primary.pump.owner, required): who runs the primary pump, the heat pump or the scada; the layout words' PrimaryPumpActuators axiom ties the actuator nodes to it. RefrigerantCycle (gw.refrigerant.cycle, required): single compressor or two-compressor cascade, for the optimizer's COP model. - Backup (optional, one of gw.boiler.backup or gw.element.backup): the backup heat; absent for a layout with no backup. - CircuitResolution b: a circuit's CircuitPosition is its 1-based place in ZoneCallCircuits. PrimaryCircuit axiom: each zone's PrimaryCircuitPosition names a circuit serving that zone, and that circuit carries a setpoint channel. CircuitDistinctness axiom: no two circuits share a Name, a whitewire channel, a setpoint channel, a temperature channel or a relay node. CircuitResolution d is dropped: PrimaryCircuit implies every zone is served."
+        summary: "- Typed hydronic block promoted out of gw.house0.layout's freeform Hydronic: Zones (gw1.hvac.zone list), ZoneCallCircuits (gw1.zone.call.circuit list, required), PrimaryFlowSource (gw.primary.flow.source), Strategy. Axioms: Cardinality, CircuitResolution. The Siegenthaler-loop flags left this word: plumbed-ness is what a has-sieg layout word means, and use is operational (gw.house0.family.params SiegLoopStrategy). - HpCommandNodeName (optional spaceheat.name): the node that takes heat-pump commands under hp-boss; absent = nothing commands the heat pump. The layout words' CommandableHeatPump axiom governs it. - Strategy dropped: the control family is the layout word's own TypeName (invariant per word, so not a data field; the same rule that retired SiegLoopPlumbed). - WaterStore (optional gw.water.store): the water store tanks; absent for a layout whose store is not water tanks. Cardinality bounds the zones. - PrimaryPumpOwner (gw.primary.pump.owner, required): who runs the primary pump, the heat pump or the scada; the layout words' PrimaryPumpActuators axiom ties the actuator nodes to it. RefrigerantCycle (gw.refrigerant.cycle, required): single compressor or two-compressor cascade, for the optimizer's COP model. - Backup (optional, one of gw.boiler.backup or gw.element.backup): the backup heat; absent for a layout with no backup. - CircuitResolution b: a circuit's CircuitPosition is its 1-based place in ZoneCallCircuits. PrimaryCircuit axiom: each zone's PrimaryCircuitPosition names a circuit serving that zone, and that circuit carries a setpoint channel. CircuitDistinctness axiom: no two circuits share a Name, a whitewire channel, a setpoint channel, a temperature channel or a relay node. CircuitResolution d is dropped: PrimaryCircuit implies every zone is served. - Circulators (required list of gw.circulator): the circulator pumps with their roles and channels; axiom CirculatorDistinctness: no two share a PumpNodeName."
         direct_dependencies:
           structural:
-            - "gw.boiler.backup:000"
+            - "gw.boiler.backup:001"
+            - "gw.circulator:000"
             - "gw.element.backup:000"
             - "gw.primary.flow.source:000"
             - "gw.primary.pump.owner:000"
@@ -1421,9 +1571,9 @@ types:
     versions:
       "000":
         schema_url: "https://schemas.electricity.works/types/gw.nolan.layout/000"
-        created: "2026-10-15T16:00:00Z"
+        created: "2026-11-25T18:20:00Z"
         status: "staging"
-        summary: "The complete deployable artifact for a Nolan home: monobloc heat pump, one store tank, the gw108 board. Components are the cac-free DeviceType versions; DeviceTypes holds the per-family device-type records; every relay is a per-relay component against the board record. The axioms carry the layout invariants; wording is identical across layout words where the axiom name is shared. The cold-override command node is required; the backup command node exists if and only if Hydronic.Backup is present, and the relays a backup names are Relay ShNodes (axiom BackupRelays)."
+        summary: "The complete deployable artifact for a Nolan home: monobloc heat pump, one store tank, the gw108 board. Components are the cac-free DeviceType versions; DeviceTypes holds the per-family device-type records; every relay is a per-relay component against the board record. The axioms carry the layout invariants; wording is identical across layout words where the axiom name is shared. The cold-override command node is required; the backup command node exists if and only if Hydronic.Backup is present, and the relays a backup names are Relay ShNodes (axiom BackupRelays). Axiom CirculatorRunningChannels: every circulator in Hydronic.Circulators has its running channel on the circulator-running strategy reading its declared power or CT input."
         direct_dependencies:
           structural:
             - "ads111x.based.device.type.gt:000"
@@ -1453,7 +1603,7 @@ types:
             - "spaceheat.node.gt:303"
             - "web.server.component.gt:001"
           axiom:
-            - "gw.boiler.backup:000"
+            - "gw.boiler.backup:001"
             - "gw.element.backup:000"
             - "gw.zone.emitter.type:000"
             - "gw1.actor.class:014"
@@ -1514,6 +1664,59 @@ types:
             - "left.right.dot"
             - "utc.milliseconds"
 
+  gw.state.machine:
+    latest_version: "000"
+    owner: gridworks-energy
+    versioning_strategy: "literal"
+    description: "Declaration of one state machine a running SCADA hosts: hosting node Name, state enum and its version."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/types/gw.state.machine/000"
+        created: "2026-10-22T20:00:00Z"
+        status: "published"
+        summary: "Initial version."
+        direct_dependencies:
+          structural:
+            - "left.right.dot"
+            - "sema.version"
+            - "spaceheat.name"
+
+  gw.tou.tariff:
+    latest_version: "000"
+    owner: gridworks-energy
+    versioning_strategy: "literal"
+    description: "A time-of-use tariff as the heating system sees it: Alias, DisplayName, TimezoneStr (iana.timezone.str) and the recurring on-peak windows; every other hour is off-peak."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/types/gw.tou.tariff/000"
+        created: "2026-09-17T20:10:00Z"
+        status: "published"
+        summary: "Initial version: Alias (left.right.dot), DisplayName, TimezoneStr (iana.timezone.str, the new format word replacing a bare string), OnPeakWindows (gw.tou.window list). Axiom 1: per-day window non-overlap (moved here from the two operational-params words)."
+        direct_dependencies:
+          structural:
+            - "gw.tou.window:000"
+            - "iana.timezone.str"
+            - "left.right.dot"
+
+  gw.tou.window:
+    latest_version: "000"
+    owner: gridworks-energy
+    versioning_strategy: "literal"
+    description: "One recurring time-of-use window: a same-day wall-clock interval (hh.mm Start/End) bound to an explicit set of weekdays."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/types/gw.tou.window/000"
+        created: "2026-08-12T22:15:00Z"
+        status: "published"
+        summary: "Initial version: Start (inclusive) and End (exclusive) hh.mm plus Days (day.of.week list). Axioms: Start strictly before End (no midnight wrap); Days non-empty and duplicate-free."
+        direct_dependencies:
+          structural:
+            - "day.of.week:000"
+            - "hh.mm"
+
   gw.water.store:
     latest_version: "000"
     owner: gridworks-energy
@@ -1523,9 +1726,9 @@ types:
     versions:
       "000":
         schema_url: "https://schemas.electricity.works/types/gw.water.store/000"
-        created: "2026-10-05T15:30:00Z"
+        created: "2026-11-01T15:50:00Z"
         status: "staging"
-        summary: "TotalStoreTanks (positive.int), at most 6 (axiom TankCount). Carried by gw.hydronic as the optional WaterStore."
+        summary: "TotalStoreTanks (positive.int), at most 6 (axiom TankCount); GallonsPerTank and TempSensorsPerTank (positive.int). gw.hydronic holds it as the optional WaterStore."
         direct_dependencies:
           structural:
             - "positive.int"
@@ -1558,7 +1761,7 @@ types:
         schema_url: "https://schemas.electricity.works/types/gw1.scada.device.type.gt/000"
         created: "2026-09-10T21:25:00Z"
         status: "staging"
-        summary: "Board descriptor (DeviceType, DisplayName, MinPollPeriodMs, TelemetryNameList, NativeGpio, Expanders, Muxes, I2cRelays, SupportsPinReadback, RelayEnergizedLevel, CtAdc, ThermistorAdcs, Dacs; axioms BusMembership / ExpanderMembership / BoardIdentifierUniqueness / MuxConsistency / RelayEnergizedLevelRange / SingleBus). The record describes what is allowed; deployment choices (DIP-selected expander address, chosen wiring) live on the component and layout."
+        summary: "Board descriptor (DeviceType, DisplayName, MinPollPeriodMs, TelemetryNameList, NativeGpio, Expanders, Muxes, I2cRelays, SupportsPinReadback, RelayEnergizedLevel, CtAdc, ThermistorAdcs, Dacs; axioms BusMembership / ExpanderMembership / BoardIdentifierUniqueness / MuxConsistency / RelayEnergizedLevelRange / BusUniqueness). The record describes what is allowed; deployment choices (DIP-selected expander address, chosen wiring) live on the component and layout."
         direct_dependencies:
           structural:
             - "gw.native.gpio.pin:000"
@@ -1575,20 +1778,12 @@ types:
             - "spaceheat.telemetry.name:007"
 
   gw1.tank.temp.calibration:
-    latest_version: "001"
+    latest_version: "000"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "Linear calibration coefficients for converting raw tank probe readings into calibrated temperatures."
 
     versions:
-      "001":
-        schema_url: "https://schemas.electricity.works/types/gw1.tank.temp.calibration/001"
-        created: "2026-06-15T15:10:00Z"
-        status: "staging"
-        summary: "- Depth{1,2,3}B: number -> integer (offset in the OutputUnit/FahrenheitX100 scaling
-  domain, mirroring linear.one.dimensional.calibration/000)"
-        direct_dependencies:
-          structural: []
       "000":
         schema_url: "https://schemas.electricity.works/types/gw1.tank.temp.calibration/000"
         created: "2025-12-25T22:18:00Z"
@@ -1598,21 +1793,12 @@ types:
           structural: []
 
   gw1.tank.temp.calibration.map:
-    latest_version: "001"
+    latest_version: "000"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "Buffer and per-tank calibration map for converting raw probe readings into calibrated temperatures."
 
     versions:
-      "001":
-        schema_url: "https://schemas.electricity.works/types/gw1.tank.temp.calibration.map/001"
-        created: "2026-06-15T15:10:00Z"
-        status: "staging"
-        summary: "- Buffer/Tank now reference gw1.tank.temp.calibration:001 (integer B)"
-        direct_dependencies:
-          structural:
-            - "gw1.tank.temp.calibration:001"
-            - "positive.int.as.str"
       "000":
         schema_url: "https://schemas.electricity.works/types/gw1.tank.temp.calibration.map/000"
         created: "2025-12-25T22:18:00Z"
@@ -1633,7 +1819,7 @@ types:
       "001":
         schema_url: "https://schemas.electricity.works/types/gw1.unit.quantity.projection/001"
         created: "2026-10-15T11:35:00Z"
-        status: "staging"
+        status: "published"
         summary: "- Unit: gw1.unit 001 -> 003 - Quantity: gw1.quantity 001 -> 003 - projection.table: add DollarsX1000 -> Currency, MilesPerHourX1000 -> WindSpeed, KilowattHoursX1000 -> Energy, WattsPerSquareMeter -> Irradiance"
         direct_dependencies:
           structural:
@@ -1813,7 +1999,7 @@ types:
         schema_url: "https://schemas.electricity.works/types/i2c.ct.interface.capability/000"
         created: "2026-07-27T16:15:00Z"
         status: "staging"
-        summary: "- Initial version. CT sibling of i2c.thermistor.interface.capability: Name, I2cBus, I2cAddress, AdcType, AdcReferenceVolts, Channels. Replaces the generic i2c.adc.capability (deleted; staging-only, single referrer)."
+        summary: "- Initial version. CT sibling of i2c.thermistor.interface.capability: Name, I2cBus, I2cAddress, AdcType, AdcReferenceVolts, Channels, optional MuxName and MuxChannel for an ADC behind a board mux (axiom MuxPairing). Replaces the generic i2c.adc.capability (deleted; staging-only, single referrer)."
         direct_dependencies:
           structural:
             - "i2c.adc.type:000"
@@ -1879,26 +2065,12 @@ types:
             - "positive.int"
 
   i2c.multichannel.dt.relay.component.gt:
-    latest_version: "004"
+    latest_version: "003"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "Configuration for a multi-channel I2C relay board component."
 
     versions:
-      "004":
-        schema_url: "https://schemas.electricity.works/types/i2c.multichannel.dt.relay.component.gt/004"
-        created: "2026-08-13T16:30:00Z"
-        status: "staging"
-        summary: "- AsyncCaptureDelta: ConfigList[0] example now sets it explicitly (the
-  relay.actor.config dependency itself is unchanged from 003: :002)
-- ComponentAttributeClassId (cac UUID) -> DeviceType (gw1.device.type value, pascal.case).
-  Context-dependent: the device type lived on the referenced cac, not the component."
-        direct_dependencies:
-          structural:
-            - "pascal.case"
-            - "relay.actor.config:003"
-            - "spaceheat.name"
-            - "uuid4.str"
       "003":
         schema_url: "https://schemas.electricity.works/types/i2c.multichannel.dt.relay.component.gt/003"
         created: "2026-01-28T15:17:00Z"
@@ -2034,29 +2206,53 @@ types:
             - "uuid4.str"
 
   layout.lite:
-    latest_version: "013"
+    latest_version: "015"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "Runtime projection of the active SCADA context used to interpret reports, snapshots, and control-adjacent messages."
 
     versions:
-      "013":
-        schema_url: "https://schemas.electricity.works/types/layout.lite/013"
-        created: "2026-10-15T16:00:00Z"
-        status: "staging"
-        summary: "- ShNodes: spaceheat.node.gt:301 -> 303 - DataChannels: data.channel.gt:002 -> 004 - TankModuleComponents / FlowModuleComponents / I2cRelayComponent: cac-carrying component versions -> cac-free DeviceType versions (pico.tank.module 011->012, sim.pico.tank.module 000->001, pico.flow.module 000->001, i2c.multichannel.dt.relay 003->004). Context-dependent: the embedded components' DeviceType lives on their cac, not the component. - SystemMode and SeasonalStorageMode leave: the posture facts (Standby, StandbyPosture, SeasonalStorageMode, ServiceMode, AcceptsDispatch, DispatchRefusalReason) ride gw.house.operating.status, sent after the startup announcements and on change, so the LTN has one source for them. - Strategy (free manifold-variant string) -> HardwareLayoutTypeName (left.right.dot): the loaded layout word's TypeName is the family; a format, not an enum of layout words, so this word publishes independently of the layout words' status. - BufferShortCycling -> KeepBufferFull: the running scada's KeepBufferFull setting, named for what the flag does."
+      "015":
+        schema_url: "https://schemas.electricity.works/types/layout.lite/015"
+        created: "2026-12-01T13:45:00Z"
+        status: "published"
+        summary: "- Tariff: now residential.tou.tariff 000 in place of gw.tou.tariff 000, the full delivery tariff with its windows, seasons, prices and holidays, so a reader prices any hour from the projection alone."
         direct_dependencies:
           structural:
             - "data.channel.gt:004"
             - "derived.channel.gt:003"
-            - "gw1.tank.temp.calibration.map:001"
-            - "ha1.params:006"
-            - "i2c.multichannel.dt.relay.component.gt:004"
+            - "gw.state.machine:000"
             - "left.right.dot"
-            - "pico.flow.module.component.gt:001"
-            - "pico.tank.module.component.gt:012"
-            - "positive.int"
-            - "sim.pico.tank.module.component.gt:001"
+            - "residential.tou.tariff:000"
+            - "spaceheat.node.gt:303"
+            - "utc.milliseconds"
+            - "uuid4.str"
+      "014":
+        schema_url: "https://schemas.electricity.works/types/layout.lite/014"
+        created: "2026-11-13T17:25:00Z"
+        status: "published"
+        summary: "- Tariff: add (gw.tou.tariff 000), the time-of-use tariff the home is billed on, as the running scada's operational params state it; a reader lays its on-peak windows over any time range without a hand-kept copy."
+        direct_dependencies:
+          structural:
+            - "data.channel.gt:004"
+            - "derived.channel.gt:003"
+            - "gw.state.machine:000"
+            - "gw.tou.tariff:000"
+            - "left.right.dot"
+            - "spaceheat.node.gt:303"
+            - "utc.milliseconds"
+            - "uuid4.str"
+      "013":
+        schema_url: "https://schemas.electricity.works/types/layout.lite/013"
+        created: "2026-10-22T20:10:00Z"
+        status: "published"
+        summary: "- ShNodes: spaceheat.node.gt:301 -> 303 - DataChannels: data.channel.gt:002 -> 004 - TankModuleComponents, FlowModuleComponents and TMap leave: no consumer reads the pico components or the calibration map off the projection; the hardware layout is their source. - I2cRelayComponent leaves: the relay component is read off the hardware layout, and the projection has no reader for it. - SystemMode and SeasonalStorageMode leave: the posture facts (Standby, StandbyPosture, SeasonalStorageMode, ServiceMode, AcceptsDispatch, DispatchRefusalReason) ride gw.house.operating.status, sent after the startup announcements and on change, so the LTN has one source for them. - Strategy (free manifold-variant string) -> HardwareLayoutTypeName (left.right.dot): the loaded layout word's TypeName is the family; a format, not an enum of layout words, so this word publishes independently of the layout words' status. - BufferShortCycling, Ha1Params and TotalStoreTanks leave: operational parameters are not layout; the LTN gets them from its own settings and its own hardware layout until it holds the ops word, and a layout with no store tanks cannot fill a positive tank count. - MessageCreatedMs -> CreatedMs: the sender-clock name every word takes by default. - StateMachines: one gw.state.machine per machine the running scada hosts (hosting node Name, state enum, enum version), so a report's MachineHandle resolves by its last dotted segment to a declared, versioned enum."
+        direct_dependencies:
+          structural:
+            - "data.channel.gt:004"
+            - "derived.channel.gt:003"
+            - "gw.state.machine:000"
+            - "left.right.dot"
             - "spaceheat.node.gt:303"
             - "utc.milliseconds"
             - "uuid4.str"
@@ -2301,25 +2497,12 @@ types:
             - "uuid4.str"
 
   pico.flow.module.component.gt:
-    latest_version: "001"
+    latest_version: "000"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "Configuration for a Pico-based flow module component."
 
     versions:
-      "001":
-        schema_url: "https://schemas.electricity.works/types/pico.flow.module.component.gt/001"
-        created: "2026-09-21T19:50:00Z"
-        status: "staging"
-        summary: "- ComponentAttributeClassId (cac UUID) -> DeviceType (gw1.device.type value, pascal.case). Context-dependent: the device type lived on the referenced cac, not the component. - FlowMeterType: spaceheat.make.model enum value -> gw1.device.type value (pascal.case); the device-type enum is articulated by the hardware layout."
-        direct_dependencies:
-          structural:
-            - "gpm.from.hz.method:000"
-            - "hz.calc.method:001"
-            - "pascal.case"
-            - "pico.board.variant:000"
-            - "spaceheat.name"
-            - "uuid4.str"
       "000":
         schema_url: "https://schemas.electricity.works/types/pico.flow.module.component.gt/000"
         created: "2024-10-23T19:32:00Z"
@@ -2343,7 +2526,7 @@ types:
     versions:
       "012":
         schema_url: "https://schemas.electricity.works/types/pico.tank.module.component.gt/012"
-        created: "2026-09-21T19:50:00Z"
+        created: "2026-10-28T17:45:00Z"
         status: "staging"
         summary: "- ComponentAttributeClassId (cac UUID) -> DeviceType (gw1.device.type value, pascal.case). Context-dependent: the device type lived on the referenced cac, not the component."
         direct_dependencies:
@@ -2388,7 +2571,7 @@ types:
             - "uuid4.str"
 
   relay.actor.config:
-    latest_version: "003"
+    latest_version: "002"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "Configuration for a relay-backed actor controlling a physical or logical switching device."
@@ -2396,21 +2579,6 @@ types:
       - "relay.control.config"
 
     versions:
-      "003":
-        schema_url: "https://schemas.electricity.works/types/relay.actor.config/003"
-        created: "2026-08-13T16:14:00Z"
-        status: "staging"
-        summary: "- Unit: drop (redundant; unit and scaling are carried by channel identity) - Exponent: drop (redundant; unit and scaling are carried by channel identity) - CapturePeriodS / AsyncCapture / AsyncCaptureDelta / PollPeriodMs: drop (capture/report tuning moved to operational-params capture.tuning)"
-        direct_dependencies:
-          structural:
-            - "left.right.dot"
-            - "non.empty.string"
-            - "positive.int"
-            - "relay.wiring.config:000"
-            - "spaceheat.name"
-          axiom:
-            - "change.relay.state:000"
-            - "relay.closed.or.open:000"
       "002":
         schema_url: "https://schemas.electricity.works/types/relay.actor.config/002"
         created: "2024-12-08T00:00:00Z"
@@ -2530,6 +2698,34 @@ types:
             - "utc.milliseconds"
             - "uuid4.str"
 
+  residential.tou.tariff:
+    latest_version: "000"
+    owner: gridworks-energy
+    versioning_strategy: "literal"
+    description: "A residential time-of-use delivery tariff stated completely: utility and sheet revision, timezone, seasons, rungs with their windows and labels, delivery price per season and rung, holidays as date rules with the observance rule and the day a holiday is read as."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/types/residential.tou.tariff/000"
+        created: "2026-12-01T13:45:00Z"
+        status: "published"
+        summary: "Initial version: Alias, DisplayName, Utility (electric.utility), EffectiveDate (iso.date), SourceUrl (https.url), TimezoneStr, Seasons (tou.season list), Periods (tou.period.schedule list), DeliveryPrices (tou.delivery.price list), Holidays (gregorian.holiday list), HolidayObservance (holiday.observance), HolidayReadAs (day.of.week). Axioms 1-7: per-day window non-overlap; OffPeak has no windows; one entry per rung; seasons tile the leap year; prices complete; no duplicate holidays; Alias names the Utility."
+        direct_dependencies:
+          structural:
+            - "day.of.week:000"
+            - "electric.utility:000"
+            - "gregorian.holiday:000"
+            - "holiday.observance:000"
+            - "https.url"
+            - "iana.timezone.str"
+            - "iso.date"
+            - "left.right.dot"
+            - "tou.delivery.price:000"
+            - "tou.period.schedule:000"
+            - "tou.season:000"
+          axiom:
+            - "tou.period:000"
+
   scada.board.component.gt:
     latest_version: "000"
     owner: gridworks-energy
@@ -2601,7 +2797,7 @@ types:
     versions:
       "001":
         schema_url: "https://schemas.electricity.works/types/sim.pico.tank.module.component.gt/001"
-        created: "2026-06-26T03:40:00Z"
+        created: "2026-10-28T17:45:00Z"
         status: "staging"
         summary: "- ComponentAttributeClassId (cac UUID) -> DeviceType (gw1.device.type value, pascal.case); SimulatesVersion 011 -> 012. Context-dependent: the device type lived on the referenced cac, not the component. Optional SimLifeS / SimRebootS (positive.int seconds) script the simulated pico's liveness."
         direct_dependencies:
@@ -2706,7 +2902,7 @@ types:
       "303":
         schema_url: "https://schemas.electricity.works/types/spaceheat.node.gt/303"
         created: "2026-09-08T21:20:00Z"
-        status: "staging"
+        status: "published"
         summary: "- ActorClass: gw1.actor.class:013 -> 014 (adds FiveVBoss)"
         direct_dependencies:
           structural:
@@ -2773,7 +2969,7 @@ types:
       "001":
         schema_url: "https://schemas.electricity.works/types/spaceheat.telemetry.quantity.projection/001"
         created: "2026-10-15T16:00:00Z"
-        status: "staging"
+        status: "published"
         summary: "- Quantity: gw1.quantity 000 -> 003"
         direct_dependencies:
           structural:
@@ -2808,6 +3004,56 @@ types:
             - "spaceheat.name"
             - "spaceheat.telemetry.name:007"
             - "uuid4.str"
+
+  tou.delivery.price:
+    latest_version: "000"
+    owner: gridworks-energy
+    versioning_strategy: "literal"
+    description: "The total delivery price of one rung of a time-of-use tariff in one season, USD per MWh."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/types/tou.delivery.price/000"
+        created: "2026-12-01T13:45:00Z"
+        status: "published"
+        summary: "Initial version: Season (a tou.season Name), Period (tou.period), UsdPerMwh (positive.float)."
+        direct_dependencies:
+          structural:
+            - "positive.float"
+            - "tou.period:000"
+
+  tou.period.schedule:
+    latest_version: "000"
+    owner: gridworks-energy
+    versioning_strategy: "literal"
+    description: "The recurring windows of one rung (tou.period) of a time-of-use tariff, with the utility's own label for the rung; the off-peak rung has no windows."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/types/tou.period.schedule/000"
+        created: "2026-12-01T13:45:00Z"
+        status: "published"
+        summary: "Initial version: Period (tou.period), UtilityLabel, Windows (gw.tou.window list)."
+        direct_dependencies:
+          structural:
+            - "gw.tou.window:000"
+            - "tou.period:000"
+
+  tou.season:
+    latest_version: "000"
+    owner: gridworks-energy
+    versioning_strategy: "literal"
+    description: "One season of a time-of-use tariff: a Name and inclusive Start/End month-days, which may wrap the year end."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/types/tou.season/000"
+        created: "2026-12-01T13:45:00Z"
+        status: "published"
+        summary: "Initial version: Name, Start and End (month.day, inclusive)."
+        direct_dependencies:
+          structural:
+            - "month.day"
 
   web.server.component.gt:
     latest_version: "001"

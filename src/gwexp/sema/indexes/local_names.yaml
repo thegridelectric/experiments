@@ -1,12 +1,15 @@
 enums:
   base.g.node.class: base.g.node.class
   change.relay.state: change.relay.state
+  day.of.week: day.of.week
+  electric.utility: electric.utility
   fsm.report.type: fsm.report.type
   g.node.status: g.node.status
   gpio.sense.mode: gpio.sense.mode
   gpm.from.hz.method: gpm.from.hz.method
   gw.alert.category: gw.alert.category
   gw.alert.state: gw.alert.state
+  gw.circulator.role: gw.circulator.role
   gw.dashboard.role: gw.dashboard.role
   gw.dispatch.refusal.reason: gw.dispatch.refusal.reason
   gw.experiment.verdict: gw.experiment.verdict
@@ -29,6 +32,7 @@ enums:
   gw1.system.mode: gw1.system.mode
   gw1.unit: gw1.unit
   gw2.lc.top.state: gw2.lc.top.state
+  holiday.observance: holiday.observance
   hz.calc.method: hz.calc.method
   i2c.adc.channel: i2c.adc.channel
   i2c.adc.type: i2c.adc.type
@@ -47,6 +51,7 @@ enums:
   ta.validation.state: ta.validation.state
   temp.calc.method: temp.calc.method
   thermostat.kind: thermostat.kind
+  tou.period: tou.period
   zone.setpoint.source: zone.setpoint.source
 types:
   ads111x.based.device.type.gt: ads111x.based.device.type.gt
@@ -66,6 +71,7 @@ types:
   glitch: glitch
   gpio.relay.component.gt: gpio.relay.component.gt
   gpio.sensor.component.gt: gpio.sensor.component.gt
+  gregorian.holiday: gregorian.holiday
   gridworks.header: gridworks.header
   gw: gw
   gw.adc.waveform: gw.adc.waveform
@@ -74,6 +80,7 @@ types:
   gw.channel.gap.stats: gw.channel.gap.stats
   gw.channel.jump.stats: gw.channel.jump.stats
   gw.channel.noise.stats: gw.channel.noise.stats
+  gw.circulator: gw.circulator
   gw.element.backup: gw.element.backup
   gw.experiment.run: gw.experiment.run
   gw.house.operating.status: gw.house.operating.status
@@ -83,6 +90,9 @@ types:
   gw.nolan.layout: gw.nolan.layout
   gw.opsgenie.alert: gw.opsgenie.alert
   gw.readings: gw.readings
+  gw.state.machine: gw.state.machine
+  gw.tou.tariff: gw.tou.tariff
+  gw.tou.window: gw.tou.window
   gw.water.store: gw.water.store
   gw1.hvac.zone: gw1.hvac.zone
   gw1.scada.device.type.gt: gw1.scada.device.type.gt
@@ -116,6 +126,7 @@ types:
   relay.control.config: relay.control.config
   report: report
   report.event: report.event
+  residential.tou.tariff: residential.tou.tariff
   scada.board.component.gt: scada.board.component.gt
   sim.pico.btu.meter.component.gt: sim.pico.btu.meter.component.gt
   sim.pico.flow.module.component.gt: sim.pico.flow.module.component.gt
@@ -127,4 +138,7 @@ types:
   spaceheat.node.gt: spaceheat.node.gt
   spaceheat.telemetry.quantity.projection: spaceheat.telemetry.quantity.projection
   synth.channel.gt: synth.channel.gt
+  tou.delivery.price: tou.delivery.price
+  tou.period.schedule: tou.period.schedule
+  tou.season: tou.season
   web.server.component.gt: web.server.component.gt

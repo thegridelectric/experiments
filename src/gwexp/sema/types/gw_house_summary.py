@@ -10,6 +10,7 @@ from gwexp.sema.property_format import UtcIso8601Seconds
 from gwexp.sema.types.gw_house_operating_status import GwHouseOperatingStatus
 from gwexp.sema.types.old_versions.layout_lite_011 import LayoutLite011
 from gwexp.sema.types.old_versions.layout_lite_012 import LayoutLite012
+from gwexp.sema.types.old_versions.layout_lite_013 import LayoutLite013
 
 
 class GwHouseSummary(SemaType):
@@ -19,7 +20,7 @@ class GwHouseSummary(SemaType):
     ta_g_node_id: UUID4Str
     g_node_alias: LeftRightDot
     display_name: str | None = None
-    layout: LayoutLite011 | LayoutLite012 | None = None
+    layout: LayoutLite011 | LayoutLite012 | LayoutLite013 | None = None
     operating_status: GwHouseOperatingStatus | None = None
     latest_snapshot_time: UtcIso8601Seconds | None = None
     longest_running_zone_name: SpaceheatName | None = None

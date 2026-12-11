@@ -8,31 +8,22 @@ brokers only. It MUST NOT be used against hybrid or production brokers.
 Staging words in this snapshot:
 
 - enum gpio.sense.mode:000
-- enum gw.dashboard.role:000
-- enum gw.dispatch.refusal.reason:000
+- enum gw.circulator.role:000
 - enum gw.experiment.verdict:000
 - enum gw.primary.flow.source:000
 - enum gw.primary.pump.owner:000
 - enum gw.refrigerant.cycle:000
-- enum gw.standby.posture:000
-- enum gw.top.state:000
 - enum gw.zone.emitter.type:000
-- enum gw1.actor.class:014
-- enum gw1.service.mode:000
-- enum gw2.lc.top.state:000
 - enum i2c.adc.channel
 - enum i2c.adc.type:000
 - enum i2c.dac.channel:000
 - enum i2c.dac.type:000
 - enum i2c.expander.type:000
 - enum i2c.mux.type:000
-- enum ta.validation.state:000
 - enum thermostat.kind:000
 - enum zone.setpoint.source:000
 - type ads111x.based.device.type.gt:000
 - type dac.output.config:000
-- type data.channel.gt:004
-- type derived.channel.gt:003
 - type device.component.gt:000
 - type egauge.register.config:000
 - type electric.meter.channel.config:000
@@ -41,11 +32,9 @@ Staging words in this snapshot:
 - type gpio.relay.component.gt:000
 - type gpio.sensor.component.gt:000
 - type gw.adc.waveform:000
-- type gw.boiler.backup:000
+- type gw.circulator:000
 - type gw.element.backup:000
 - type gw.experiment.run:001
-- type gw.house.operating.status:000
-- type gw.house.summary:000
 - type gw.hydronic:000
 - type gw.native.gpio.pin:000
 - type gw.nolan.layout:000
@@ -53,9 +42,6 @@ Staging words in this snapshot:
 - type gw.water.store:000
 - type gw1.hvac.zone:000
 - type gw1.scada.device.type.gt:000
-- type gw1.tank.temp.calibration.map:001
-- type gw1.tank.temp.calibration:001
-- type gw1.unit.quantity.projection:001
 - type gw1.zone.call.circuit:000
 - type gw1.zone.thermostat:000
 - type hp.control.box.device.type.gt:000
@@ -65,35 +51,35 @@ Staging words in this snapshot:
 - type i2c.dac.capability:000
 - type i2c.dac.output.component.gt:000
 - type i2c.expander:000
-- type i2c.multichannel.dt.relay.component.gt:004
 - type i2c.mux:000
 - type i2c.relay.capability:000
 - type i2c.relay.component.gt:000
 - type i2c.thermistor.channel.config:000
 - type i2c.thermistor.interface.capability:000
 - type i2c.thermistor.reader.component.gt:000
-- type layout.lite:013
 - type pico.btu.meter.component.gt:000
-- type pico.flow.module.component.gt:001
 - type pico.tank.module.component.gt:012
-- type relay.actor.config:003
 - type relay.control.config:000
 - type scada.board.component.gt:000
 - type sim.pico.btu.meter.component.gt:000
 - type sim.pico.flow.module.component.gt:000
 - type sim.pico.tank.module.component.gt:001
 - type sim.sensor.component.gt:000
-- type spaceheat.node.gt:303
-- type spaceheat.telemetry.quantity.projection:001
 - type web.server.component.gt:001
 
-When these words promote to published, rebuild without `--allow-staged` to
-get a publication-grade snapshot (and this section disappears).
+The seed's `staging.allow` list names the words whose staging versions this
+snapshot may hold. When a word promotes to published, drop it from the list
+and regenerate; the section disappears when the list is empty.
 
 This directory is a **vendored Sema snapshot**: a self-contained, generated
 subset of the Sema vocabulary. **Never hand-edit it.** To change it, edit the
 seed (`../sema_seed_request.yaml`) or the definitions in the sema repo, then
-re-run the repo's `scripts/regen_sema_snapshot.sh`.
+re-run `uv run sema snapshot regen <seed>` in the sema repo. `check_staging.py`
+here is the consumer's CI check, run as `python -P check_staging.py <seed>`
+(`-P` keeps this directory's `types/` package from shadowing the standard
+library): it fails when this snapshot holds a staging word the seed does not
+allow, or when the seed changed since the build. With `--deploy-branch <name>`
+it also fails on that branch whenever this snapshot holds any staging word.
 
 ## What Sema is
 

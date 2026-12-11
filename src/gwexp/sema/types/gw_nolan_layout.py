@@ -576,7 +576,7 @@ class GwNolanLayout(SemaType):
         a dot and is the parent prefix of no other effective handle. An actuator is an
         ShNode whose ActorClass is "Relay", "ZeroTenOutputer" or "HpTwin". A command
         node is an ShNode whose ActorClass is "LocalControl", "LeafAlly", "FiveVBoss",
-        "PicoCycler", "HpBoss" or "SiegLoop", or whose ActorClass is "NoActor" and whose
+        "PicoCycler" or "HpBoss", or whose ActorClass is "NoActor" and whose
         effective handle's parent prefix is the effective handle of an ShNode with
         ActorClass "LocalControl". Local control's state nodes are named for the values
         of gw2.lc.top.state in which local control holds the command tree: "n" for
@@ -595,7 +595,6 @@ class GwNolanLayout(SemaType):
             "FiveVBoss",
             "PicoCycler",
             "HpBoss",
-            "SiegLoop",
         }
         by_handle = {
             (node.handle if node.handle is not None else node.name): node
@@ -1127,9 +1126,12 @@ class GwNolanLayout(SemaType):
         "auto.five-v-boss.pico-cycler.vdc-relay" "lc" → "auto.lc" "n" → "auto.lc.n"
         "backup" → "auto.lc.backup" "cold-override" → "auto.lc.cold-override"
         "scada-blind" → "auto.lc.scada-blind" "standby" → "auto.lc.standby" "hp-boss" →
-        "auto.hp-boss" "hp-scada-ops-relay" → "auto.hp-boss.hp-scada-ops-relay" Every
-        other ShNode whose ActorClass is Relay or ZeroTenOutputer SHALL have the
-        effective handle "auto.<Name>".
+        "auto.hp-boss" "hp-scada-ops-relay" → "auto.hp-boss.hp-scada-ops-relay"
+        "secondary-pump-relay" → "auto.hp-boss.secondary-pump-relay" (hp-boss owns the
+        secondary pump as it owns the call: the pump runs whenever the heat pump is
+        called or sensed running, whoever holds the tree.) Every other ShNode whose
+        ActorClass is Relay or ZeroTenOutputer SHALL have the effective handle
+        "auto.<Name>".
         """
         expected = {
             "five-v-boss": "auto.five-v-boss",
@@ -1143,6 +1145,7 @@ class GwNolanLayout(SemaType):
             "standby": "auto.lc.standby",
             "hp-boss": "auto.hp-boss",
             "hp-scada-ops-relay": "auto.hp-boss.hp-scada-ops-relay",
+            "secondary-pump-relay": "auto.hp-boss.secondary-pump-relay",
         }
         for n in self.sh_nodes or []:
             effective = n.handle if n.handle is not None else n.name
@@ -1314,16 +1317,23 @@ class GwNolanLayout(SemaType):
     @model_validator(mode="after")
     def check_axiom_35(self) -> "GwNolanLayout":
         """
-        Axiom 35: BackupRelays Where Hydronic.Backup is a gw.boiler.backup, its
-        FailsafeRelayName and AquastatCtrlRelayName, and where it is a
-        gw.element.backup, each name in its ElementRelayNames, SHALL equal the Name of
-        an ShNode in ShNodes whose ActorClass is "Relay".
+        Axiom 35: BackupRelays a. Where Hydronic.Backup is a gw.boiler.backup, its
+        FailsafeRelayName SHALL be present: the heat pump falls back to the buffer tank
+        aquastat. b. Where Hydronic.Backup is a gw.boiler.backup, its FailsafeRelayName
+        and InterceptRelayName, and where it is a gw.element.backup, each name in its
+        ElementRelayNames, SHALL equal the Name of an ShNode in ShNodes whose ActorClass
+        is "Relay".
         """
         backup = self.hydronic.backup
         if backup is None:
             return self
         if backup.type_name == "gw.boiler.backup":
-            names = [backup.failsafe_relay_name, backup.aquastat_ctrl_relay_name]
+            if backup.failsafe_relay_name is None:
+                raise ValueError(
+                    "Axiom 35 (BackupRelays) clause a failed: a boiler backup in this "
+                    "layout SHALL name its FailsafeRelayName."
+                )
+            names = [backup.failsafe_relay_name, backup.intercept_relay_name]
         else:
             names = list(backup.element_relay_names)
         relays = {
@@ -1332,7 +1342,67 @@ class GwNolanLayout(SemaType):
         for name in names:
             if name not in relays:
                 raise ValueError(
-                    f"Axiom 35 (BackupRelays) failed: the backup names {name!r}, "
+                    f"Axiom 35 (BackupRelays) clause b failed: the backup names {name!r}, "
                     "which is not an ShNode with ActorClass Relay."
+                )
+        return self
+
+    @model_validator(mode="after")
+    def check_axiom_36(self) -> Self:
+        """
+        Axiom 36: CirculatorRunningChannels For each circulator in Hydronic.Circulators:
+        a. exactly one channel in DerivedChannels SHALL have Name equal to its
+        RunningChannelName, with Strategy "circulator-running", CreatedByNodeName
+        "derived-generator", OutputUnit "Unitless" and OutputQuantity "Unitless";
+        b. that channel's InputChannelNames SHALL equal [PowerChannelName] when
+        PowerChannelName is present and [CtChannelName] otherwise, and the input SHALL be
+        the Name of a DataChannel, with TelemetryName "PowerW" when it is PowerChannelName.
+        """
+        if self.hydronic is None:
+            return self
+        data_by_name = {d.name: d for d in (self.data_channels or [])}
+        for circ in self.hydronic.circulators or []:
+            matches = [
+                d
+                for d in (self.derived_channels or [])
+                if d.name == circ.running_channel_name
+            ]
+            if len(matches) != 1:
+                raise ValueError(
+                    f"Axiom 36 (CirculatorRunningChannels) a. failed: circulator "
+                    f"{circ.pump_node_name!r} needs exactly one DerivedChannel named "
+                    f"{circ.running_channel_name!r}, found {len(matches)}."
+                )
+            d = matches[0]
+            if (
+                d.strategy != "circulator-running"
+                or d.created_by_node_name != "derived-generator"
+                or str(d.output_unit) != "Unitless"
+                or str(d.output_quantity) != "Unitless"
+            ):
+                raise ValueError(
+                    f"Axiom 36 (CirculatorRunningChannels) a. failed: {d.name!r} SHALL have "
+                    "Strategy circulator-running, CreatedByNodeName derived-generator and "
+                    f"Unitless output; got Strategy {d.strategy!r}, CreatedByNodeName "
+                    f"{d.created_by_node_name!r}, OutputUnit {d.output_unit}, "
+                    f"OutputQuantity {d.output_quantity}."
+                )
+            is_power = circ.power_channel_name is not None
+            expected = circ.power_channel_name if is_power else circ.ct_channel_name
+            if list(d.input_channel_names) != [expected]:
+                raise ValueError(
+                    f"Axiom 36 (CirculatorRunningChannels) b. failed: {d.name!r} SHALL read "
+                    f"[{expected!r}], got {list(d.input_channel_names)}."
+                )
+            inp = data_by_name.get(expected)
+            if inp is None:
+                raise ValueError(
+                    f"Axiom 36 (CirculatorRunningChannels) b. failed: input {expected!r} of "
+                    f"{d.name!r} is not the Name of a DataChannel."
+                )
+            if is_power and str(inp.telemetry_name) != "PowerW":
+                raise ValueError(
+                    f"Axiom 36 (CirculatorRunningChannels) b. failed: PowerChannelName "
+                    f"{expected!r} SHALL have TelemetryName PowerW, got {inp.telemetry_name}."
                 )
         return self

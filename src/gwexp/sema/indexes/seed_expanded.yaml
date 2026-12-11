@@ -1,6 +1,6 @@
 metadata:
   generated_from: indexes/public_registry.yaml
-  generated_at: '2026-10-21T19:34:18Z'
+  generated_at: '2026-12-11T13:36:20Z'
   note: Transitive closure of initial_targets
 initial_targets:
 - glitch:000
@@ -29,6 +29,7 @@ initial_targets:
 - layout.lite:011
 - layout.lite:012
 - layout.lite:013
+- layout.lite:015
 - gw.alert:000
 - gw.opsgenie.alert:000
 - gw
@@ -39,8 +40,22 @@ worklist:
   formats:
     handle.name:
       path: definitions/formats/handle.name.yaml
+    hh.mm:
+      path: definitions/formats/hh.mm.yaml
+    https.url:
+      path: definitions/formats/https.url.yaml
+    iana.timezone.str:
+      path: definitions/formats/iana.timezone.str.yaml
+    iso.date:
+      path: definitions/formats/iso.date.yaml
     left.right.dot:
       path: definitions/formats/left.right.dot.yaml
+    month.day:
+      path: definitions/formats/month.day.yaml
+    month.number:
+      path: definitions/formats/month.number.yaml
+    month.weekday.ordinal:
+      path: definitions/formats/month.weekday.ordinal.yaml
     non.empty.string:
       path: definitions/formats/non.empty.string.yaml
     non.negative.int:
@@ -53,6 +68,8 @@ worklist:
       path: definitions/formats/positive.int.yaml
     positive.int.as.str:
       path: definitions/formats/positive.int.as.str.yaml
+    sema.version:
+      path: definitions/formats/sema.version.yaml
     spaceheat.name:
       path: definitions/formats/spaceheat.name.yaml
     utc.iso8601.seconds:
@@ -70,6 +87,12 @@ worklist:
     change.relay.state:
       '000':
         path: definitions/enums/change.relay.state/000.yaml
+    day.of.week:
+      '000':
+        path: definitions/enums/day.of.week/000.yaml
+    electric.utility:
+      '000':
+        path: definitions/enums/electric.utility/000.yaml
     fsm.report.type:
       '000':
         path: definitions/enums/fsm.report.type/000.yaml
@@ -88,6 +111,9 @@ worklist:
     gw.alert.state:
       '000':
         path: definitions/enums/gw.alert.state/000.yaml
+    gw.circulator.role:
+      '000':
+        path: definitions/enums/gw.circulator.role/000.yaml
     gw.dashboard.role:
       '000':
         path: definitions/enums/gw.dashboard.role/000.yaml
@@ -168,6 +194,9 @@ worklist:
     gw2.lc.top.state:
       '000':
         path: definitions/enums/gw2.lc.top.state/000.yaml
+    holiday.observance:
+      '000':
+        path: definitions/enums/holiday.observance/000.yaml
     hz.calc.method:
       '001':
         path: definitions/enums/hz.calc.method/001.yaml
@@ -224,6 +253,9 @@ worklist:
     thermostat.kind:
       '000':
         path: definitions/enums/thermostat.kind/000.yaml
+    tou.period:
+      '000':
+        path: definitions/enums/tou.period/000.yaml
     zone.setpoint.source:
       '000':
         path: definitions/enums/zone.setpoint.source/000.yaml
@@ -295,6 +327,9 @@ worklist:
     gpio.sensor.component.gt:
       '000':
         path: definitions/types/gpio.sensor.component.gt/000.yaml
+    gregorian.holiday:
+      '000':
+        path: definitions/types/gregorian.holiday/000.yaml
     gridworks.header:
       '001':
         path: definitions/types/gridworks.header/001.yaml
@@ -305,8 +340,8 @@ worklist:
       '000':
         path: definitions/types/gw.alert/000.yaml
     gw.boiler.backup:
-      '000':
-        path: definitions/types/gw.boiler.backup/000.yaml
+      '001':
+        path: definitions/types/gw.boiler.backup/001.yaml
     gw.channel.gap.stats:
       '000':
         path: definitions/types/gw.channel.gap.stats/000.yaml
@@ -316,6 +351,9 @@ worklist:
     gw.channel.noise.stats:
       '000':
         path: definitions/types/gw.channel.noise.stats/000.yaml
+    gw.circulator:
+      '000':
+        path: definitions/types/gw.circulator/000.yaml
     gw.element.backup:
       '000':
         path: definitions/types/gw.element.backup/000.yaml
@@ -347,6 +385,15 @@ worklist:
         path: definitions/types/gw.readings/000.yaml
       '001':
         path: definitions/types/gw.readings/001.yaml
+    gw.state.machine:
+      '000':
+        path: definitions/types/gw.state.machine/000.yaml
+    gw.tou.tariff:
+      '000':
+        path: definitions/types/gw.tou.tariff/000.yaml
+    gw.tou.window:
+      '000':
+        path: definitions/types/gw.tou.window/000.yaml
     gw.water.store:
       '000':
         path: definitions/types/gw.water.store/000.yaml
@@ -359,13 +406,9 @@ worklist:
     gw1.tank.temp.calibration:
       '000':
         path: definitions/types/gw1.tank.temp.calibration/000.yaml
-      '001':
-        path: definitions/types/gw1.tank.temp.calibration/001.yaml
     gw1.tank.temp.calibration.map:
       '000':
         path: definitions/types/gw1.tank.temp.calibration.map/000.yaml
-      '001':
-        path: definitions/types/gw1.tank.temp.calibration.map/001.yaml
     gw1.unit.quantity.projection:
       '000':
         path: definitions/types/gw1.unit.quantity.projection/000.yaml
@@ -417,8 +460,6 @@ worklist:
         path: definitions/types/i2c.multichannel.dt.relay.component.gt/002.yaml
       '003':
         path: definitions/types/i2c.multichannel.dt.relay.component.gt/003.yaml
-      '004':
-        path: definitions/types/i2c.multichannel.dt.relay.component.gt/004.yaml
     i2c.mux:
       '000':
         path: definitions/types/i2c.mux/000.yaml
@@ -458,6 +499,10 @@ worklist:
         path: definitions/types/layout.lite/012.yaml
       '013':
         path: definitions/types/layout.lite/013.yaml
+      '014':
+        path: definitions/types/layout.lite/014.yaml
+      '015':
+        path: definitions/types/layout.lite/015.yaml
     machine.states:
       '000':
         path: definitions/types/machine.states/000.yaml
@@ -467,8 +512,6 @@ worklist:
     pico.flow.module.component.gt:
       '000':
         path: definitions/types/pico.flow.module.component.gt/000.yaml
-      '001':
-        path: definitions/types/pico.flow.module.component.gt/001.yaml
     pico.tank.module.component.gt:
       '000':
         path: definitions/types/pico.tank.module.component.gt/000.yaml
@@ -481,8 +524,6 @@ worklist:
     relay.actor.config:
       '002':
         path: definitions/types/relay.actor.config/002.yaml
-      '003':
-        path: definitions/types/relay.actor.config/003.yaml
     relay.control.config:
       '000':
         path: definitions/types/relay.control.config/000.yaml
@@ -498,6 +539,9 @@ worklist:
         path: definitions/types/report.event/003.yaml
       '004':
         path: definitions/types/report.event/004.yaml
+    residential.tou.tariff:
+      '000':
+        path: definitions/types/residential.tou.tariff/000.yaml
     scada.board.component.gt:
       '000':
         path: definitions/types/scada.board.component.gt/000.yaml
@@ -543,6 +587,15 @@ worklist:
     synth.channel.gt:
       '000':
         path: definitions/types/synth.channel.gt/000.yaml
+    tou.delivery.price:
+      '000':
+        path: definitions/types/tou.delivery.price/000.yaml
+    tou.period.schedule:
+      '000':
+        path: definitions/types/tou.period.schedule/000.yaml
+    tou.season:
+      '000':
+        path: definitions/types/tou.season/000.yaml
     web.server.component.gt:
       '001':
         path: definitions/types/web.server.component.gt/001.yaml

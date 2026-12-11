@@ -12,6 +12,71 @@
 # disentangle dev run publishes and reads back.
 # Formats and enums arrive via
 # dependencies.
+#
+# Experiments run from a branch, so the snapshot is a dev one: the staging
+# words it holds are named under `staging.allow`.
+
+staging:
+  allow:
+    - ads111x.based.device.type.gt
+    - dac.output.config
+    - device.component.gt
+    - egauge.register.config
+    - electric.meter.channel.config
+    - electric.meter.component.gt
+    - electric.meter.device.type.gt
+    - gpio.relay.component.gt
+    - gpio.sense.mode
+    - gpio.sensor.component.gt
+    - gw.adc.waveform
+    - gw.circulator
+    - gw.circulator.role
+    - gw.element.backup
+    - gw.experiment.run
+    - gw.experiment.verdict
+    - gw.hydronic
+    - gw.native.gpio.pin
+    - gw.nolan.layout
+    - gw.primary.flow.source
+    - gw.primary.pump.owner
+    - gw.readings
+    - gw.refrigerant.cycle
+    - gw.water.store
+    - gw.zone.emitter.type
+    - gw1.hvac.zone
+    - gw1.scada.device.type.gt
+    - gw1.zone.call.circuit
+    - gw1.zone.thermostat
+    - hp.control.box.device.type.gt
+    - hp.device.type.gt
+    - i2c.adc.channel
+    - i2c.adc.type
+    - i2c.bus
+    - i2c.ct.interface.capability
+    - i2c.dac.capability
+    - i2c.dac.channel
+    - i2c.dac.output.component.gt
+    - i2c.dac.type
+    - i2c.expander
+    - i2c.expander.type
+    - i2c.mux
+    - i2c.mux.type
+    - i2c.relay.capability
+    - i2c.relay.component.gt
+    - i2c.thermistor.channel.config
+    - i2c.thermistor.interface.capability
+    - i2c.thermistor.reader.component.gt
+    - pico.btu.meter.component.gt
+    - pico.tank.module.component.gt
+    - relay.control.config
+    - scada.board.component.gt
+    - sim.pico.btu.meter.component.gt
+    - sim.pico.flow.module.component.gt
+    - sim.pico.tank.module.component.gt
+    - sim.sensor.component.gt
+    - thermostat.kind
+    - web.server.component.gt
+    - zone.setpoint.source
 
 initial_targets:
   types:
@@ -33,7 +98,7 @@ initial_targets:
     heating.forecast:
       versions: ["000"]
     layout.lite:
-      versions: ["004", "005", "006", "007", "008", "009", "010", "011", "012", "013"]
+      versions: ["004", "005", "006", "007", "008", "009", "010", "011", "012", "013", "015"]
     gw.alert:
       versions: ["000"]
     gw.opsgenie.alert:

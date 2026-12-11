@@ -1,5 +1,7 @@
 from gwexp.sema.enums.base_g_node_class import BaseGNodeClass
 from gwexp.sema.enums.change_relay_state import ChangeRelayState
+from gwexp.sema.enums.day_of_week import DayOfWeek
+from gwexp.sema.enums.electric_utility import ElectricUtility
 from gwexp.sema.enums.fsm_report_type import FsmReportType
 from gwexp.sema.enums.g_node_status import GNodeStatus
 from gwexp.sema.enums.gpio_sense_mode import GpioSenseMode
@@ -14,6 +16,7 @@ from gwexp.sema.enums.gw1_unit import Gw1Unit
 from gwexp.sema.enums.gw2_lc_top_state import Gw2LcTopState
 from gwexp.sema.enums.gw_alert_category import GwAlertCategory
 from gwexp.sema.enums.gw_alert_state import GwAlertState
+from gwexp.sema.enums.gw_circulator_role import GwCirculatorRole
 from gwexp.sema.enums.gw_dashboard_role import GwDashboardRole
 from gwexp.sema.enums.gw_dispatch_refusal_reason import GwDispatchRefusalReason
 from gwexp.sema.enums.gw_experiment_verdict import GwExperimentVerdict
@@ -28,6 +31,7 @@ from gwexp.sema.enums.gw_refrigerant_cycle import GwRefrigerantCycle
 from gwexp.sema.enums.gw_standby_posture import GwStandbyPosture
 from gwexp.sema.enums.gw_top_state import GwTopState
 from gwexp.sema.enums.gw_zone_emitter_type import GwZoneEmitterType
+from gwexp.sema.enums.holiday_observance import HolidayObservance
 from gwexp.sema.enums.hz_calc_method import HzCalcMethod
 from gwexp.sema.enums.i2c_adc_channel import I2cAdcChannel
 from gwexp.sema.enums.i2c_adc_type import I2cAdcType
@@ -46,11 +50,14 @@ from gwexp.sema.enums.spaceheat_unit import SpaceheatUnit
 from gwexp.sema.enums.ta_validation_state import TaValidationState
 from gwexp.sema.enums.temp_calc_method import TempCalcMethod
 from gwexp.sema.enums.thermostat_kind import ThermostatKind
+from gwexp.sema.enums.tou_period import TouPeriod
 from gwexp.sema.enums.zone_setpoint_source import ZoneSetpointSource
 
 __all__ = [
     "BaseGNodeClass",
     "ChangeRelayState",
+    "DayOfWeek",
+    "ElectricUtility",
     "FsmReportType",
     "GNodeStatus",
     "GpioSenseMode",
@@ -65,6 +72,7 @@ __all__ = [
     "Gw2LcTopState",
     "GwAlertCategory",
     "GwAlertState",
+    "GwCirculatorRole",
     "GwDashboardRole",
     "GwDispatchRefusalReason",
     "GwExperimentVerdict",
@@ -79,6 +87,7 @@ __all__ = [
     "GwStandbyPosture",
     "GwTopState",
     "GwZoneEmitterType",
+    "HolidayObservance",
     "HzCalcMethod",
     "I2cAdcChannel",
     "I2cAdcType",
@@ -97,5 +106,6 @@ __all__ = [
     "TaValidationState",
     "TempCalcMethod",
     "ThermostatKind",
+    "TouPeriod",
     "ZoneSetpointSource",
 ]

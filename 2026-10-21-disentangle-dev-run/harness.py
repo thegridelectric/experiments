@@ -293,7 +293,8 @@ def run(args: argparse.Namespace) -> list[Check]:
     summary = wait_for(lambda: (s := api.cedar()) and isinstance(s.layout, LayoutLite012)
                        and s.layout.system_mode == Gw1SystemMode.Standby and s)
     checks.append(Check("6", "summary Layout follows the change", bool(summary),
-                        summary.layout.system_mode.value if summary and summary.layout else "null"))
+                        summary.layout.system_mode.value
+                        if summary and isinstance(summary.layout, LayoutLite012) else "null"))
 
     # Step 7: the replay guard. The step-3 body again, its original stamp.
     publish(amqp_url, layout, layout.message_id)

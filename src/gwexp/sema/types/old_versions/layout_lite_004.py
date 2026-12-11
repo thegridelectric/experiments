@@ -12,9 +12,6 @@ from gwexp.sema.types.old_versions.i2c_multichannel_dt_relay_component_gt_002 im
     I2cMultichannelDtRelayComponentGt002,
 )
 from gwexp.sema.types.old_versions.layout_lite_005 import LayoutLite005
-from gwexp.sema.types.old_versions.pico_flow_module_component_gt_000 import (
-    PicoFlowModuleComponentGt000,
-)
 from gwexp.sema.types.old_versions.pico_tank_module_component_gt_000 import (
     PicoTankModuleComponentGt000,
 )
@@ -22,6 +19,7 @@ from gwexp.sema.types.old_versions.pico_tank_module_component_gt_010 import (
     PicoTankModuleComponentGt010,
 )
 from gwexp.sema.types.old_versions.spaceheat_node_gt_200 import SpaceheatNodeGt200
+from gwexp.sema.types.pico_flow_module_component_gt import PicoFlowModuleComponentGt
 from gwexp.sema.types.synth_channel_gt import SynthChannelGt
 
 
@@ -41,7 +39,7 @@ class LayoutLite004(SemaType):
     tank_module_components: list[
         PicoTankModuleComponentGt000 | PicoTankModuleComponentGt010
     ]
-    flow_module_components: list[PicoFlowModuleComponentGt000]
+    flow_module_components: list[PicoFlowModuleComponentGt]
     ha1_params: Ha1Params002 | Ha1Params003
     i2c_relay_component: I2cMultichannelDtRelayComponentGt002
     type_name: Literal["layout.lite"] = "layout.lite"

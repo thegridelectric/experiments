@@ -5,7 +5,7 @@ an `examples:` block. Generated from the authored examples (never edited
 by hand) and consumed by `roundtrip.py`. A type version without a sample
 is silently untested by the round-trip, so its absence is recorded here.
 
-Coverage: **101 of 121** seeded type versions have a sample.
+Coverage: **110 of 127** seeded type versions have a sample.
 
 Seeded type versions lacking a sample (no `examples:`):
 
@@ -19,13 +19,10 @@ Seeded type versions lacking a sample (no `examples:`):
 - `gw.opsgenie.alert.000`
 - `gw.readings.001`
 - `gw1.hvac.zone.000`
-- `gw1.tank.temp.calibration.001`
-- `gw1.tank.temp.calibration.map.001`
 - `gw1.zone.call.circuit.000`
 - `gw1.zone.thermostat.000`
 - `heating.forecast.000`
 - `i2c.bus.000`
-- `layout.lite.013`
 - `machine.states.000`
 - `single.reading.000`
 - `synth.channel.gt.000`

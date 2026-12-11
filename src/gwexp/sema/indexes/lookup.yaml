@@ -102,6 +102,11 @@ types:
     versioning_strategy: literal
     versions:
       '000': definitions/types/gpio.sensor.component.gt/000.yaml
+  gregorian.holiday:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/gregorian.holiday/000.yaml
   gridworks.header:
     latest_version: '001'
     versioning_strategy: literal
@@ -118,10 +123,10 @@ types:
     versions:
       '000': definitions/types/gw.alert/000.yaml
   gw.boiler.backup:
-    latest_version: '000'
+    latest_version: '001'
     versioning_strategy: literal
     versions:
-      '000': definitions/types/gw.boiler.backup/000.yaml
+      '001': definitions/types/gw.boiler.backup/001.yaml
   gw.channel.gap.stats:
     latest_version: '000'
     versioning_strategy: literal
@@ -137,6 +142,11 @@ types:
     versioning_strategy: literal
     versions:
       '000': definitions/types/gw.channel.noise.stats/000.yaml
+  gw.circulator:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/gw.circulator/000.yaml
   gw.element.backup:
     latest_version: '000'
     versioning_strategy: literal
@@ -184,6 +194,21 @@ types:
     versions:
       '001': definitions/types/gw.readings/001.yaml
       '000': definitions/types/gw.readings/000.yaml
+  gw.state.machine:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/gw.state.machine/000.yaml
+  gw.tou.tariff:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/gw.tou.tariff/000.yaml
+  gw.tou.window:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/gw.tou.window/000.yaml
   gw.water.store:
     latest_version: '000'
     versioning_strategy: literal
@@ -200,16 +225,14 @@ types:
     versions:
       '000': definitions/types/gw1.scada.device.type.gt/000.yaml
   gw1.tank.temp.calibration:
-    latest_version: '001'
+    latest_version: '000'
     versioning_strategy: literal
     versions:
-      '001': definitions/types/gw1.tank.temp.calibration/001.yaml
       '000': definitions/types/gw1.tank.temp.calibration/000.yaml
   gw1.tank.temp.calibration.map:
-    latest_version: '001'
+    latest_version: '000'
     versioning_strategy: literal
     versions:
-      '001': definitions/types/gw1.tank.temp.calibration.map/001.yaml
       '000': definitions/types/gw1.tank.temp.calibration.map/000.yaml
   gw1.unit.quantity.projection:
     latest_version: '001'
@@ -277,10 +300,9 @@ types:
     versions:
       '000': definitions/types/i2c.expander/000.yaml
   i2c.multichannel.dt.relay.component.gt:
-    latest_version: '004'
+    latest_version: '003'
     versioning_strategy: literal
     versions:
-      '004': definitions/types/i2c.multichannel.dt.relay.component.gt/004.yaml
       '003': definitions/types/i2c.multichannel.dt.relay.component.gt/003.yaml
       '002': definitions/types/i2c.multichannel.dt.relay.component.gt/002.yaml
   i2c.mux:
@@ -314,9 +336,11 @@ types:
     versions:
       '000': definitions/types/i2c.thermistor.reader.component.gt/000.yaml
   layout.lite:
-    latest_version: '013'
+    latest_version: '015'
     versioning_strategy: literal
     versions:
+      '015': definitions/types/layout.lite/015.yaml
+      '014': definitions/types/layout.lite/014.yaml
       '013': definitions/types/layout.lite/013.yaml
       '012': definitions/types/layout.lite/012.yaml
       '011': definitions/types/layout.lite/011.yaml
@@ -338,10 +362,9 @@ types:
     versions:
       '000': definitions/types/pico.btu.meter.component.gt/000.yaml
   pico.flow.module.component.gt:
-    latest_version: '001'
+    latest_version: '000'
     versioning_strategy: literal
     versions:
-      '001': definitions/types/pico.flow.module.component.gt/001.yaml
       '000': definitions/types/pico.flow.module.component.gt/000.yaml
   pico.tank.module.component.gt:
     latest_version: '012'
@@ -352,10 +375,9 @@ types:
       '010': definitions/types/pico.tank.module.component.gt/010.yaml
       '000': definitions/types/pico.tank.module.component.gt/000.yaml
   relay.actor.config:
-    latest_version: '003'
+    latest_version: '002'
     versioning_strategy: literal
     versions:
-      '003': definitions/types/relay.actor.config/003.yaml
       '002': definitions/types/relay.actor.config/002.yaml
   relay.control.config:
     latest_version: '000'
@@ -375,6 +397,11 @@ types:
       '004': definitions/types/report.event/004.yaml
       '003': definitions/types/report.event/003.yaml
       '002': definitions/types/report.event/002.yaml
+  residential.tou.tariff:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/residential.tou.tariff/000.yaml
   scada.board.component.gt:
     latest_version: '000'
     versioning_strategy: literal
@@ -436,6 +463,21 @@ types:
     versioning_strategy: literal
     versions:
       '000': definitions/types/synth.channel.gt/000.yaml
+  tou.delivery.price:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/tou.delivery.price/000.yaml
+  tou.period.schedule:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/tou.period.schedule/000.yaml
+  tou.season:
+    latest_version: '000'
+    versioning_strategy: literal
+    versions:
+      '000': definitions/types/tou.season/000.yaml
   web.server.component.gt:
     latest_version: '001'
     versioning_strategy: literal
@@ -453,6 +495,14 @@ enums:
   change.relay.state:
     enum_type: literal
     schema: definitions/enums/change.relay.state/000.yaml
+  day.of.week:
+    enum_type: literal
+    schema: definitions/enums/day.of.week/000.yaml
+  electric.utility:
+    enum_type: versioned
+    latest_version: '000'
+    versions:
+      '000': definitions/enums/electric.utility/000.yaml
   fsm.report.type:
     enum_type: literal
     schema: definitions/enums/fsm.report.type/000.yaml
@@ -479,6 +529,11 @@ enums:
   gw.alert.state:
     enum_type: literal
     schema: definitions/enums/gw.alert.state/000.yaml
+  gw.circulator.role:
+    enum_type: versioned
+    latest_version: '000'
+    versions:
+      '000': definitions/enums/gw.circulator.role/000.yaml
   gw.dashboard.role:
     enum_type: versioned
     latest_version: '000'
@@ -592,6 +647,11 @@ enums:
     latest_version: '000'
     versions:
       '000': definitions/enums/gw2.lc.top.state/000.yaml
+  holiday.observance:
+    enum_type: versioned
+    latest_version: '000'
+    versions:
+      '000': definitions/enums/holiday.observance/000.yaml
   hz.calc.method:
     enum_type: versioned
     latest_version: '001'
@@ -675,6 +735,11 @@ enums:
     latest_version: '000'
     versions:
       '000': definitions/enums/thermostat.kind/000.yaml
+  tou.period:
+    enum_type: versioned
+    latest_version: '000'
+    versions:
+      '000': definitions/enums/tou.period/000.yaml
   zone.setpoint.source:
     enum_type: versioned
     latest_version: '000'
@@ -682,13 +747,21 @@ enums:
       '000': definitions/enums/zone.setpoint.source/000.yaml
 formats:
   handle.name: definitions/formats/handle.name.yaml
+  hh.mm: definitions/formats/hh.mm.yaml
+  https.url: definitions/formats/https.url.yaml
+  iana.timezone.str: definitions/formats/iana.timezone.str.yaml
+  iso.date: definitions/formats/iso.date.yaml
   left.right.dot: definitions/formats/left.right.dot.yaml
+  month.day: definitions/formats/month.day.yaml
+  month.number: definitions/formats/month.number.yaml
+  month.weekday.ordinal: definitions/formats/month.weekday.ordinal.yaml
   non.empty.string: definitions/formats/non.empty.string.yaml
   non.negative.int: definitions/formats/non.negative.int.yaml
   pascal.case: definitions/formats/pascal.case.yaml
   positive.float: definitions/formats/positive.float.yaml
   positive.int: definitions/formats/positive.int.yaml
   positive.int.as.str: definitions/formats/positive.int.as.str.yaml
+  sema.version: definitions/formats/sema.version.yaml
   spaceheat.name: definitions/formats/spaceheat.name.yaml
   utc.iso8601.seconds: definitions/formats/utc.iso8601.seconds.yaml
   utc.milliseconds: definitions/formats/utc.milliseconds.yaml

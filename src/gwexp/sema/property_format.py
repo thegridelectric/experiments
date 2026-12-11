@@ -11,11 +11,23 @@ HANDLE_NAME_PATTERN = re.compile(
     r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*)*$"
 )
 
+HH_MM_PATTERN = re.compile(r"^([01][0-9]|2[0-3]):[0-5][0-9]$")
+
+HTTPS_URL_PATTERN = re.compile(r"^https://[^\s]+$")
+
+IANA_TIMEZONE_STR_PATTERN = re.compile(r"^[A-Za-z_]+(/[A-Za-z0-9_+-]+){0,2}$")
+
+ISO_DATE_PATTERN = re.compile(r"^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$")
+
 LEFT_RIGHT_DOT_PATTERN = re.compile(r"^[a-z][a-z0-9]*(\.[a-z0-9]+)*$")
+
+MONTH_DAY_PATTERN = re.compile(r"^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$")
 
 PASCAL_CASE_PATTERN = re.compile(r"^[A-Z][A-Za-z0-9]*$")
 
 POSITIVE_INT_AS_STR_PATTERN = re.compile(r"^[1-9][0-9]*$")
+
+SEMA_VERSION_PATTERN = re.compile(r"^[0-9]{3}$")
 
 SPACEHEAT_NAME_PATTERN = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 
@@ -39,6 +51,46 @@ def is_handle_name(v: str) -> str:
     return v
 
 
+def is_hh_mm(v: str) -> str:
+    if not isinstance(v, str):
+        raise ValueError(f"<{v}>: hh.mm must be a string.")
+
+    if not HH_MM_PATTERN.fullmatch(v):
+        raise ValueError(f"<{v}>: Fails hh.mm format.")
+
+    return v
+
+
+def is_https_url(v: str) -> str:
+    if not isinstance(v, str):
+        raise ValueError(f"<{v}>: https.url must be a string.")
+
+    if not HTTPS_URL_PATTERN.fullmatch(v):
+        raise ValueError(f"<{v}>: Fails https.url format.")
+
+    return v
+
+
+def is_iana_timezone_str(v: str) -> str:
+    if not isinstance(v, str):
+        raise ValueError(f"<{v}>: iana.timezone.str must be a string.")
+
+    if not IANA_TIMEZONE_STR_PATTERN.fullmatch(v):
+        raise ValueError(f"<{v}>: Fails iana.timezone.str format.")
+
+    return v
+
+
+def is_iso_date(v: str) -> str:
+    if not isinstance(v, str):
+        raise ValueError(f"<{v}>: iso.date must be a string.")
+
+    if not ISO_DATE_PATTERN.fullmatch(v):
+        raise ValueError(f"<{v}>: Fails iso.date format.")
+
+    return v
+
+
 def is_left_right_dot(v: str) -> str:
     if not isinstance(v, str):
         raise ValueError(f"<{v}>: LeftRightDot must be a string.")
@@ -46,6 +98,34 @@ def is_left_right_dot(v: str) -> str:
     if not LEFT_RIGHT_DOT_PATTERN.fullmatch(v):
         raise ValueError(f"<{v}>: Fails LeftRightDot format.")
 
+    return v
+
+
+def is_month_day(v: str) -> str:
+    if not isinstance(v, str):
+        raise ValueError(f"<{v}>: month.day must be a string.")
+
+    if not MONTH_DAY_PATTERN.fullmatch(v):
+        raise ValueError(f"<{v}>: Fails month.day format.")
+
+    return v
+
+
+def is_month_number(v: int) -> int:
+    if not isinstance(v, int):
+        raise TypeError("Not an int!")
+    if v < 1 or v > 12:
+        raise ValueError(f"{v} must be a month of the year, 1 through 12")
+    return v
+
+
+def is_month_weekday_ordinal(v: int) -> int:
+    if not isinstance(v, int):
+        raise TypeError("Not an int!")
+    if v < 1 or v > 5:
+        raise ValueError(
+            f"{v} must be an occurrence of a weekday in a month, 1 through 5"
+        )
     return v
 
 
@@ -80,6 +160,16 @@ def is_positive_int_as_str(v: str) -> str:
         raise ValueError(f"<{v}>: positive.int.as.str must be a string.")
     if not POSITIVE_INT_AS_STR_PATTERN.fullmatch(v):
         raise ValueError(f"<{v}>: Fails positive.int.as.str format.")
+    return v
+
+
+def is_sema_version(v: str) -> str:
+    if not isinstance(v, str):
+        raise ValueError(f"<{v}>: SemaVersion must be a string.")
+
+    if not SEMA_VERSION_PATTERN.fullmatch(v):
+        raise ValueError(f"<{v}>: Fails SemaVersion format (three digits).")
+
     return v
 
 
@@ -162,9 +252,44 @@ HandleName = Annotated[
     BeforeValidator(is_handle_name),
 ]
 
+HhMm = Annotated[
+    str,
+    BeforeValidator(is_hh_mm),
+]
+
+HttpsUrl = Annotated[
+    str,
+    BeforeValidator(is_https_url),
+]
+
+IanaTimezoneStr = Annotated[
+    str,
+    BeforeValidator(is_iana_timezone_str),
+]
+
+IsoDate = Annotated[
+    str,
+    BeforeValidator(is_iso_date),
+]
+
 LeftRightDot = Annotated[
     str,
     BeforeValidator(is_left_right_dot),
+]
+
+MonthDay = Annotated[
+    str,
+    BeforeValidator(is_month_day),
+]
+
+MonthNumber = Annotated[
+    StrictInt,
+    Field(ge=1, le=12),
+]
+
+MonthWeekdayOrdinal = Annotated[
+    StrictInt,
+    Field(ge=1, le=5),
 ]
 
 NonEmptyString = Annotated[
@@ -195,6 +320,11 @@ PositiveInt = Annotated[
 PositiveIntAsStr = Annotated[
     str,
     BeforeValidator(is_positive_int_as_str),
+]
+
+SemaVersion = Annotated[
+    str,
+    BeforeValidator(is_sema_version),
 ]
 
 SpaceheatName = Annotated[
