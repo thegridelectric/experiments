@@ -13,6 +13,18 @@ leading with what went well). Queued experiments live in
 `future/<slug>/` and sit at the top here as **queued** until their
 first run dates them.
 
+- **2026-12-12 · [journal-completeness-archive-leg](2026-12-12-journal-completeness-archive-leg/)**
+  — the systems monitor's archive sink against the real eventstore and
+  journal, read-only, over the 12-07 hole: 145 reports in two hours, the
+  archive whole in both windows, the journal missing exactly the 15:45
+  to 16:00 UTC reports, told apart by the sink on each record; the
+  eventstore key names the ear's clock, so a mismatch drills down by
+  body; a scada's resend counts once (OPS-772).
+- **2026-12-11 · [maple-ecodan-cop-analysis](2026-12-11-maple-ecodan-cop-analysis/)** —
+  maple's Ecodan holds its leaving water at its own 60 °C target while
+  the scada waits for a 145 °F return it cannot reach: 25.6 h at COP 0.15
+  since 11-24. The season's COP against EWT collapses above 130 °F at
+  every outdoor temperature; MaxEwtF goes to 130 (OPS-779).
 - **2026-12-11 · [journal-completeness](2026-12-11-journal-completeness-edd/)**
   — the systems monitor's detector on a dev tap fed by the shovel, with
   the journalkeeper stopped for three minutes under three emitted scadas:
