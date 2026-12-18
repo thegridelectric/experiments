@@ -87,16 +87,44 @@ def capture(bus, out, addr, pin, term, sps, seconds, continuous):
     print(f"terminal {term} {pin} @ {addr:#04x} {label}: {n} reads in {seconds} s", file=sys.stderr)
 
 
+def scan(bus) -> None:
+    """Which addresses answer a one-byte read (the ADS chips should be among
+    them), then each ADS chip's config register, read and written back
+    unchanged. Run with the scada stopped; prints to stderr, writes nothing."""
+    found = []
+    for addr in range(0x08, 0x78):
+        try:
+            bus.read_byte(addr)
+            found.append(addr)
+        except OSError:
+            pass
+    print("answering: " + " ".join(f"{a:#04x}" for a in found), file=sys.stderr)
+    for addr in CHIP_BY_TERMINAL_GROUP:
+        try:
+            hi, lo = bus.read_i2c_block_data(addr, CONFIG_REG, 2)
+            cfg = (hi << 8) | lo
+            bus.write_i2c_block_data(addr, CONFIG_REG, [hi, lo])
+            print(f"ADS {addr:#04x}: config {cfg:#06x} read and written back OK", file=sys.stderr)
+        except OSError as e:
+            print(f"ADS {addr:#04x}: {e}", file=sys.stderr)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--scan", action="store_true", help="probe the bus and the three ADS chips, capture nothing")
     ap.add_argument("--terminals", default="11,10,9")
     ap.add_argument("--fast-seconds", type=float, default=30)
     ap.add_argument("--slow-seconds", type=float, default=20)
     ap.add_argument("--bus", type=int, default=1)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out")
     a = ap.parse_args()
     import smbus2  # on the box only
     bus = smbus2.SMBus(a.bus)
+    if a.scan:
+        scan(bus)
+        return 0
+    if not a.out:
+        ap.error("--out is required unless --scan")
     terms = [int(x) for x in a.terminals.split(",")]
     with open(a.out, "a") as out:
         out.write(json.dumps({"meta": True, "t": time.time(), "terminals": terms, "fast_seconds": a.fast_seconds, "slow_seconds": a.slow_seconds, "pga_volts": 6.144}) + "\n")
