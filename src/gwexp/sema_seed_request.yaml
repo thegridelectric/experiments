@@ -16,6 +16,9 @@
 # Experiments run from a branch, so the snapshot is a dev one: the staging
 # words it holds are named under `staging.allow`.
 
+package_name: gwexp
+vendor_dir: sema
+
 staging:
   allow:
     - ads111x.based.device.type.gt
@@ -65,6 +68,8 @@ staging:
     - i2c.relay.component.gt
     - i2c.thermistor.channel.config
     - i2c.thermistor.interface.capability
+    - i2c.ct.channel.config
+    - i2c.ct.reader.component.gt
     - i2c.thermistor.reader.component.gt
     - pico.btu.meter.component.gt
     - pico.tank.module.component.gt
@@ -98,7 +103,7 @@ initial_targets:
     heating.forecast:
       versions: ["000"]
     layout.lite:
-      versions: ["004", "005", "006", "007", "008", "009", "010", "011", "012", "013", "015"]
+      versions: ["004", "005", "006", "007", "008", "009", "010", "011", "012", "013", "014", "015", "016"]
     gw.alert:
       versions: ["000"]
     gw.opsgenie.alert:

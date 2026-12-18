@@ -517,7 +517,7 @@ types:
       - gw.primary.pump.owner:000
       - gw.refrigerant.cycle:000
       - gw.zone.emitter.type:000
-      - gw1.actor.class:014
+      - gw1.actor.class:015
       - gw1.emission.method:000
       - gw1.quantity:003
       - gw1.unit:003
@@ -574,7 +574,9 @@ types:
       - hp.control.box.device.type.gt:000
       - hp.device.type.gt:000
       - i2c.bus:000
+      - i2c.ct.channel.config:000
       - i2c.ct.interface.capability:000
+      - i2c.ct.reader.component.gt:000
       - i2c.dac.capability:000
       - i2c.dac.output.component.gt:000
       - i2c.expander:000
@@ -585,6 +587,7 @@ types:
       - i2c.thermistor.interface.capability:000
       - i2c.thermistor.reader.component.gt:000
       - pico.btu.meter.component.gt:000
+      - pico.btu.meter.component.gt:001
       - pico.tank.module.component.gt:012
       - relay.control.config:000
       - scada.board.component.gt:000
@@ -592,7 +595,7 @@ types:
       - sim.pico.flow.module.component.gt:000
       - sim.pico.tank.module.component.gt:001
       - sim.sensor.component.gt:000
-      - spaceheat.node.gt:303
+      - spaceheat.node.gt:304
       - spaceheat.telemetry.quantity.projection:001
       - web.server.component.gt:001
       versionless_types: []
@@ -828,6 +831,15 @@ types:
       - pascal.case
       types: []
       versionless_types: []
+  i2c.ct.channel.config:
+    '000':
+      enums:
+      - i2c.adc.channel:000
+      formats:
+      - positive.float
+      - spaceheat.name
+      types: []
+      versionless_types: []
   i2c.ct.interface.capability:
     '000':
       enums:
@@ -838,6 +850,19 @@ types:
       - positive.float
       - positive.int
       types: []
+      versionless_types: []
+  i2c.ct.reader.component.gt:
+    '000':
+      enums:
+      - i2c.adc.channel:000
+      formats:
+      - pascal.case
+      - positive.float
+      - positive.int
+      - spaceheat.name
+      - uuid4.str
+      types:
+      - i2c.ct.channel.config:000
       versionless_types: []
   i2c.dac.capability:
     '000':
@@ -1408,6 +1433,48 @@ types:
       - tou.period.schedule:000
       - tou.season:000
       versionless_types: []
+    '016':
+      enums:
+      - day.of.week:000
+      - electric.utility:000
+      - gw1.actor.class:015
+      - gw1.emission.method:000
+      - gw1.quantity:003
+      - gw1.unit:003
+      - holiday.observance:000
+      - spaceheat.telemetry.name:007
+      - tou.period:000
+      formats:
+      - handle.name
+      - hh.mm
+      - https.url
+      - iana.timezone.str
+      - iso.date
+      - left.right.dot
+      - month.day
+      - month.number
+      - month.weekday.ordinal
+      - positive.float
+      - positive.int
+      - sema.version
+      - spaceheat.name
+      - utc.milliseconds
+      - utc.seconds
+      - uuid4.str
+      types:
+      - data.channel.gt:004
+      - derived.channel.gt:003
+      - gregorian.holiday:000
+      - gw.state.machine:000
+      - gw.tou.window:000
+      - gw1.unit.quantity.projection:001
+      - residential.tou.tariff:000
+      - spaceheat.node.gt:304
+      - spaceheat.telemetry.quantity.projection:001
+      - tou.delivery.price:000
+      - tou.period.schedule:000
+      - tou.season:000
+      versionless_types: []
   machine.states:
     '000':
       enums:
@@ -1428,6 +1495,20 @@ types:
       formats:
       - pascal.case
       - positive.float
+      - spaceheat.name
+      - uuid4.str
+      types: []
+      versionless_types: []
+    '001':
+      enums:
+      - gpm.from.hz.method:000
+      - hz.calc.method:001
+      - pico.board.variant:000
+      - temp.calc.method:000
+      formats:
+      - pascal.case
+      - positive.float
+      - positive.int
       - spaceheat.name
       - uuid4.str
       types: []
@@ -1783,6 +1864,16 @@ types:
     '303':
       enums:
       - gw1.actor.class:014
+      formats:
+      - handle.name
+      - positive.int
+      - spaceheat.name
+      - uuid4.str
+      types: []
+      versionless_types: []
+    '304':
+      enums:
+      - gw1.actor.class:015
       formats:
       - handle.name
       - positive.int

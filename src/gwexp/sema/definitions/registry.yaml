@@ -1,6 +1,6 @@
 metadata:
   registry_version: "1.0"
-  last_updated: "2026-12-09T22:00:00Z"
+  last_updated: "2026-12-18T01:05:00Z"
   maintainer: "gridworks-energy"
 
 formats:
@@ -429,12 +429,18 @@ enums:
         status: "staging"
 
   gw1.actor.class:
-    latest_version: "014"
+    latest_version: "015"
     owner: gridworks-energy
     enum_type: "versioned"
     description: "Classification of actors in the GridWorks SCADA system."
 
     versions:
+      "015":
+        schema_url: "https://schemas.electricity.works/enums/gw1.actor.class/015"
+        created: "2026-12-14T14:00:00Z"
+        status: "published"
+        added_values:
+          - "I2cCtReader"
       "014":
         schema_url: "https://schemas.electricity.works/enums/gw1.actor.class/014"
         created: "2026-09-08T21:20:00Z"
@@ -606,7 +612,7 @@ enums:
     description: "ADC input pin identifier for I2C ADC devices."
     schema_url: "https://schemas.electricity.works/enums/i2c.adc.channel/000"
     created: "2026-03-04T19:00:00Z"
-    status: "staging"
+    status: "published"
 
   i2c.adc.type:
     latest_version: "000"
@@ -618,7 +624,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/i2c.adc.type/000"
         created: "2026-06-17T14:20:00Z"
-        status: "staging"
+        status: "published"
 
   i2c.dac.channel:
     latest_version: "000"
@@ -630,7 +636,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/i2c.dac.channel/000"
         created: "2026-08-10T20:40:00Z"
-        status: "staging"
+        status: "published"
 
   i2c.dac.type:
     latest_version: "000"
@@ -642,7 +648,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/i2c.dac.type/000"
         created: "2026-06-17T14:20:00Z"
-        status: "staging"
+        status: "published"
 
   i2c.expander.type:
     latest_version: "000"
@@ -654,7 +660,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/i2c.expander.type/000"
         created: "2026-09-10T21:25:00Z"
-        status: "staging"
+        status: "published"
 
   i2c.mux.type:
     latest_version: "000"
@@ -666,7 +672,7 @@ enums:
       "000":
         schema_url: "https://schemas.electricity.works/enums/i2c.mux.type/000"
         created: "2026-08-10T20:40:00Z"
-        status: "staging"
+        status: "published"
 
   log.level:
     owner: gridworks-energy
@@ -892,7 +898,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/dac.output.config/000"
         created: "2026-09-02T21:15:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial version (ChannelName, ActorName, DacChannel). The EEPROM power-on fields and their axiom left in place for zero.ten.power.on in operational-params; chip and board facts are scada driver tables."
         direct_dependencies:
           structural:
@@ -1571,7 +1577,7 @@ types:
     versions:
       "000":
         schema_url: "https://schemas.electricity.works/types/gw.nolan.layout/000"
-        created: "2026-11-25T18:20:00Z"
+        created: "2026-12-17T08:55:00Z"
         status: "staging"
         summary: "The complete deployable artifact for a Nolan home: monobloc heat pump, one store tank, the gw108 board. Components are the cac-free DeviceType versions; DeviceTypes holds the per-family device-type records; every relay is a per-relay component against the board record. The axioms carry the layout invariants; wording is identical across layout words where the axiom name is shared. The cold-override command node is required; the backup command node exists if and only if Hydronic.Backup is present, and the relays a backup names are Relay ShNodes (axiom BackupRelays). Axiom CirculatorRunningChannels: every circulator in Hydronic.Circulators has its running channel on the circulator-running strategy reading its declared power or CT input."
         direct_dependencies:
@@ -1589,10 +1595,12 @@ types:
             - "gw1.scada.device.type.gt:000"
             - "hp.control.box.device.type.gt:000"
             - "hp.device.type.gt:000"
+            - "i2c.ct.reader.component.gt:000"
             - "i2c.dac.output.component.gt:000"
             - "i2c.relay.component.gt:000"
             - "i2c.thermistor.reader.component.gt:000"
             - "pico.btu.meter.component.gt:000"
+            - "pico.btu.meter.component.gt:001"
             - "pico.tank.module.component.gt:012"
             - "scada.board.component.gt:000"
             - "sim.pico.btu.meter.component.gt:000"
@@ -1600,13 +1608,13 @@ types:
             - "sim.pico.tank.module.component.gt:001"
             - "sim.sensor.component.gt:000"
             - "spaceheat.name"
-            - "spaceheat.node.gt:303"
+            - "spaceheat.node.gt:304"
             - "web.server.component.gt:001"
           axiom:
             - "gw.boiler.backup:001"
             - "gw.element.backup:000"
             - "gw.zone.emitter.type:000"
-            - "gw1.actor.class:014"
+            - "gw1.actor.class:015"
             - "gw1.quantity:003"
             - "gw2.lc.top.state:000"
             - "zone.setpoint.source:000"
@@ -1981,12 +1989,30 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/i2c.bus/000"
         created: "2026-06-17T14:20:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial draft (Name, BusNumber)."
         direct_dependencies:
           structural:
             - "non.negative.int"
             - "pascal.case"
+
+  i2c.ct.channel.config:
+    latest_version: "000"
+    owner: gridworks-energy
+    versioning_strategy: "literal"
+    description: "Per-channel binding for one current-transformer input read through an I2C ADC: the channel name, the ADC pin, and the volts of mean-removed RMS per primary amp."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/types/i2c.ct.channel.config/000"
+        created: "2026-12-14T14:00:00Z"
+        status: "staging"
+        summary: "Initial version."
+        direct_dependencies:
+          structural:
+            - "i2c.adc.channel:000"
+            - "positive.float"
+            - "spaceheat.name"
 
   i2c.ct.interface.capability:
     latest_version: "000"
@@ -1998,7 +2024,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/i2c.ct.interface.capability/000"
         created: "2026-07-27T16:15:00Z"
-        status: "staging"
+        status: "published"
         summary: "- Initial version. CT sibling of i2c.thermistor.interface.capability: Name, I2cBus, I2cAddress, AdcType, AdcReferenceVolts, Channels, optional MuxName and MuxChannel for an ADC behind a board mux (axiom MuxPairing). Replaces the generic i2c.adc.capability (deleted; staging-only, single referrer)."
         direct_dependencies:
           structural:
@@ -2007,6 +2033,25 @@ types:
             - "pascal.case"
             - "positive.float"
             - "positive.int"
+
+  i2c.ct.reader.component.gt:
+    latest_version: "000"
+    owner: gridworks-energy
+    versioning_strategy: "literal"
+    description: "Configuration for an I2C current-transformer reader that samples one board-resident ADC (named by AdcName against the board record) and publishes each channel's mean-removed RMS current."
+
+    versions:
+      "000":
+        schema_url: "https://schemas.electricity.works/types/i2c.ct.reader.component.gt/000"
+        created: "2026-12-14T14:00:00Z"
+        status: "staging"
+        summary: "Initial version. AdcName names the board record's CtAdc; DataRateSps is the continuous rate written into the ADC config word; BoardComponentId anchors the reader to its scada board."
+        direct_dependencies:
+          structural:
+            - "i2c.ct.channel.config:000"
+            - "pascal.case"
+            - "positive.int"
+            - "uuid4.str"
 
   i2c.dac.capability:
     latest_version: "000"
@@ -2018,7 +2063,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/i2c.dac.capability/000"
         created: "2026-07-27T16:15:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial version (DacName, I2cBus, I2cAddress, optional MuxName/MuxChannel naming the board mux the DAC sits behind, DacType, Channels; MuxPairing axiom); renames i2c.dac.config — the record describes what the board offers, not a chosen configuration."
         direct_dependencies:
           structural:
@@ -2037,7 +2082,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/i2c.dac.output.component.gt/000"
         created: "2026-09-02T21:15:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial version. Per-output component on the i2c.relay.component.gt pattern: BoardComponentId (-> scada.board.component.gt), DacName (-> the board record's DAC list), ConfigList of exactly one dac.output.config. Replaces the chip-level i2c.dac.writer.component.gt."
         direct_dependencies:
           structural:
@@ -2055,7 +2100,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/i2c.expander/000"
         created: "2026-09-10T21:25:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial version (ExpanderIdx, I2cBus, ExpanderType, I2cAddress, AllowedI2cAddressList; Axiom 1 AddressSpecification: exactly one of the two address fields)."
         direct_dependencies:
           structural:
@@ -2101,7 +2146,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/i2c.mux/000"
         created: "2026-08-10T20:40:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial version (MuxName, I2cBus, I2cAddress, MuxType, Channels)."
         direct_dependencies:
           structural:
@@ -2120,7 +2165,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/i2c.relay.capability/000"
         created: "2026-07-27T16:15:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial version (RelayName, ExpanderIdx, RegisterIndex, BitIndex, SupportedWiringConfigs, Notes). Replaces i2c.relay.config: 'capability' says what is possible, not a chosen configuration; the expander I²C address moves to the board's i2c.expander entry (fixed or DIP-selectable), the chosen address to the component."
         direct_dependencies:
           structural:
@@ -2139,7 +2184,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/i2c.relay.component.gt/000"
         created: "2026-07-03T19:45:00Z"
-        status: "staging"
+        status: "published"
         summary: "- Initial version. Board-resident per-relay expander component: required BoardComponentId (-> scada.board.component.gt), RelayName (-> the board record's I2cRelays), ConfigList of exactly one relay.control.config; no DeviceType (TypeName is the kind, the board component carries the board identity)."
         direct_dependencies:
           structural:
@@ -2157,7 +2202,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/i2c.thermistor.channel.config/000"
         created: "2026-03-30T16:00:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial Sema version. Unit: drop (redundant; unit and scaling are carried by channel identity). Exponent: drop (redundant; unit and scaling are carried by channel identity). CapturePeriodS / AsyncCapture / AsyncCaptureDelta / PollPeriodMs: drop (capture/report tuning moved to operational-params capture.tuning). SendToDerived: drop (derived routing is computed from DerivedChannel InputChannelNames)."
         direct_dependencies:
           structural:
@@ -2175,7 +2220,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/i2c.thermistor.interface.capability/000"
         created: "2026-08-10T20:40:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial version (Name, I2cBus, I2cAddress, AdcType, SupportedDataRatesSps — the conversion-rate menu the reader's DataRateSps must come from, AdcReferenceVolts, SeriesResistanceKOhms); renames i2c.thermistor.interface.config — the record describes what the board offers, not a chosen configuration."
         direct_dependencies:
           structural:
@@ -2195,7 +2240,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/i2c.thermistor.reader.component.gt/000"
         created: "2026-08-10T20:40:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial Sema version. ComponentAttributeClassId (cac UUID) -> DeviceType (gw1.device.type value, pascal.case) -> dropped (TypeName is the kind; board identity lives on the board component). Bus, AdcAddress, AdcReferenceVolts, SeriesResistanceKOhms dropped (facts on the board's thermistor-interface capability entry); AdcName added, naming that entry in the board record's ThermistorAdcs; DataRateSps added (the per-conversion data rate the reader writes in the ADC config word — a member of the board ADC's SupportedDataRatesSps); BoardComponentId added, anchoring the reader to its scada.board.component.gt. Context-dependent: AdcName and BoardComponentId are derived from the source layout, which the standalone component does not carry."
         direct_dependencies:
           structural:
@@ -2206,12 +2251,27 @@ types:
             - "uuid4.str"
 
   layout.lite:
-    latest_version: "015"
+    latest_version: "016"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "Runtime projection of the active SCADA context used to interpret reports, snapshots, and control-adjacent messages."
 
     versions:
+      "016":
+        schema_url: "https://schemas.electricity.works/types/layout.lite/016"
+        created: "2026-12-14T14:00:00Z"
+        status: "published"
+        summary: "- ShNodes: spaceheat.node.gt:303 -> 304"
+        direct_dependencies:
+          structural:
+            - "data.channel.gt:004"
+            - "derived.channel.gt:003"
+            - "gw.state.machine:000"
+            - "left.right.dot"
+            - "residential.tou.tariff:000"
+            - "spaceheat.node.gt:304"
+            - "utc.milliseconds"
+            - "uuid4.str"
       "015":
         schema_url: "https://schemas.electricity.works/types/layout.lite/015"
         created: "2026-12-01T13:45:00Z"
@@ -2474,16 +2534,32 @@ types:
             - "relay.closed.or.open:000"
 
   pico.btu.meter.component.gt:
-    latest_version: "000"
+    latest_version: "001"
     owner: gridworks-energy
     versioning_strategy: "literal"
-    description: "A Pico BTU-meter component instance: flow meter plus hot/cold thermistors (and optional CT voltage) sampled by a Pico to compute thermal power."
+    description: "A Pico BTU-meter component instance: a flow meter, hot/cold thermistors and a circulator CT, each an optional sensor group a Pico samples to compute thermal power."
 
     versions:
+      "001":
+        schema_url: "https://schemas.electricity.works/types/pico.btu.meter.component.gt/001"
+        created: "2026-12-17T08:55:00Z"
+        status: "staging"
+        summary: "- ReadCtVoltage, CtChannelName, AsyncCaptureDeltaCtVoltsX100: remove (the CT is read as RMS currents, not a peak voltage) - ReadCt: add - CtFundamentalChannelName, CtPlainChannelName, CtDeviceType, MainsHz, CtRatio, CtPrimaryTurns, CtBurdenOhms, CtGainX1000, AsyncCaptureDeltaCtMicroAmps: add, present iff ReadCt - ReadTemps: add - HotChannelName, ColdChannelName, TempCalcMethod, ThermistorBeta, AsyncCaptureDeltaCelsiusX100: now optional, present iff ReadTemps - ReadFlow: add - FlowChannelName, SendHz, FlowMeterType, HzCalcMethod, GpmFromHzMethod, GallonsPerPulse, AsyncCaptureDeltaGpmX100: now optional, present iff ReadFlow"
+        direct_dependencies:
+          structural:
+            - "gpm.from.hz.method:000"
+            - "hz.calc.method:001"
+            - "pascal.case"
+            - "pico.board.variant:000"
+            - "positive.float"
+            - "positive.int"
+            - "spaceheat.name"
+            - "temp.calc.method:000"
+            - "uuid4.str"
       "000":
         schema_url: "https://schemas.electricity.works/types/pico.btu.meter.component.gt/000"
         created: "2026-09-21T19:50:00Z"
-        status: "staging"
+        status: "published"
         summary: "Initial Sema version (flattened from the scada PicoBtuMeterComponentGt runtime). ComponentAttributeClassId (cac UUID) -> DeviceType (gw1.device.type value, pascal.case): the device type lived on the referenced cac, not the component. FlowMeterType: spaceheat.make.model enum value -> gw1.device.type value (pascal.case); the device-type enum is articulated by the hardware layout. ConfigList dropped."
         direct_dependencies:
           structural:
@@ -2606,7 +2682,7 @@ types:
       "000":
         schema_url: "https://schemas.electricity.works/types/relay.control.config/000"
         created: "2026-07-03T19:45:00Z"
-        status: "staging"
+        status: "published"
         summary: "- Initial version. relay.actor.config minus RelayIdx: board-resident relays are identified by name against the board (gw1.scada.device.type.gt), not by a positional index."
         direct_dependencies:
           structural:
@@ -2893,12 +2969,24 @@ types:
             - "uuid4.str"
 
   spaceheat.node.gt:
-    latest_version: "303"
+    latest_version: "304"
     owner: gridworks-energy
     versioning_strategy: "literal"
     description: "A Spaceheat node representing a named element in the SCADA system."
 
     versions:
+      "304":
+        schema_url: "https://schemas.electricity.works/types/spaceheat.node.gt/304"
+        created: "2026-12-14T14:00:00Z"
+        status: "published"
+        summary: "- ActorClass: gw1.actor.class:014 -> 015 (adds I2cCtReader)"
+        direct_dependencies:
+          structural:
+            - "gw1.actor.class:015"
+            - "handle.name"
+            - "positive.int"
+            - "spaceheat.name"
+            - "uuid4.str"
       "303":
         schema_url: "https://schemas.electricity.works/types/spaceheat.node.gt/303"
         created: "2026-09-08T21:20:00Z"

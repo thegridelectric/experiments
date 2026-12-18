@@ -50,7 +50,9 @@ from gwexp.sema.types.heating_forecast import HeatingForecast
 from gwexp.sema.types.hp_control_box_device_type_gt import HpControlBoxDeviceTypeGt
 from gwexp.sema.types.hp_device_type_gt import HpDeviceTypeGt
 from gwexp.sema.types.i2c_bus import I2cBus
+from gwexp.sema.types.i2c_ct_channel_config import I2cCtChannelConfig
 from gwexp.sema.types.i2c_ct_interface_capability import I2cCtInterfaceCapability
+from gwexp.sema.types.i2c_ct_reader_component_gt import I2cCtReaderComponentGt
 from gwexp.sema.types.i2c_dac_capability import I2cDacCapability
 from gwexp.sema.types.i2c_dac_output_component_gt import I2cDacOutputComponentGt
 from gwexp.sema.types.i2c_expander import I2cExpander
@@ -152,7 +154,9 @@ __all__ = [
     "HpControlBoxDeviceTypeGt",
     "HpDeviceTypeGt",
     "I2cBus",
+    "I2cCtChannelConfig",
     "I2cCtInterfaceCapability",
+    "I2cCtReaderComponentGt",
     "I2cDacCapability",
     "I2cDacOutputComponentGt",
     "I2cExpander",

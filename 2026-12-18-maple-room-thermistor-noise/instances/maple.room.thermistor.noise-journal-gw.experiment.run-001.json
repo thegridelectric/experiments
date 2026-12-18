@@ -1,0 +1,11 @@
+{
+ "TypeName": "gw.experiment.run",
+ "Version": "001",
+ "ExperimentSlug": "maple-room-thermistor-noise",
+ "HostGNodeAlias": "hw1.isone.me.versant.keene.maple.scada",
+ "StartUnixMs": 1797427800000,
+ "EndUnixMs": 1797604800000,
+ "CodeRef": "pull_readings.py, analyze.py, plot_overview.py",
+ "Verdict": "Pass",
+ "Claim": "The zone-1 living-room thermistor's 1 degC flap is not on the TSnap path it shares with every other channel (board, 5 V rail, ADS1115 at 128 SPS, driver EMA): the zone-2 bedroom thermistor on the same chip reports a few samples an hour where zone 1 reports hundreds, and the pipe thermistors on the same board show no flap."
+}

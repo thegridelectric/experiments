@@ -8,7 +8,7 @@ from gwexp.sema.types.data_channel_gt import DataChannelGt
 from gwexp.sema.types.derived_channel_gt import DerivedChannelGt
 from gwexp.sema.types.gw_state_machine import GwStateMachine
 from gwexp.sema.types.old_versions.layout_lite_014 import LayoutLite014
-from gwexp.sema.types.spaceheat_node_gt import SpaceheatNodeGt
+from gwexp.sema.types.old_versions.spaceheat_node_gt_303 import SpaceheatNodeGt303
 
 
 class LayoutLite013(SemaType):
@@ -20,7 +20,7 @@ class LayoutLite013(SemaType):
     hardware_layout_type_name: LeftRightDot
     zone_list: list[str]
     critical_zone_list: list[str]
-    sh_nodes: list[SpaceheatNodeGt]
+    sh_nodes: list[SpaceheatNodeGt303]
     data_channels: list[DataChannelGt]
     derived_channels: list[DerivedChannelGt]
     state_machines: list[GwStateMachine]

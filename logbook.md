@@ -13,8 +13,30 @@ leading with what went well). Queued experiments live in
 `future/<slug>/` and sit at the top here as **queued** until their
 first run dates them.
 
-- **2026-12-12 · [journal-completeness-archive-leg](2026-12-12-journal-completeness-archive-leg/)**
-  — the systems monitor's archive sink against the real eventstore and
+- **2026-12-18 · [maple-room-thermistor-noise](2026-12-18-maple-room-thermistor-noise/)** — maple's living-room thermistor flaps 1 °C on a still room; journal evidence points at mains pickup on the zone-1 run (zone 2 on the same board is quiet); experiments to separate the causes.
+- **2026-12-17 · [alerter-glitch-witness](2026-12-17-alerter-glitch-witness/)**
+  — PASS: against the dev broker and Opsgenie, a Critical glitch pages
+  once under its own alias, a Warning and a repeat inside the dedupe
+  window page nothing, a hand close stands through two listings and a
+  tap restart, and the same summary pages again only after the window.
+  No `gw.alert` row for a glitch. The bar before the alerts box takes
+  `f652091` (OPS-791).
+- **2026-12-11 · [maple-ecodan-shutdown-signature](2026-12-11-maple-ecodan-shutdown-signature/)**
+  — every off-command at maple over the season, 962, binned by
+  compressor run so far: a steady run stops within 6 s of the off; a
+  run under six minutes old finishes a six-minute minimum, four cases
+  11 to 19 minutes; a withdrawn call never starts the unit; eight
+  run-ons opened at 06:58 or 15:58, the scada's own pre-peak call
+  (OPS-785).
+- **2026-12-13 · report-burst-drain-statement-count** (folder not kept;
+  this line is the record) — the keeper's 305-reading `executemany` with
+  `on_conflict_do_nothing` replayed against the local Postgres with
+  `log_statement=all`, rolled back: the server saw 305 single-row
+  statements; with `.values(dicts)` and the same conflict clause, one.
+  A plain insert without the clause also batched to one. Table and the
+  variants in the design (OPS-616).
+- **2026-12-12 · journal-completeness-archive-leg** (folder not kept; this
+  line is the record) — the systems monitor's archive sink against the real eventstore and
   journal, read-only, over the 12-07 hole: 145 reports in two hours, the
   archive whole in both windows, the journal missing exactly the 15:45
   to 16:00 UTC reports, told apart by the sink on each record; the

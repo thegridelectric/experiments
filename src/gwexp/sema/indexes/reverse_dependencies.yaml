@@ -50,6 +50,7 @@ types:
       - layout.lite:013
       - layout.lite:014
       - layout.lite:015
+      - layout.lite:016
   derived.channel.gt:
     '000':
       used_by:
@@ -72,6 +73,7 @@ types:
       - layout.lite:013
       - layout.lite:014
       - layout.lite:015
+      - layout.lite:016
   device.component.gt:
     '000':
       used_by:
@@ -155,6 +157,7 @@ types:
       - layout.lite:013
       - layout.lite:014
       - layout.lite:015
+      - layout.lite:016
   gw.tou.tariff:
     '000':
       used_by:
@@ -241,10 +244,18 @@ types:
     '000':
       used_by:
       - gw1.scada.device.type.gt:000
+  i2c.ct.channel.config:
+    '000':
+      used_by:
+      - i2c.ct.reader.component.gt:000
   i2c.ct.interface.capability:
     '000':
       used_by:
       - gw1.scada.device.type.gt:000
+  i2c.ct.reader.component.gt:
+    '000':
+      used_by:
+      - gw.nolan.layout:000
   i2c.dac.capability:
     '000':
       used_by:
@@ -314,6 +325,9 @@ types:
     '000':
       used_by:
       - gw.nolan.layout:000
+    '001':
+      used_by:
+      - gw.nolan.layout:000
   pico.flow.module.component.gt:
     '000':
       used_by:
@@ -370,6 +384,7 @@ types:
     '000':
       used_by:
       - layout.lite:015
+      - layout.lite:016
   scada.board.component.gt:
     '000':
       used_by:
@@ -425,10 +440,13 @@ types:
       - layout.lite:012
     '303':
       used_by:
-      - gw.nolan.layout:000
       - layout.lite:013
       - layout.lite:014
       - layout.lite:015
+    '304':
+      used_by:
+      - gw.nolan.layout:000
+      - layout.lite:016
   spaceheat.telemetry.quantity.projection:
     '000':
       used_by:
@@ -496,6 +514,7 @@ enums:
     '000':
       used_by:
       - pico.btu.meter.component.gt:000
+      - pico.btu.meter.component.gt:001
       - pico.flow.module.component.gt:000
       - sim.pico.btu.meter.component.gt:000
       - sim.pico.flow.module.component.gt:000
@@ -581,8 +600,11 @@ enums:
       - spaceheat.node.gt:302
     '014':
       used_by:
-      - gw.nolan.layout:000
       - spaceheat.node.gt:303
+    '015':
+      used_by:
+      - gw.nolan.layout:000
+      - spaceheat.node.gt:304
   gw1.emission.method:
     '000':
       used_by:
@@ -652,6 +674,7 @@ enums:
     '001':
       used_by:
       - pico.btu.meter.component.gt:000
+      - pico.btu.meter.component.gt:001
       - pico.flow.module.component.gt:000
       - sim.pico.btu.meter.component.gt:000
       - sim.pico.flow.module.component.gt:000
@@ -659,6 +682,7 @@ enums:
     '000':
       used_by:
       - gw.adc.waveform:000
+      - i2c.ct.channel.config:000
       - i2c.thermistor.channel.config:000
   i2c.adc.type:
     '000':
@@ -690,6 +714,7 @@ enums:
     '000':
       used_by:
       - pico.btu.meter.component.gt:000
+      - pico.btu.meter.component.gt:001
       - pico.tank.module.component.gt:012
   relay.closed.or.open:
     '000':
@@ -741,6 +766,7 @@ enums:
       used_by:
       - i2c.thermistor.reader.component.gt:000
       - pico.btu.meter.component.gt:000
+      - pico.btu.meter.component.gt:001
       - pico.tank.module.component.gt:000
       - pico.tank.module.component.gt:010
       - pico.tank.module.component.gt:011
@@ -776,6 +802,7 @@ formats:
     - spaceheat.node.gt:301
     - spaceheat.node.gt:302
     - spaceheat.node.gt:303
+    - spaceheat.node.gt:304
   hh.mm:
     used_by:
     - gw.tou.window:000
@@ -830,6 +857,7 @@ formats:
     - layout.lite:013
     - layout.lite:014
     - layout.lite:015
+    - layout.lite:016
     - machine.states:000
     - relay.actor.config:002
     - relay.control.config:000
@@ -889,6 +917,7 @@ formats:
     - hp.device.type.gt:000
     - i2c.bus:000
     - i2c.ct.interface.capability:000
+    - i2c.ct.reader.component.gt:000
     - i2c.dac.capability:000
     - i2c.dac.output.component.gt:000
     - i2c.expander:000
@@ -898,6 +927,7 @@ formats:
     - i2c.thermistor.interface.capability:000
     - i2c.thermistor.reader.component.gt:000
     - pico.btu.meter.component.gt:000
+    - pico.btu.meter.component.gt:001
     - pico.tank.module.component.gt:012
     - scada.board.component.gt:000
     - sim.pico.btu.meter.component.gt:000
@@ -911,9 +941,11 @@ formats:
     - gw.channel.jump.stats:000
     - hp.control.box.device.type.gt:000
     - hp.device.type.gt:000
+    - i2c.ct.channel.config:000
     - i2c.ct.interface.capability:000
     - i2c.thermistor.interface.capability:000
     - pico.btu.meter.component.gt:000
+    - pico.btu.meter.component.gt:001
     - sim.pico.btu.meter.component.gt:000
     - tou.delivery.price:000
   positive.int:
@@ -936,6 +968,7 @@ formats:
     - gw1.zone.call.circuit:000
     - hp.device.type.gt:000
     - i2c.ct.interface.capability:000
+    - i2c.ct.reader.component.gt:000
     - i2c.dac.capability:000
     - i2c.expander:000
     - i2c.mux:000
@@ -952,6 +985,7 @@ formats:
     - layout.lite:010
     - layout.lite:011
     - layout.lite:012
+    - pico.btu.meter.component.gt:001
     - pico.tank.module.component.gt:000
     - pico.tank.module.component.gt:010
     - pico.tank.module.component.gt:011
@@ -968,6 +1002,7 @@ formats:
     - spaceheat.node.gt:301
     - spaceheat.node.gt:302
     - spaceheat.node.gt:303
+    - spaceheat.node.gt:304
     - synth.channel.gt:000
   positive.int.as.str:
     used_by:
@@ -1006,9 +1041,11 @@ formats:
     - gw.state.machine:000
     - gw1.hvac.zone:000
     - gw1.zone.call.circuit:000
+    - i2c.ct.channel.config:000
     - i2c.multichannel.dt.relay.component.gt:003
     - i2c.thermistor.channel.config:000
     - pico.btu.meter.component.gt:000
+    - pico.btu.meter.component.gt:001
     - pico.flow.module.component.gt:000
     - relay.actor.config:002
     - relay.control.config:000
@@ -1020,6 +1057,7 @@ formats:
     - spaceheat.node.gt:301
     - spaceheat.node.gt:302
     - spaceheat.node.gt:303
+    - spaceheat.node.gt:304
     - synth.channel.gt:000
   utc.iso8601.seconds:
     used_by:
@@ -1054,6 +1092,7 @@ formats:
     - layout.lite:013
     - layout.lite:014
     - layout.lite:015
+    - layout.lite:016
     - machine.states:000
     - report.event:002
     - report.event:003
@@ -1097,6 +1136,7 @@ formats:
     - gw.opsgenie.alert:000
     - gw1.zone.thermostat:000
     - heating.forecast:000
+    - i2c.ct.reader.component.gt:000
     - i2c.dac.output.component.gt:000
     - i2c.multichannel.dt.relay.component.gt:002
     - i2c.multichannel.dt.relay.component.gt:003
@@ -1114,7 +1154,9 @@ formats:
     - layout.lite:013
     - layout.lite:014
     - layout.lite:015
+    - layout.lite:016
     - pico.btu.meter.component.gt:000
+    - pico.btu.meter.component.gt:001
     - pico.flow.module.component.gt:000
     - pico.tank.module.component.gt:000
     - pico.tank.module.component.gt:010
@@ -1137,5 +1179,6 @@ formats:
     - spaceheat.node.gt:301
     - spaceheat.node.gt:302
     - spaceheat.node.gt:303
+    - spaceheat.node.gt:304
     - synth.channel.gt:000
     - web.server.component.gt:001

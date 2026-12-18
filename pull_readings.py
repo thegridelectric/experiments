@@ -67,6 +67,9 @@ from gwexp.sema.types.old_versions.layout_lite_009 import LayoutLite009  # noqa:
 from gwexp.sema.types.old_versions.layout_lite_010 import LayoutLite010  # noqa: E402
 from gwexp.sema.types.old_versions.layout_lite_011 import LayoutLite011  # noqa: E402
 from gwexp.sema.types.old_versions.layout_lite_012 import LayoutLite012  # noqa: E402
+from gwexp.sema.types.old_versions.layout_lite_013 import LayoutLite013  # noqa: E402
+from gwexp.sema.types.old_versions.layout_lite_014 import LayoutLite014  # noqa: E402
+from gwexp.sema.types.old_versions.layout_lite_015 import LayoutLite015  # noqa: E402
 from naming import validate_lrd  # noqa: E402
 from unit_encodings import word_encoding  # noqa: E402
 
@@ -76,7 +79,7 @@ _SPACEHEAT = TypeAdapter(SpaceheatName)
 # those whose computed channels are derived.channel.gt
 SYNTH_LAYOUTS = (LayoutLite004, LayoutLite005, LayoutLite006)
 DERIVED_LAYOUTS = (LayoutLite007, LayoutLite008, LayoutLite009, LayoutLite010,
-                   LayoutLite011, LayoutLite012, LayoutLite)
+                   LayoutLite011, LayoutLite012, LayoutLite013, LayoutLite014, LayoutLite015, LayoutLite)
 
 HERE = Path(__file__).parent
 
